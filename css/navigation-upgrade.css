@@ -1,0 +1,32 @@
+/* Shared institutional navigation for legacy and statistics pages. */
+body[data-kx-upgrade]{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;font-size:16px;line-height:1.75}
+.kx-shell-header{position:sticky;top:0;z-index:100;background:#fff;font-size:16px;line-height:1.75}
+.kx-shell-header .kv-header{position:relative!important;box-shadow:none}
+.kx-shell-header .kv-header{max-width:none;margin:0;padding:0;display:block}
+.kx-shell-header .kv-nav{flex-wrap:nowrap}
+.kx-shell-header .kv-brand__mark{font-family:var(--kv-sans);font-weight:750}
+.kx-shell-header .kv-nav__panel{right:0;left:auto;max-height:calc(100dvh - 100px);overflow:auto}
+.kx-shell-header .kv-nav__panel a{display:block}
+.kx-shell-header .kv-nav__panel small{font-size:.8125rem}
+.kx-shell-header .kv-navtoggle{align-items:center;justify-content:center}
+.kx-shell-header .kv-navtoggle svg{display:block}
+body[data-kx-upgrade] :is(button,select,input[type="search"]){min-height:44px}
+body[data-kx-upgrade] :is(a,button,input,select,summary):focus-visible{outline:3px solid #087b77;outline-offset:4px}
+body[data-kx-upgrade] main{scroll-margin-top:100px}
+body[data-kx-upgrade] main [id]{scroll-margin-top:100px}
+body[data-kx-upgrade] .dataset small{font-size:14px}
+body[data-kx-upgrade] :is(.category,.eyebrow,.dataset-meta,.source-box,.detail-note,.table-note,.notice){font-size:14px}
+body[data-kx-upgrade] .site-footer{font-family:inherit}
+body[data-kx-upgrade] .site-footer :is(p,li,a,span){font-size:14px}
+body.institution-feed[data-kx-upgrade]{background:#f4f7fa;color:#273d53}
+body.institution-feed[data-kx-upgrade] main :is(section,article,.topic,form){background:#fff;border-color:#dce5ed;color:#273d53;box-shadow:none}
+body.institution-feed[data-kx-upgrade] main :is(.meta,.scope,.topic p){color:#53657a;font-size:14px}
+body.institution-feed[data-kx-upgrade] main :is(h1,h2,h3){color:#132b46}
+body.institution-feed[data-kx-upgrade] main :is(a,.eyebrow,.topic span){color:#087b77}
+body.institution-feed[data-kx-upgrade] main .notice{background:#edf4f8;color:#273d53}
+body.institution-feed[data-kx-upgrade] main :is(input,select){background:#fff;color:#132b46;border-color:#7f93a5}
+body.institution-feed[data-kx-upgrade] main button{background:#102b46;color:#fff}
+body.institution-feed[data-kx-upgrade] footer{color:#53657a}
+body.institution-feed[data-kx-upgrade] footer a{color:#087b77}
+@media(max-width:1080px){.kx-shell-header .kv-nav__panel{max-height:none;overflow:visible}.kx-shell-header .kv-nav__panel small{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body[data-kx-upgrade] *{animation:none!important;transition:none!important}}

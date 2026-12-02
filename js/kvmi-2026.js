@@ -76,6 +76,7 @@
   var db = document.getElementById("kvDb");
   if (!db) return;
   var list = document.getElementById("kvWorks");
+  if (!list) return;
   var items = Array.prototype.slice.call(list.querySelectorAll(".kv-work"));
   var form = document.getElementById("kvFilters"); /* div role=search — 전송하지 않는 검색 상자 */
   var q = document.getElementById("kvQ");
@@ -88,6 +89,16 @@
   var more = document.getElementById("kvMore");
   var moreCount = document.getElementById("kvMoreCount");
   if (!list || !form || !q || !year || !author || !sort || !count || !empty || !reset) return;
+  var activeFilters = document.getElementById("kvActiveFilters");
+  var emptyReset = document.getElementById("kvEmptyReset");
+  var topicLinks = Array.prototype.slice.call(document.querySelectorAll("[data-kv-area]"));
+  var viewButtons = Array.prototype.slice.call(document.querySelectorAll("[data-kv-view]"));
+  var view = "list";
+  var setView = function (mode) {
+    view = mode === "cards" ? "cards" : "list";
+    list.classList.toggle("kx-works--cards", view === "cards");
+    viewButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.getAttribute("data-kv-view") === view)); });
+  };
   var areaOrder = (db.getAttribute("data-area-order") || "").split("|");
 
   var checked = function (name) {
@@ -114,6 +125,7 @@
         areas.forEach(function (x) { p.append("area", x); });
         types.forEach(function (x) { p.append("type", x); });
         if (mode !== "new") p.set("sort", mode);
+        if (view !== "list") p.set("view", view);
         var qs = p.toString();
         window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
       } catch (err) { /* 주소 갱신 실패는 목록 갱신과 무관하다 */ }
@@ -157,6 +169,53 @@
     hashNote.hidden = false;
   };
 
+  /* 현재 조건은 DOM/textContent로만 표시해 검색 입력을 HTML로 해석하지 않는다. */
+  var renderConditions = function () {
+    topicLinks.forEach(function (link) {
+      var selected = checked("area").indexOf(link.getAttribute("data-kv-area")) !== -1;
+      link.setAttribute("aria-pressed", String(selected));
+    });
+    if (!activeFilters) return;
+    var previous = activeFilters.contains(document.activeElement) ? document.activeElement.getAttribute("data-condition") : null;
+    var previousIndex = previous ? Array.prototype.indexOf.call(activeFilters.querySelectorAll("button"), document.activeElement) : -1;
+    activeFilters.textContent = "";
+    var caption = document.createElement("span");
+    caption.className = "kx-active-caption";
+    caption.textContent = "현재 조건";
+    activeFilters.appendChild(caption);
+    var add = function (label, key, remove) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "kx-filter-chip";
+      button.setAttribute("data-condition", key);
+      button.setAttribute("aria-label", label + " 조건 해제");
+      button.textContent = label + " ×";
+      button.addEventListener("click", function () { remove(); apply(true); });
+      activeFilters.appendChild(button);
+    };
+    if (q.value.trim()) add("검색어: " + q.value.trim(), "q", function () { q.value = ""; });
+    if (year.value) add(year.value + "년", "year", function () { year.selectedIndex = 0; });
+    if (author.value) add("저자: " + author.value, "author", function () { author.selectedIndex = 0; });
+    Array.prototype.slice.call(form.querySelectorAll('input[type="checkbox"]:checked')).forEach(function (input) {
+      var label = input.parentNode.cloneNode(true);
+      Array.prototype.slice.call(label.querySelectorAll("input, small")).forEach(function (node) { node.parentNode.removeChild(node); });
+      add(label.textContent.trim(), input.name + ":" + input.value, function () { input.checked = false; });
+    });
+    if (sort.value !== "new") add("정렬: " + sort.options[sort.selectedIndex].text, "sort", function () { sort.selectedIndex = 0; });
+    var buttons = Array.prototype.slice.call(activeFilters.querySelectorAll("button"));
+    if (!buttons.length) {
+      var all = document.createElement("span");
+      all.className = "kx-active-all";
+      all.textContent = "전체 연구성과 · 최신순";
+      activeFilters.appendChild(all);
+    }
+    /* 칩이 사라져도 키보드 포커스는 다음 칩 또는 검색 상자에 남는다. */
+    if (previous) {
+      var same = buttons.filter(function (button) { return button.getAttribute("data-condition") === previous; })[0];
+      (same || buttons[Math.min(previousIndex, buttons.length - 1)] || q).focus();
+    }
+  };
+
   var apply = function (updateUrl) {
     var term = norm(q.value), termTight = tight(q.value);
     var y = year.value, a = author.value;
@@ -181,6 +240,7 @@
     var nMore = (y ? 1 : 0) + (a ? 1 : 0) + areas.length + types.length;
     if (moreCount) moreCount.textContent = nMore ? " · " + nMore + "개 적용" : "";
     checkHash();
+    renderConditions();
     if (updateUrl) syncUrl(y, a, areas, types, sort.value);
   };
 
@@ -191,12 +251,16 @@
   };
 
   /* 주소 매개변수로 초기 상태 복원(홈의 «분야별 실적 보기» 링크 등) — 값은 비교에만 쓰고 선택자에 넣지 않는다 */
-  try {
+  var restoreUrl = function () {
+    clearAll();
+    setView("list");
+    try {
     var params = new URLSearchParams(window.location.search);
     if (params.get("q")) q.value = params.get("q");
     if (params.get("year")) year.value = params.get("year");
     if (params.get("author")) author.value = params.get("author");
     if (params.get("sort")) sort.value = params.get("sort");
+    setView(params.get("view"));
     var setChecks = function (name, values) {
       Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]')).forEach(function (i) {
         if (values.indexOf(i.value) !== -1) i.checked = true;
@@ -206,7 +270,9 @@
     setChecks("type", params.getAll("type"));
     /* 목록에 없는 값이 주소로 들어오면 선택 상자를 전체로 되돌린다 */
     [year, author, sort].forEach(function (s) { if (s.selectedIndex === -1) s.selectedIndex = 0; });
-  } catch (err) { /* 오래된 브라우저: 전체 목록 유지 */ }
+    } catch (err) { /* 오래된 브라우저: 전체 목록 유지 */ }
+  };
+  restoreUrl();
 
   /* 좁은 화면에서는 상세 조건을 접어 목록이 먼저 보이게 한다(적용된 조건이 있으면 펼친 채로) */
   if (more && window.matchMedia && window.matchMedia("(max-width: 767px)").matches &&
@@ -221,6 +287,25 @@
   q.addEventListener("input", function (e) { if (composing || e.isComposing) return; apply(true); });
   form.addEventListener("change", function (e) { if (e.target === q) return; apply(true); });
   reset.addEventListener("click", function () { clearAll(); apply(true); q.focus(); });
+  if (emptyReset) emptyReset.addEventListener("click", function () { clearAll(); apply(true); q.focus(); });
+  topicLinks.forEach(function (link) {
+    link.setAttribute("role", "button");
+    var activate = function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var area = link.getAttribute("data-kv-area");
+      Array.prototype.slice.call(form.querySelectorAll('input[name="area"]')).forEach(function (input) {
+        if (input.value === area) input.checked = !input.checked;
+      });
+      apply(true);
+    };
+    link.addEventListener("click", activate);
+    link.addEventListener("keydown", function (event) { if (event.key === " ") activate(event); });
+  });
+  viewButtons.forEach(function (button) {
+    button.addEventListener("click", function () { setView(button.getAttribute("data-kv-view")); apply(true); });
+  });
   window.addEventListener("hashchange", checkHash);
-  apply(false);
+  window.addEventListener("popstate", function () { if (urlTimer) clearTimeout(urlTimer); restoreUrl(); apply(true); });
+  apply(true);
 })();
