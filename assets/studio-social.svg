@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="KVMI 벤처시장연구원">
+<title>KVMI 벤처시장연구원</title>
+<metadata>Original procedural geometry authored for KVMI; no input image, stock art, tracing, or reference image. Cosmos seed: 202612030731.</metadata>
+<g font-family="Pretendard, Noto Sans KR, Malgun Gothic, Arial, sans-serif">
+<rect width="1200" height="630" fill="#0b2545"/>
+<path d="M 770 630 L 1200 200 V 630 Z" fill="#006e68" opacity=".35"/>
+<path d="M 947 56 A 324 324 0 0 1 1200 570" fill="none" stroke="#006e68" stroke-width="94"/>
+<path d="M 932 135 A 240 240 0 0 1 1173 376" fill="none" stroke="#58d7bd" stroke-width="3"/>
+<path d="M 833 504 L 1129 208" fill="none" stroke="#58d7bd" stroke-width="7"/>
+<circle cx="1012" cy="325" r="12" fill="#58d7bd"/>
+<path d="M 72 73 H 124" stroke="#58d7bd" stroke-width="5"/>
+<text x="72" y="227" fill="#ffffff" font-size="105" font-weight="720" letter-spacing="-3">KVMI</text>
+<text x="76" y="308" fill="#ffffff" font-size="43" font-weight="600" letter-spacing="-1">벤처시장연구원</text>
+<text x="76" y="353" fill="#ffffff" opacity=".78" font-size="25" font-weight="400">Korea Venture Market Institute</text>
+<path d="M 76 426 H 667" stroke="#ffffff" stroke-opacity=".16"/>
+<text x="76" y="482" fill="#58d7bd" font-size="28" font-weight="500">벤처투자·자본시장·디지털금융</text>
+</g>
+</svg>

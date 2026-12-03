@@ -55,7 +55,7 @@ body.cosmic-home{--ink:#151020;--cx-night:#08070d;--cx-violet:#7833d6;background
 .cosmic-home .cx-motion{font:inherit;color:#e8e0ee;background:transparent;border:1px solid #756584;padding:11px 16px;cursor:pointer;min-height:44px}
 .cosmic-home .cx-motion[hidden]{display:none}
 .cosmic-home .cx-aperture{position:absolute;z-index:0;right:-4%;top:-115px;width:760px;height:760px;border-radius:50%;pointer-events:none;opacity:.75}
-.cosmic-home .cx-aperture__galaxy{position:absolute;inset:11%;border-radius:50%;background:linear-gradient(130deg,#08070dbb,#08070d22),url('/assets/cosmos-bg.jpg') 57% 50%/cover;filter:hue-rotate(235deg) saturate(.85);box-shadow:0 0 90px 12px #b34eff33,inset 0 0 110px 40px #08070d}
+.cosmic-home .cx-aperture__galaxy{position:absolute;inset:11%;border-radius:50%;background:linear-gradient(130deg,#08070dbb,#08070d22),url('/assets/cosmos-bg.jpg?v=8712bb35577e') 57% 50%/cover;filter:hue-rotate(235deg) saturate(.85);box-shadow:0 0 90px 12px #b34eff33,inset 0 0 110px 40px #08070d}
 .cosmic-home .cx-orbit{position:absolute;inset:4%;border:1px solid #c292ff;border-radius:50%;transform:rotate(-35deg) scaleY(.62);box-shadow:0 0 14px #945cff30}
 .cosmic-home .cx-orbit--two{inset:-2%;transform:rotate(-35deg) scaleY(.62);border-color:#684e7c}
 .cosmic-home .cx-orbit--three{inset:18%;transform:rotate(48deg) scaleY(.7);border-color:#ffffff35}

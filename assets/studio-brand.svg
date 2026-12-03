@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="KVMI typographic brand mark">
+<title>KVMI typographic brand mark</title>
+<metadata>Original procedural geometry authored for KVMI; no input image, stock art, tracing, or reference image. Cosmos seed: 202612030731.</metadata>
+<g font-family="Pretendard, Noto Sans KR, Malgun Gothic, Arial, sans-serif">
+<rect width="512" height="512" fill="#0b2545"/>
+<path d="M 330 50 H 462 V 182" fill="none" stroke="#58d7bd" stroke-width="6"/>
+<path d="M 320 50 A 142 142 0 0 1 462 192" fill="none" stroke="#006e68" stroke-width="24"/>
+<path d="M 50 332 V 462 H 182" fill="none" stroke="#58d7bd" stroke-width="6"/>
+<path d="M 50 462 L 134 378" fill="none" stroke="#58d7bd" stroke-width="6"/>
+<text x="256" y="290" text-anchor="middle" fill="#ffffff" font-size="103" font-weight="720" letter-spacing="-4">KVMI</text>
+<path d="M 200 330 H 312" stroke="#58d7bd" stroke-width="4"/>
+</g>
+</svg>

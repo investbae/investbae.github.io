@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440" role="img" aria-label="배승욱 KVMI typographic profile placeholder">
+<title>배승욱 KVMI typographic profile placeholder</title>
+<metadata>Original procedural geometry authored for KVMI; no input image, stock art, tracing, or reference image. Cosmos seed: 202612030731.</metadata>
+<g font-family="Pretendard, Noto Sans KR, Malgun Gothic, Arial, sans-serif">
+<rect width="440" height="440" fill="#0b2545"/>
+<path d="M 284 -48 A 204 204 0 0 1 488 156" fill="none" stroke="#006e68" stroke-width="58"/>
+<path d="M 278 16 A 146 146 0 0 1 424 162" fill="none" stroke="#58d7bd" stroke-width="2"/>
+<path d="M 23 440 L 157 306" fill="none" stroke="#006e68" stroke-width="24"/>
+<path d="M 36 404 L 111 329" fill="none" stroke="#58d7bd" stroke-width="3"/>
+<text x="220" y="222" text-anchor="middle" fill="#ffffff" font-size="66" font-weight="600" letter-spacing="3">배승욱</text>
+<path d="M 197 256 H 243" stroke="#58d7bd" stroke-width="3"/>
+<text x="220" y="301" text-anchor="middle" fill="#58d7bd" font-size="24" font-weight="500" letter-spacing="5">KVMI</text>
+</g>
+</svg>
