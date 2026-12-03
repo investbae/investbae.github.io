@@ -1,0 +1,118 @@
+/* KVMI consulting visual system. Navigation state and data semantics are untouched. */
+:is(body[data-kv-consulting],.kv.kv-shell){
+  --cf-ink:#102b3b;--cf-navy:#0b2545;--cf-teal:#006e68;--cf-mint:#58d7bd;
+  --cf-paper:#f4f7f5;--cf-line:#d8e4df;--cf-body:#415469;
+  --kx-ink:var(--cf-ink);--kx-navy:var(--cf-navy);--kx-teal:var(--cf-teal);
+  --kx-bg:var(--cf-paper);--kx-line:var(--cf-line);--kx-muted:var(--cf-body);
+  --kv-ink:var(--cf-ink);--kv-navy:var(--cf-navy);--kv-navy-900:#0b2635;
+  --kv-text:var(--cf-body);--kv-muted:var(--cf-body);--kv-paper:#fff;--kv-paper-2:var(--cf-paper);
+  --kv-teal:var(--cf-teal);--kv-teal-soft:#e4f4ef;--kv-line:var(--cf-line);--kv-line-strong:#9ab5af;
+  --kv-on-navy-muted:#c7d9dc;--ink:var(--cf-ink);--muted:var(--cf-body);--paper:var(--cf-paper);
+  --line:var(--cf-line);--green:var(--cf-teal);--navy:var(--cf-navy);
+}
+body[data-kv-consulting]{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:var(--cf-ink);font-size:16px;line-height:1.75;background:#fff;-webkit-font-smoothing:antialiased}
+body[data-kv-consulting] :is(h1,h2,h3){letter-spacing:-.045em;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+body[data-kv-consulting] :is(button,input,select,textarea){font-family:inherit}
+body[data-kv-consulting] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--cf-teal);outline-offset:4px}
+body[data-kv-consulting] .kv-on-navy :focus-visible{outline-color:var(--cf-mint)}
+body[data-kv-consulting] .kv-container{width:min(1280px,calc(100% - 96px));max-width:1280px;margin-inline:auto}
+body[data-kv-consulting] .kv-header{background:#fff;border-bottom:1px solid #e0e8e5;box-shadow:0 3px 18px #0b254504}
+body[data-kv-consulting] .kv-header__bar{min-height:84px;gap:16px}
+body[data-kv-consulting] .kv-brand{gap:12px}
+body[data-kv-consulting] .kv-brand__mark{width:46px;height:46px;border-radius:3px;background:var(--cf-navy);color:#fff;box-shadow:inset 0 -3px 0 var(--cf-mint);font-size:14px;font-weight:750;letter-spacing:.025em}
+body[data-kv-consulting] .kv-brand__ko{font-size:17px;font-weight:750;letter-spacing:-.035em;color:var(--cf-ink)}
+body[data-kv-consulting] .kv-brand__en{font-size:11px;color:#526779;letter-spacing:.005em}
+body[data-kv-consulting] .kv-nav>a,body[data-kv-consulting] .kv-nav summary{font-size:14px;font-weight:600;padding-inline:11px;color:var(--cf-ink);transition:color .16s ease,background-color .16s ease}
+body[data-kv-consulting] .kv-nav>a:hover,body[data-kv-consulting] .kv-nav summary:hover{color:var(--cf-teal);background:#f0f7f4}
+body[data-kv-consulting] .kv-nav .kv-nav__cta{background:var(--cf-teal);border:1px solid var(--cf-teal);color:#fff;border-radius:3px;min-height:44px;padding-inline:18px}
+body[data-kv-consulting] .kv-nav .kv-nav__cta:hover{background:#005c57;color:#fff}
+body[data-kv-consulting] .kv-header .kv-navtoggle{color:var(--cf-ink);background:#fff;border:1px solid #9ab5af;border-radius:3px;box-shadow:none}
+body[data-kv-consulting] .kv-nav__panel{background:#fff;border:1px solid var(--cf-line);border-top:3px solid var(--cf-teal);box-shadow:0 18px 50px #0b254518;border-radius:0 0 4px 4px}
+body[data-kv-consulting] .kv-nav__panel a{font-size:15px;font-weight:600;color:var(--cf-ink);border-bottom:1px solid #edf2ef}
+body[data-kv-consulting] .kv-nav__panel a:last-child{border-bottom:0}
+body[data-kv-consulting] .kv-nav__panel a:hover{background:#eef7f3;color:var(--cf-teal)}
+body[data-kv-consulting] .kv-nav__panel small{font-size:13px;font-weight:400;color:#526779}
+body[data-kv-consulting] .kv-btn{font-size:15px;font-weight:650;min-height:50px;padding-inline:24px;border-radius:3px;transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease}
+body[data-kv-consulting] .kv-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0b254510}
+body[data-kv-consulting] .kv-btn--gold{background:var(--cf-teal);border-color:var(--cf-teal);color:#fff!important}
+body[data-kv-consulting] .kv-btn--gold:hover{background:#005c57;border-color:#005c57;color:#fff!important}
+body[data-kv-consulting] .kv-tag{font-size:12px;letter-spacing:.01em;border-radius:2px;font-weight:600}
+body[data-kv-consulting] .kv-pagehead{--kv-on-navy:var(--cf-ink);--kv-on-navy-muted:var(--cf-body);--kv-gold-on-navy:var(--cf-teal);background:var(--cf-paper);border-bottom:1px solid var(--cf-line);padding-block:64px 56px;color:var(--cf-ink)}
+body[data-kv-consulting]:not(.cf-publications) .kv-pagehead>.kv-container{padding-block:0}
+body[data-kv-consulting] .kv-pagehead :is(p,.kv-crumb,.kv-crumb a,.kv-pagehead__sub,.kv-pagehead__meta){color:var(--cf-body)}
+body[data-kv-consulting] .kv-pagehead .kv-pagehead__meta b{color:var(--cf-ink)}
+body[data-kv-consulting] .kv-pagehead :is(.kv-eyebrow,.kv-pagehead__meta a){color:var(--cf-teal)}
+body[data-kv-consulting] .kv-pagehead :is(.kv-crumb a,.kv-pagehead__meta a):hover{color:var(--cf-teal);text-decoration:underline}
+body[data-kv-consulting] .kv-pagehead.kv-on-navy :focus-visible{outline-color:var(--cf-teal)}
+body[data-kv-consulting] .kv-pagehead :is(h1,.kv-lead,.kv-subtitle){color:var(--cf-ink)}
+body[data-kv-consulting] .kv-pagehead h1{font-size:clamp(36px,3.9vw,56px);line-height:1.22;font-weight:750;max-width:24ch}
+body[data-kv-consulting] .kv-pagehead .kv-lead{font-size:18px;line-height:1.8;max-width:760px;color:var(--cf-body)}
+body[data-kv-consulting] .kv-pagehead .kv-kicker{color:var(--cf-teal);letter-spacing:.16em;font-size:12px;font-weight:750}
+body[data-kv-consulting]:not(.cf-insights) .page-hero .page-hero__lead>a{color:#8de6ce;text-decoration:underline;text-underline-offset:4px}
+body[data-kv-consulting]:not(.cf-insights) .page-hero .page-hero__lead>a:hover{color:#fff}
+body[data-kv-consulting]:not(.cf-insights) .page-hero .page-hero__lead>a:focus-visible{outline-color:#8de6ce}
+body[data-kv-consulting] .kv-section{border-color:var(--cf-line)}
+body[data-kv-consulting] main:not(.kv-home) .kv-h2{font-size:clamp(28px,3vw,40px);line-height:1.3;letter-spacing:-.045em}
+body[data-kv-consulting] .kv-card{border-radius:4px;border-color:var(--cf-line);box-shadow:none}
+body[data-kv-consulting] .kv-field :is(input,select){border:1px solid #9ab5af;border-radius:3px;background:#fff;min-height:48px;color:var(--cf-ink)}
+body[data-kv-consulting] .kv-checks label{font-size:14px;line-height:1.5}
+body[data-kv-consulting] .kv-footer{background:#0b2635;color:#e6f0ed;border-top:4px solid var(--cf-teal)}
+body[data-kv-consulting] .kv-footer__top{padding-block:64px 40px;gap:40px}
+body[data-kv-consulting] .kv-footer :is(h2,h3,strong){color:#fff}
+body[data-kv-consulting] .kv-footer a{color:#dbe8e7;text-decoration:none;font-size:14px;line-height:1.8}
+body[data-kv-consulting] .kv-footer a:hover{color:#8de6ce;text-decoration:underline;text-underline-offset:4px}
+body[data-kv-consulting] .kv-footer :is(p,li,.kv-footer__status){color:#bdced1;font-size:14px;line-height:1.9}
+body[data-kv-consulting] .kv-footer__bottom{border-top-color:#ffffff24}
+body[data-kv-consulting] .site-footer{background:#0b2635!important;color:#bdced1!important;border-top:4px solid var(--cf-teal);padding-block:48px 28px}
+body[data-kv-consulting] .site-footer :is(h3,strong,.brand__name){color:#fff!important}
+body[data-kv-consulting] .site-footer :is(a,.brand__en){color:#dbe8e7!important}
+body[data-kv-consulting] .site-footer a:hover{color:#8de6ce!important}
+body[data-kv-consulting] .site-footer .footer-bottom{border-top-color:#ffffff24}
+body[data-kv-consulting] .legal-note{background:#edf4f1!important;border-color:#d8e4df!important;border-left:2px solid var(--cf-teal)!important;color:#415469!important;padding:16px 20px}
+body[data-kv-consulting].institution-feed{background:var(--cf-paper)}
+body[data-kv-consulting].institution-feed main :is(section,article,.topic,form){border-color:var(--cf-line);border-radius:3px;background:#fff;color:var(--cf-body);box-shadow:none}
+body[data-kv-consulting].institution-feed main h1{font-size:clamp(30px,3.4vw,46px);line-height:1.3;color:var(--cf-ink)}
+body[data-kv-consulting].institution-feed main :is(h2,h3){color:var(--cf-ink)}
+body[data-kv-consulting].institution-feed main .issue{padding:24px;border-left:3px solid #bfddd4}
+body[data-kv-consulting].institution-feed main .issue:hover{border-left-color:var(--cf-teal);background:#fbfdfc}
+body[data-kv-consulting].institution-feed main :is(.meta,.scope,.topic p){color:var(--cf-body)}
+body[data-kv-consulting].institution-feed main :is(a,.eyebrow,.topic span){color:var(--cf-teal)}
+body[data-kv-consulting].institution-feed main .notice{background:#e9f3ee;color:var(--cf-body);border-color:#c7ded4}
+body[data-kv-consulting].institution-feed main :is(input,select){border-color:#9ab5af;border-radius:3px;background:#fff;color:var(--cf-ink)}
+body[data-kv-consulting].institution-feed main button{background:var(--cf-teal);color:#fff;border-radius:3px}
+body[data-kv-consulting].institution-feed footer{color:var(--cf-body)}
+body[data-kv-consulting].institution-feed footer a{color:var(--cf-teal)}
+@media(min-width:1081px) and (max-width:1240px){
+  body[data-kv-consulting] .kv-container{width:calc(100% - 48px)}
+  body[data-kv-consulting] .kv-header__bar{gap:8px}
+  body[data-kv-consulting] .kv-nav>a,body[data-kv-consulting] .kv-nav summary{font-size:13px;padding-inline:7px}
+  body[data-kv-consulting] .kv-brand__text{max-width:165px}
+  body[data-kv-consulting] .kv-brand__en{font-size:10px}
+  body[data-kv-consulting] .kv-nav .kv-nav__cta{padding-inline:12px}
+}
+@media(max-width:1080px){
+  body[data-kv-consulting] .kv-container{width:calc(100% - 48px)}
+  body[data-kv-consulting] .kv-header__bar{min-height:72px;gap:0 12px}
+  body[data-kv-consulting] .kv-nav>a,body[data-kv-consulting] .kv-nav summary{font-size:16px;min-height:46px}
+  body[data-kv-consulting] .kv-nav__panel{border:0;border-left:2px solid #b9d9ce;border-radius:0;box-shadow:none}
+  body[data-kv-consulting] .kv-nav .kv-nav__cta{min-height:48px}
+  body[data-kv-consulting] .kv-pagehead{padding-block:42px 36px}
+}
+@media(max-width:600px){
+  body[data-kv-consulting] .kv-container{width:calc(100% - 40px)}
+  body[data-kv-consulting] .kv-brand__mark{width:42px;height:42px;font-size:13px}
+  body[data-kv-consulting] .kv-brand__ko{font-size:16px}
+  body[data-kv-consulting] .kv-brand__en{font-size:10px}
+  body[data-kv-consulting] .kv-pagehead h1{font-size:34px}
+  body[data-kv-consulting] .kv-pagehead .kv-lead{font-size:16px}
+  body[data-kv-consulting] .kv-footer__top{padding-block:40px 28px;gap:28px}
+  body[data-kv-consulting] .kv-footer a{min-height:44px}
+  body[data-kv-consulting].institution-feed main .issue{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-kv-consulting] *,body[data-kv-consulting] *::before,body[data-kv-consulting] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  body[data-kv-consulting] .kv-footer{background:#fff;color:#000;border-top:1px solid #aaa}
+  body[data-kv-consulting] .kv-footer :is(a,p,li,h2,h3,strong){color:#000}
+}
