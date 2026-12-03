@@ -1,7 +1,7 @@
 /* KVMI consulting visual system. Navigation state and data semantics are untouched. */
 :is(body[data-kv-consulting],.kv.kv-shell){
-  --cf-ink:#102b3b;--cf-navy:#0b2545;--cf-teal:#006e68;--cf-mint:#58d7bd;
-  --cf-paper:#f4f7f5;--cf-line:#d8e4df;--cf-body:#415469;
+  --cf-ink:#102b3b;--cf-navy:#0b2938;--cf-teal:#006e68;--cf-mint:#78e1c5;
+  --cf-paper:#f4f6f3;--cf-line:#d8e4df;--cf-body:#415469;
   --kx-ink:var(--cf-ink);--kx-navy:var(--cf-navy);--kx-teal:var(--cf-teal);
   --kx-bg:var(--cf-paper);--kx-line:var(--cf-line);--kx-muted:var(--cf-body);
   --kv-ink:var(--cf-ink);--kv-navy:var(--cf-navy);--kv-navy-900:#0b2635;
@@ -15,29 +15,29 @@ body[data-kv-consulting] :is(h1,h2,h3){letter-spacing:-.045em;word-break:keep-al
 body[data-kv-consulting] :is(button,input,select,textarea){font-family:inherit}
 body[data-kv-consulting] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--cf-teal);outline-offset:4px}
 body[data-kv-consulting] .kv-on-navy :focus-visible{outline-color:var(--cf-mint)}
-body[data-kv-consulting] .kv-container{width:min(1280px,calc(100% - 96px));max-width:1280px;margin-inline:auto}
-body[data-kv-consulting] .kv-header{background:#fff;border-bottom:1px solid #e0e8e5;box-shadow:0 3px 18px #0b254504}
-body[data-kv-consulting] .kv-header__bar{min-height:84px;gap:16px}
+body[data-kv-consulting] .kv-container{width:min(1240px,calc(100% - 96px));max-width:1240px;margin-inline:auto}
+body[data-kv-consulting] .kv-header{background:#fff;border-bottom:1px solid #e0e8e5;box-shadow:0 3px 18px #0b293804}
+body[data-kv-consulting] .kv-header__bar{min-height:80px;gap:16px}
 body[data-kv-consulting] .kv-brand{gap:12px}
 body[data-kv-consulting] .kv-brand__mark{width:46px;height:46px;border-radius:3px;background:var(--cf-navy);color:#fff;box-shadow:inset 0 -3px 0 var(--cf-mint);font-size:14px;font-weight:750;letter-spacing:.025em}
 body[data-kv-consulting] .kv-brand__ko{font-size:17px;font-weight:750;letter-spacing:-.035em;color:var(--cf-ink)}
 body[data-kv-consulting] .kv-brand__en{font-size:11px;color:#526779;letter-spacing:.005em}
 body[data-kv-consulting] .kv-nav>a,body[data-kv-consulting] .kv-nav summary{font-size:14px;font-weight:600;padding-inline:11px;color:var(--cf-ink);transition:color .16s ease,background-color .16s ease}
 body[data-kv-consulting] .kv-nav>a:hover,body[data-kv-consulting] .kv-nav summary:hover{color:var(--cf-teal);background:#f0f7f4}
-body[data-kv-consulting] .kv-nav .kv-nav__cta{background:var(--cf-teal);border:1px solid var(--cf-teal);color:#fff;border-radius:3px;min-height:44px;padding-inline:18px}
+body[data-kv-consulting] .kv-nav .kv-nav__cta{background:var(--cf-teal);border:1px solid var(--cf-teal);color:#fff;border-radius:5px;min-height:44px;padding-inline:20px}
 body[data-kv-consulting] .kv-nav .kv-nav__cta:hover{background:#005c57;color:#fff}
 body[data-kv-consulting] .kv-header .kv-navtoggle{color:var(--cf-ink);background:#fff;border:1px solid #9ab5af;border-radius:3px;box-shadow:none}
-body[data-kv-consulting] .kv-nav__panel{background:#fff;border:1px solid var(--cf-line);border-top:3px solid var(--cf-teal);box-shadow:0 18px 50px #0b254518;border-radius:0 0 4px 4px}
+body[data-kv-consulting] .kv-nav__panel{background:#fff;border:1px solid var(--cf-line);border-top:3px solid var(--cf-teal);box-shadow:0 18px 50px #0b293818;border-radius:0 0 4px 4px}
 body[data-kv-consulting] .kv-nav__panel a{font-size:15px;font-weight:600;color:var(--cf-ink);border-bottom:1px solid #edf2ef}
 body[data-kv-consulting] .kv-nav__panel a:last-child{border-bottom:0}
 body[data-kv-consulting] .kv-nav__panel a:hover{background:#eef7f3;color:var(--cf-teal)}
 body[data-kv-consulting] .kv-nav__panel small{font-size:13px;font-weight:400;color:#526779}
 body[data-kv-consulting] .kv-btn{font-size:15px;font-weight:650;min-height:50px;padding-inline:24px;border-radius:3px;transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease}
-body[data-kv-consulting] .kv-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0b254510}
+body[data-kv-consulting] .kv-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0b293810}
 body[data-kv-consulting] .kv-btn--gold{background:var(--cf-teal);border-color:var(--cf-teal);color:#fff!important}
 body[data-kv-consulting] .kv-btn--gold:hover{background:#005c57;border-color:#005c57;color:#fff!important}
 body[data-kv-consulting] .kv-tag{font-size:12px;letter-spacing:.01em;border-radius:2px;font-weight:600}
-body[data-kv-consulting] .kv-pagehead{--kv-on-navy:var(--cf-ink);--kv-on-navy-muted:var(--cf-body);--kv-gold-on-navy:var(--cf-teal);background:var(--cf-paper);border-bottom:1px solid var(--cf-line);padding-block:64px 56px;color:var(--cf-ink)}
+body[data-kv-consulting] .kv-pagehead{--kv-on-navy:var(--cf-ink);--kv-on-navy-muted:var(--cf-body);--kv-gold-on-navy:var(--cf-teal);background:var(--cf-paper);border-bottom:1px solid var(--cf-line);padding-block:52px 46px;color:var(--cf-ink)}
 body[data-kv-consulting]:not(.cf-publications) .kv-pagehead>.kv-container{padding-block:0}
 body[data-kv-consulting] .kv-pagehead :is(p,.kv-crumb,.kv-crumb a,.kv-pagehead__sub,.kv-pagehead__meta){color:var(--cf-body)}
 body[data-kv-consulting] .kv-pagehead .kv-pagehead__meta b{color:var(--cf-ink)}
@@ -45,7 +45,7 @@ body[data-kv-consulting] .kv-pagehead :is(.kv-eyebrow,.kv-pagehead__meta a){colo
 body[data-kv-consulting] .kv-pagehead :is(.kv-crumb a,.kv-pagehead__meta a):hover{color:var(--cf-teal);text-decoration:underline}
 body[data-kv-consulting] .kv-pagehead.kv-on-navy :focus-visible{outline-color:var(--cf-teal)}
 body[data-kv-consulting] .kv-pagehead :is(h1,.kv-lead,.kv-subtitle){color:var(--cf-ink)}
-body[data-kv-consulting] .kv-pagehead h1{font-size:clamp(36px,3.9vw,56px);line-height:1.22;font-weight:750;max-width:24ch}
+body[data-kv-consulting] .kv-pagehead h1{font-size:clamp(36px,3.9vw,54px);line-height:1.2;font-weight:700;max-width:24ch}
 body[data-kv-consulting] .kv-pagehead .kv-lead{font-size:18px;line-height:1.8;max-width:760px;color:var(--cf-body)}
 body[data-kv-consulting] .kv-pagehead .kv-kicker{color:var(--cf-teal);letter-spacing:.16em;font-size:12px;font-weight:750}
 body[data-kv-consulting]:not(.cf-insights) .page-hero .page-hero__lead>a{color:#8de6ce;text-decoration:underline;text-underline-offset:4px}
@@ -53,7 +53,7 @@ body[data-kv-consulting]:not(.cf-insights) .page-hero .page-hero__lead>a:hover{c
 body[data-kv-consulting]:not(.cf-insights) .page-hero .page-hero__lead>a:focus-visible{outline-color:#8de6ce}
 body[data-kv-consulting] .kv-section{border-color:var(--cf-line)}
 body[data-kv-consulting] main:not(.kv-home) .kv-h2{font-size:clamp(28px,3vw,40px);line-height:1.3;letter-spacing:-.045em}
-body[data-kv-consulting] .kv-card{border-radius:4px;border-color:var(--cf-line);box-shadow:none}
+body[data-kv-consulting] .kv-card{border-radius:8px;border-color:var(--cf-line);box-shadow:0 5px 22px #0b293805}
 body[data-kv-consulting] .kv-field :is(input,select){border:1px solid #9ab5af;border-radius:3px;background:#fff;min-height:48px;color:var(--cf-ink)}
 body[data-kv-consulting] .kv-checks label{font-size:14px;line-height:1.5}
 body[data-kv-consulting] .kv-footer{background:#0b2635;color:#e6f0ed;border-top:4px solid var(--cf-teal)}
@@ -115,4 +115,105 @@ body[data-kv-consulting].institution-feed footer a{color:var(--cf-teal)}
 @media print{
   body[data-kv-consulting] .kv-footer{background:#fff;color:#000;border-top:1px solid #aaa}
   body[data-kv-consulting] .kv-footer :is(a,p,li,h2,h3,strong){color:#000}
+}
+
+
+/* Aligned editorial mastheads and calm, legible working surfaces. */
+body[data-kv-consulting] .kv-header>.kv-container{width:min(1280px,calc(100% - 80px));max-width:1280px}
+body[data-kv-consulting] .kv-header{box-shadow:0 3px 20px #0b293807}
+body[data-kv-consulting] .kv-nav>a:not(.kv-nav__cta){border-radius:4px}
+body[data-kv-consulting] .kv-nav__panel{border-radius:0 0 10px 10px;padding:10px;box-shadow:0 20px 48px #0b29381f}
+body[data-kv-consulting] .kv-nav__panel a{border-radius:4px;padding:12px 14px}
+body[data-kv-consulting] .kv-pagehead h1{margin-top:14px;letter-spacing:-.035em}
+body[data-kv-consulting] .kv-pagehead .kv-crumb{font-size:13px;margin-bottom:24px}
+body[data-kv-consulting] .kv-pagehead .kv-eyebrow{font-size:12px;letter-spacing:.12em}
+body[data-kv-consulting] .kv-pagehead .kv-eyebrow::before{background:var(--cf-teal);width:26px;height:2px}
+body[data-kv-consulting] .kv-pagehead .kv-lead{margin-top:20px;font-size:17px;line-height:1.8}
+body[data-kv-consulting] .kv-footer{border-top-width:2px}
+body[data-kv-consulting] .kv-footer__brand strong{font-size:24px;letter-spacing:-.04em}
+body[data-kv-consulting] .kv-footer__brand>span{font-family:inherit;font-size:13px;letter-spacing:.01em}
+body[data-kv-consulting] .kv-nav>a[aria-current=page]{border-bottom-color:var(--cf-teal)}
+body[data-kv-consulting] .kv-footer__brand p{max-width:32ch}
+/* English homepage uses its existing accessible editorial list. */
+html[lang=en] body[data-kv-consulting] .kv-hero{background:#0b2938;--kv-gold-on-navy:#78e1c5;--kv-on-navy-muted:#c5d6da}
+html[lang=en] body[data-kv-consulting] .kv-hero::before{background:none}
+html[lang=en] body[data-kv-consulting] .kv-hero__grid{padding-block:64px;gap:56px;align-items:center}
+html[lang=en] body[data-kv-consulting] .kv-hero h1{font-size:clamp(38px,4.5vw,62px);line-height:1.12;letter-spacing:-.045em}
+html[lang=en] body[data-kv-consulting] .kv-hero h1 em{color:#78e1c5}
+html[lang=en] body[data-kv-consulting] .kv-hero .kv-btn--gold{background:#78e1c5;border-color:#78e1c5;color:#0b2938!important}
+html[lang=en] body[data-kv-consulting] .kv-hero :focus-visible{outline-color:#78e1c5}
+html[lang=en] body[data-kv-consulting] .kv-hero__aside{background:#123746;border-color:#375361;border-top:2px solid #78e1c5;border-radius:7px;padding:28px}
+html[lang=en] body[data-kv-consulting] .kv-mini li{padding-block:18px}
+html[lang=en] body[data-kv-consulting] .kv-hero__lead-by a{display:inline-block;color:#78e1c5}
+/* Statistics keeps its own data and printing model; these rules only style it. */
+body[data-kv-consulting] main.wrap{width:min(1240px,calc(100% - 96px));max-width:1240px;margin-inline:auto;padding-inline:0}
+body[data-kv-consulting] main.wrap .page-heading{padding-block:44px 36px}
+body[data-kv-consulting] main.wrap .page-heading h1{font-size:clamp(36px,4.1vw,54px);font-weight:700;line-height:1.2;letter-spacing:-.035em;margin:14px 0 18px}
+body[data-kv-consulting] main.wrap .page-heading p{font-size:17px;line-height:1.75;max-width:880px}
+body[data-kv-consulting] main.wrap .breadcrumb{font-size:13px;margin-bottom:24px}
+body[data-kv-consulting] main.wrap .eyebrow{color:var(--cf-teal);font-size:12px;font-weight:700;letter-spacing:.12em}
+body[data-kv-consulting] main.wrap .eyebrow::before{background:var(--cf-teal);width:26px;height:2px}
+body[data-kv-consulting] .workspace{border:1px solid #ceddd6;border-radius:10px;box-shadow:0 8px 30px #0b293806;grid-template-columns:290px minmax(0,1fr)}
+body[data-kv-consulting] .workspace .sidebar{border-radius:10px 0 0 10px;background:#f4f6f3;padding:24px 18px}
+body[data-kv-consulting] .workspace .sidebar label{font-size:14px}
+body[data-kv-consulting] .workspace .sidebar input{font-size:15px;min-height:48px;border-color:#8ca79c;border-radius:5px}
+body[data-kv-consulting] .workspace .category-list{gap:6px;margin-block:18px}
+body[data-kv-consulting] .workspace .category-list button{font-size:12px;border-radius:4px;min-height:40px;background:#fff;border-color:#b7ccc2;padding:8px 10px}
+body[data-kv-consulting] .workspace .category-list button[aria-pressed=true]{background:var(--cf-teal);border-color:var(--cf-teal);color:#fff}
+body[data-kv-consulting] .workspace .dataset-button{font-size:14px;line-height:1.5;padding:14px 12px;border-radius:4px}
+body[data-kv-consulting] .workspace .dataset-button small{font-size:12px}
+body[data-kv-consulting] .workspace .dataset-button[aria-current=true]{border-left:3px solid var(--cf-teal);background:#fff;color:var(--cf-ink);box-shadow:0 3px 12px #0b293807}
+body[data-kv-consulting] .workspace .list-count{font-size:13px}
+body[data-kv-consulting] .workspace .detail{padding:32px}
+body[data-kv-consulting] .workspace .detail h2{font-size:30px;line-height:1.35;letter-spacing:-.035em}
+body[data-kv-consulting] .workspace .dataset-id{font-size:12px;font-weight:650}
+body[data-kv-consulting] .workspace .meta-grid{background:#f7f9f6;padding:20px;border:1px solid #e0e8e1;border-radius:6px;gap:16px 24px}
+body[data-kv-consulting] .workspace .meta-grid dt{font-size:12px}
+body[data-kv-consulting] .workspace .meta-grid dd{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+body[data-kv-consulting] .workspace .detail-note{font-size:14px;background:#f4f6f3;border-left-color:var(--cf-teal);border-radius:0 4px 4px 0}
+body[data-kv-consulting] .workspace .control label{font-size:13px}
+body[data-kv-consulting] .workspace .control :is(input,select){font-size:15px;border-radius:5px;border-color:#8ca79c;min-height:46px}
+body[data-kv-consulting] .workspace .control-action{font-size:14px;border-radius:5px;min-height:46px}
+body[data-kv-consulting] .workspace .bar-row{font-size:13px;margin-block:16px}
+body[data-kv-consulting] .workspace :is(.chart-status,.table-status,.source-box){font-size:13px}
+body[data-kv-consulting] .workspace .table-scroll table{font-size:13px}
+body[data-kv-consulting] .workspace .table-scroll thead th{background:#0b2938;color:#fff}
+@media(max-width:1080px){
+ body[data-kv-consulting] .kv-header>.kv-container{width:calc(100% - 48px)}
+ body[data-kv-consulting] .kv-nav__panel{padding:0 0 0 8px;border-radius:0;box-shadow:none}
+ body[data-kv-consulting] main.wrap{width:calc(100% - 48px)}
+ body[data-kv-consulting] .workspace{grid-template-columns:248px minmax(0,1fr)}
+ body[data-kv-consulting] .workspace .detail{padding:24px}
+ html[lang=en] body[data-kv-consulting] .kv-hero__grid{gap:36px;padding-block:48px}
+}
+@media(max-width:760px){
+ body[data-kv-consulting] .workspace{display:block}
+ body[data-kv-consulting] .workspace .sidebar{border-radius:10px 10px 0 0;padding:22px 18px}
+ body[data-kv-consulting] .workspace .detail{padding:24px 18px}
+ body[data-kv-consulting] .workspace .detail h2{font-size:26px}
+ body[data-kv-consulting] .workspace .bar-row{font-size:12px}
+ body[data-kv-consulting] .workspace .meta-grid{padding:16px;gap:16px}
+}
+@media(max-width:600px){
+ body[data-kv-consulting] .kv-header>.kv-container,body[data-kv-consulting] main.wrap{width:calc(100% - 40px)}
+ body[data-kv-consulting] main.wrap .page-heading{padding-block:28px}
+ body[data-kv-consulting] main.wrap .page-heading h1{font-size:34px}
+ body[data-kv-consulting] main.wrap .page-heading p{font-size:16px}
+ body[data-kv-consulting] .kv-pagehead .kv-crumb,body[data-kv-consulting] main.wrap .breadcrumb{margin-bottom:18px}
+ html[lang=en] body[data-kv-consulting] .kv-hero__grid{padding-block:36px}
+ html[lang=en] body[data-kv-consulting] .kv-hero h1{font-size:40px}
+ html[lang=en] body[data-kv-consulting] .kv-hero__aside{padding:22px}
+}
+@media print{
+ body[data-kv-consulting] main.wrap{width:auto;max-width:none}
+ body[data-kv-consulting] main.wrap .page-heading{padding:0 0 20px}
+ body[data-kv-consulting] main.wrap .page-heading h1{font-size:28px;margin:0 0 10px}
+ body[data-kv-consulting] main.wrap .page-heading p{font-size:14px;line-height:1.5;margin:0}
+ body[data-kv-consulting] .workspace,body[data-kv-consulting] .workspace .detail{display:block;border:0;box-shadow:none;padding:0}
+ body[data-kv-consulting] .workspace .meta-grid{background:#fff;padding:12px 16px}
+ body[data-kv-consulting] .workspace .source-box{margin-top:16px;padding-top:12px}
+ body[data-kv-consulting] .workspace .source-box p{margin:5px 0}
+ body[data-kv-consulting] .workspace .table-scroll thead th{background:#eee;color:#000}
+ html[lang=en] body[data-kv-consulting] .kv-hero,html[lang=en] body[data-kv-consulting] .kv-hero__aside{background:#fff;border-color:#aaa;color:#000}
+ html[lang=en] body[data-kv-consulting] .kv-hero :is(h1,h2,em,p,a,span,strong){color:#000}
 }
