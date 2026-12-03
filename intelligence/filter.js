@@ -1,27 +1,27 @@
-"use strict";
-const form = document.getElementById("filter");
-const rows = [...document.querySelectorAll(".issue")];
-const english = document.documentElement.lang.toLowerCase().startsWith("en");
-function apply() {
-  const q = document.getElementById("query").value.trim().toLocaleLowerCase();
-  const topic = document.getElementById("topic").value;
-  const publisher = document.getElementById("publisher").value;
-  let count = 0;
-  for (const row of rows) {
-    const show = (!q || row.textContent.toLocaleLowerCase().includes(q)) &&
-      (!topic || row.dataset.topic.split(" ").includes(topic)) &&
-      (!publisher || row.dataset.publisher === publisher);
-    row.hidden = !show;
-    if (show) count++;
+/* Filtering never replaces source rows or persists free-text search terms. */
+(function () {
+  'use strict';
+  var form = document.getElementById('filter');
+  var rows = Array.from(document.querySelectorAll('.issue'));
+  if (!form || !window.kvListPager || !rows.length) return;
+  var query = document.getElementById('query');
+  var topic = document.getElementById('topic');
+  var publisher = document.getElementById('publisher');
+  var list = document.getElementById('issue-list');
+  var pager = window.kvListPager({rows: rows, status: document.getElementById('result-count'), query: query, start: list || rows[0], end: list || rows[rows.length - 1], empty: document.getElementById('empty'), label: '공식 자료'});
+  function apply() {
+    var term = query.value.trim().toLocaleLowerCase();
+    pager.filter(rows.filter(function (row) {
+      return (!term || row.textContent.toLocaleLowerCase().includes(term)) &&
+        (!topic || !topic.value || (row.dataset.topic || '').split(' ').includes(topic.value)) &&
+        (!publisher || !publisher.value || row.dataset.publisher === publisher.value);
+    }));
   }
-  document.getElementById("result-count").textContent = english ?
-    String(count) + " results" : (q || topic || publisher ? "검색 결과 " : "전체 ") + count + "건";
-  document.getElementById("empty").hidden = count !== 0;
-}
-form.addEventListener("submit", e => { e.preventDefault(); apply(); });
-form.addEventListener("input", apply);
-form.addEventListener("change", apply);
-form.addEventListener("reset", () => setTimeout(apply, 0));
-// History traversal can restore controls after pageshow dispatch.
-window.addEventListener("pageshow", () => setTimeout(apply, 0));
-apply();
+  form.addEventListener('submit', function (e) { e.preventDefault(); apply(); });
+  form.addEventListener('input', function (e) { if (!e.isComposing) apply(); });
+  form.addEventListener('compositionend', apply);
+  form.addEventListener('change', apply);
+  form.addEventListener('reset', function () { setTimeout(function () { apply(); query.focus(); }, 0); });
+  window.addEventListener('pageshow', function () { setTimeout(apply, 0); });
+  apply();
+})();

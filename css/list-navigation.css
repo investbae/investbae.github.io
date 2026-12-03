@@ -1,0 +1,17 @@
+/* Scoped additions: source-list content and statistical cells stay intact. */
+.kv-list-pages{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0;padding:12px 0;border-block:1px solid #bdcbd7}
+.kv-list-pages :is(button,select),.kv-table-search :is(button,input){font:inherit;min-height:44px;border:1px solid #71879a;border-radius:4px;padding:8px 12px;background:#fff;color:#132b46;max-width:100%}
+.kv-list-pages button,.kv-table-search button{cursor:pointer}
+.kv-list-pages button:disabled,.kv-list-pages select:disabled{opacity:1;background:#e5ebf0;color:#586673;cursor:default}
+.kv-list-pages a,.kv-table-links a{display:inline-flex;align-items:center;min-height:44px;color:#075d60;text-underline-offset:4px}
+.kv-list-pages a{margin-left:auto}
+.kv-list-status,[id^="table-query-"],#filter{scroll-margin-top:110px}
+.kv-table-search{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0;padding:16px;background:#eef4f8;border:1px solid #bdcbd7}
+.kv-table-search label{font-weight:600}.kv-table-search input{flex:1;min-width:120px}.kv-table-search .kv-list-status{flex-basis:100%;margin:0}
+.kv-table-links{display:flex;gap:20px;flex-wrap:wrap;margin:12px 0}
+.kv-list-pages :focus-visible,.kv-table-search :focus-visible,.kv-list-status:focus-visible{outline:3px solid #087b77;outline-offset:4px}
+.kv-paged-table [hidden]{display:none!important}
+@media(max-width:480px){.kv-list-pages{gap:8px}.kv-list-pages a{margin-left:0;flex-basis:100%}}
+@media print{.kv-list-pages,.kv-table-search{display:none!important}.kv-paged-table tr[hidden]{display:table-row!important}.issue[hidden]{display:block!important}}
+
+body.institution-feed[data-kx-upgrade] main .kv-list-pages button:disabled{background:#e5ebf0;color:#586673;cursor:default}

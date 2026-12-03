@@ -105,6 +105,9 @@
       var signup = form.getAttribute('name') === 'signup';
       var subject = signup ? '[KVMI] 자료·소식 구독 신청' : msg('[KVMI] 연구·자문 문의', '[KVMI] Research inquiry');
       var lines = [subject, ''];
+      var noticeVersion = form.getAttribute('data-notice-version');
+      if (noticeVersion) lines.push(msg('동의 안내 버전: ', 'Consent notice version: ') + noticeVersion);
+      if (signup) lines.push('기본 구독 범위: 요청한 연구·정책 자료 및 해당 자료의 발간·수정 안내(행사·서비스 홍보 제외)');
       new FormData(form).forEach(function (value, key) { lines.push(fieldLabel(key) + ': ' + String(value)); });
       fields.querySelectorAll('input[type=checkbox]').forEach(function (input) {
         if (!input.checked) lines.push(fieldLabel(input.name) + ': ' + msg('동의하지 않음', 'Not agreed'));

@@ -1,0 +1,13 @@
+/* Scoped policy and subscription refinements. */
+.prose h2{font-size:1.3rem;margin:2.2rem 0 .75rem;color:var(--text,#16243a)}
+.prose h3{font-size:1.08rem;margin:1.5rem 0 .5rem}
+.prose li{margin:.65rem 0;line-height:1.8}
+.prose a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.privacy-summary{padding:1.2rem;border-left:4px solid #8a5d27;background:#f0ede5;color:#24364b}
+form[name="signup"] [data-optional-field]:disabled{background:#e4e8ec!important;border:1px dashed #6b7785!important;color:#435368!important;cursor:not-allowed;opacity:1}
+form[name="signup"] [data-optional-field]:disabled::placeholder{color:#526276;opacity:1}
+form[name="signup"] [data-optional-field]:enabled{background:#fff!important;border:1px solid #65788e!important;color:#16243a!important}
+form[name="signup"] .signup-consent .ttl{color:#16243a}
+.privacy-history details{border:1px solid #b8c3cd;padding:1rem;margin:1rem 0}
+.privacy-history summary{cursor:pointer;font-weight:700;line-height:1.7}
+.privacy-history .archive-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;line-height:1.8;margin-top:1.5rem}

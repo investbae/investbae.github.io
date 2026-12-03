@@ -1,0 +1,15 @@
+/* KVMI audited usability refinements; progressive enhancement keeps HTML readable. */
+.skip-link { position:fixed!important; left:16px!important; top:-200px!important; z-index:10000!important; padding:12px 18px!important; color:#fff!important; background:#162e49!important; border:2px solid #fff!important; border-radius:4px!important; text-decoration:underline!important; font:700 15px/1.5 system-ui,sans-serif!important; }
+.skip-link:focus,.skip-link:focus-visible { top:12px!important; outline:3px solid #0c9b91!important; outline-offset:3px!important; }
+[data-optional-field]:disabled { background:#e9edf1!important; border:1px dashed #6a7887!important; color:#435367!important; opacity:1!important; cursor:not-allowed; }
+.kv-optional-hint { display:block; margin-top:6px; font-size:12px; line-height:1.5; font-weight:400; color:#435367; }
+[data-optional-field]:not(:disabled)+.kv-optional-hint { display:none; }
+.kv-recovery-links { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 20px; max-width:560px; margin-inline:auto; }
+.kv-recovery-links a { display:inline-block; white-space:nowrap; padding:5px 0; }
+
+/* D07: loaded after the legacy universe fix sheets; cover text areas on desktop too. */
+.u-hero::before { inset:0; background:linear-gradient(90deg,rgba(5,8,17,.98) 0%,rgba(5,8,17,.96) 84%,rgba(5,8,17,.82) 100%); }
+@media(max-width:768px) { .u-hero::before { background:rgba(5,8,17,.97); } }
+
+/* The opaque footer replaces the old oversized decorative glow. */
+.u-foot::before { content:none; }

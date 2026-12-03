@@ -7,7 +7,12 @@
       "output": "/data/laws.json",
       "record_count": 8,
       "status": "candidate_valid",
-      "title": "벤처·투자 핵심 법령 현황"
+      "title": "벤처·투자 핵심 법령 현황",
+      "item_metadata_checked_at": "2026-08-23T18:29:03.652535+09:00",
+      "catalog_observed_at": "2026-10-18T06:17:05.260388+09:00",
+      "source_retrieved_at": null,
+      "no_change_verified_at": null,
+      "deployment_integrity_checked_at": null
     },
     {
       "checked_at": "2026-10-18T06:17:06.583483+09:00",
@@ -16,7 +21,12 @@
       "output": "/data/bills.json",
       "record_count": 60,
       "status": "candidate_valid",
-      "title": "벤처·자본시장 관련 발의 의안"
+      "title": "벤처·자본시장 관련 발의 의안",
+      "item_metadata_checked_at": "2026-08-23T18:29:05.950846+09:00",
+      "catalog_observed_at": "2026-10-18T06:17:06.583483+09:00",
+      "source_retrieved_at": null,
+      "no_change_verified_at": null,
+      "deployment_integrity_checked_at": null
     },
     {
       "checked_at": null,
@@ -25,7 +35,11 @@
       "output": "/data/venture-investment.json",
       "record_count": null,
       "status": "disabled",
-      "title": "벤처투자 공식통계(KOSIS)"
+      "title": "벤처투자 공식통계(KOSIS)",
+      "catalog_observed_at": null,
+      "source_retrieved_at": null,
+      "no_change_verified_at": null,
+      "deployment_integrity_checked_at": null
     },
     {
       "checked_at": null,
@@ -34,11 +48,22 @@
       "output": "/data/venture-companies.json",
       "record_count": null,
       "status": "disabled",
-      "title": "벤처확인기업 명단(공공데이터포털)"
+      "title": "벤처확인기업 명단(공공데이터포털)",
+      "catalog_observed_at": null,
+      "source_retrieved_at": null,
+      "no_change_verified_at": null,
+      "deployment_integrity_checked_at": null
     }
   ],
   "generated_at": "2026-10-18T06:17:06.603302+09:00",
   "release_id": "20261018T061701",
   "schema_version": "1.0",
-  "timezone": "Asia/Seoul"
+  "timezone": "Asia/Seoul",
+  "date_semantics": {
+    "checked_at": "이전 카탈로그에 기록된 관측시점. 원문 재수집·변경 없음 확인·배포 무결성 점검을 보증하지 않음",
+    "item_metadata_checked_at": "실제 공개 항목 파일 metadata.checked_at 값",
+    "source_retrieved_at": "원문 회수시점; 확인 증거 없으면 null",
+    "no_change_verified_at": "변경 없음 확인시점; 확인 증거 없으면 null",
+    "deployment_integrity_checked_at": "배포 무결성 점검시점; 확인 증거 없으면 null"
+  }
 }

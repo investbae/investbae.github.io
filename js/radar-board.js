@@ -6,6 +6,7 @@
         catch(e){ return "https://www.law.go.kr"; }
       }
       function fmtDate(d){ var m=String(d||"").replace(/[-.]/g,"").match(/^(\d{4})(\d{2})(\d{2})$/); return m? m[1]+"."+m[2]+"."+m[3] : String(d||""); }
+      function ageLabel(d){var elapsed=daysUntil(String(d||'').slice(0,10));return elapsed!==null&&elapsed<0?Math.abs(elapsed)+'일 경과 · 현재 상태 재확인 필요':'현재 상태는 공식 원문에서 확인';}
       // 분야 키워드 매핑 (법령·안건명 → 4개 분야, 그 외 기타)
       function fieldOf(t){
         t = t||"";
@@ -38,7 +39,7 @@
         var src = r.dept ? esc(r.dept) : "법제처";
         var checked = r.collected_date || META_DATE;
         var ef = daysUntil(r.ef_date)!==null ? "🗓️ 자료상 시행 "+esc(r.effective_display || fmtDate(r.ef_date)) : "🗓️ 시행일 미확인";
-        return '<div class="gate"><span>🏛️ <b>'+(r.dept?'소관':'출처')+'</b> '+src+'</span><span>자동수집 · 원문 확인 필요</span><span>🗓️ 수집일 '+esc(checked)+'</span><span>'+ef+'</span></div>';
+        return '<div class="gate"><span>🏛️ <b>'+(r.dept?'소관':'출처')+'</b> '+src+'</span><span>고정 수집판 · 원문 확인 필요</span><span>🗓️ 수집일 '+esc(checked)+' · '+esc(ageLabel(checked))+'</span><span>'+ef+'</span></div>';
       }
       function card(r){
         var titleTxt = esc(r.title);
@@ -75,7 +76,7 @@
           var when=(s.updated_at||"").slice(0,10);
           var suffix=/^\d{4}-\d{2}-\d{2}$/.test(when) ? " (상태 기록일: "+when+")" : "";
           if(s.status==="hold") updateStatus.textContent="핵심 법령·발의 의안은 각 자료의 확인일을, 관측 보드는 아래 수집일을 확인하세요. 최신 개정과 현재 효력은 법제처 원문에서 확인하세요.";
-          else if(s.status==="ok") updateStatus.textContent="최근 갱신 점검이 완료됐습니다. 자료별 수집일과 원문을 확인해 주세요."+suffix;
+          else if(s.status==="ok") updateStatus.textContent="과거 상태 기록은 정상(ok)입니다."+suffix+" · "+ageLabel(when)+". 현재 자동갱신 실행 여부를 뜻하지 않습니다. 법령·의안 원자료 점검기록과 관측 보드 수집일은 각각 아래에 표시합니다.";
           else updateStatus.textContent="갱신 상태를 확인할 수 없습니다. 아래 자료의 수집일과 원문을 확인해 주세요.";
         }).catch(function(){updateStatus.textContent="갱신 상태를 불러오지 못했습니다. 아래 자료의 수집일과 원문을 확인해 주세요.";});
       }
@@ -83,7 +84,7 @@
         if(!d || !Array.isArray(d.recent) || !Array.isArray(d.upcoming)) throw new Error("Invalid radar data");
         META_DATE = d.collected_date||"";
         document.getElementById("meta").innerHTML =
-          '게시 자료 수집일 <b>'+esc(d.collected_date||"")+'</b> · 출처 <b>'+esc(d.source||"법제처 국가법령정보")+'</b> · 관측 키워드 <b>'+esc((d.keywords&&d.keywords.length)?d.keywords.join("·"):"벤처투자·벤처기업·가상자산·신기술사업금융 등")+'</b> · 현재 효력과 개정 여부는 원문에서 확인하세요.';
+          '고정 수집판 · 게시 자료 수집일 <b>'+esc(d.collected_date||"")+'</b> · '+esc(ageLabel(d.collected_date))+' · 출처 <b>'+esc(d.source||"법제처 국가법령정보")+'</b> · 관측 키워드 <b>'+esc((d.keywords&&d.keywords.length)?d.keywords.join("·"):"벤처투자·벤처기업·가상자산·신기술사업금융 등")+'</b> · 현재 효력과 개정 여부는 원문에서 확인하세요.';
         // recent/upcoming/ppc 통합
         BOARD = [].concat(d.recent||[], d.upcoming||[]);
         var board=document.getElementById("board");

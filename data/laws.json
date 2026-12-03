@@ -20,7 +20,15 @@
     "source_updated_at": null,
     "source_url": "https://www.law.go.kr/DRF/lawSearch.do",
     "unit": null,
-    "license_url": "https://open.law.go.kr/LSO/information/guide.do"
+    "license_url": "https://open.law.go.kr/LSO/information/guide.do",
+    "snapshot_as_of": "2026-08-23T18:29:03.652535+09:00",
+    "snapshot_status": "수집 당시 고정판; 현재 효력·이후 개정 확인 아님",
+    "metadata_corrected_at": "2026-12-03",
+    "metadata_correction_scope": "MST283193의 부칙 제1조 단계 시행일 구조화; 수집 시점·판본·다른 법령 유지",
+    "source_retrieved_at": null,
+    "no_change_verified_at": null,
+    "deployment_integrity_checked_at": null,
+    "date_semantics": "checked_at은 원자료에 남은 점검기록 시점. 원문 회수시점·변경 없음 확인·배포 무결성 검사는 별도 증거 없으면 null. status_code와 pending_amendments는 snapshot_as_of 당시 값."
   },
   "records": [
     {
@@ -106,7 +114,7 @@
     },
     {
       "category": "자본시장",
-      "effective_date": "20260804",
+      "effective_date": "20260203",
       "law_id": "010513",
       "law_name": "자본시장과 금융투자업에 관한 법률",
       "law_serial_number": "283193",
@@ -141,13 +149,41 @@
           "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283193",
           "promulgation_date": "20260203",
           "promulgation_number": "21324",
-          "revision_type": "일부개정"
+          "revision_type": "일부개정",
+          "effective_scope": "제166조의 개정규정",
+          "effective_date_basis": "법률 제21324호 부칙 제1조 단서; 본칙 전체의 시행예정일이 아님"
         }
       ],
       "promulgation_date": "20260203",
       "promulgation_number": "21324",
       "revision_type": "일부개정",
-      "status_code": "현행"
+      "status_code": "현행",
+      "effective_date_basis": "법률 제21324호(2026.2.3.) 부칙 제1조 본문",
+      "effective_schedule": [
+        {
+          "scope": "본칙(별도 시행 조문 제외)",
+          "effective_date": "20260203",
+          "basis": "법률 제21324호 부칙 제1조 본문: 공포한 날"
+        },
+        {
+          "scope": "제50조제1항 단서",
+          "effective_date": "20260804",
+          "basis": "법률 제21324호 부칙 제1조 단서: 공포 후 6개월"
+        },
+        {
+          "scope": "제166조",
+          "effective_date": "20270204",
+          "basis": "법률 제21324호 부칙 제1조 단서: 공포 후 1년"
+        }
+      ],
+      "effective_schedule_source": {
+        "law_serial_number": "283193",
+        "promulgation_number": "21324",
+        "official_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283193",
+        "addendum_article": "제1조",
+        "verified_at": "2026-12-03",
+        "source_sha256": "feb550485167b1bf72fc791f46c629ba96d5dc3751fa2d7e78593ebf121f5337"
+      }
     },
     {
       "category": "여신금융·신기술사업금융",

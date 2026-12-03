@@ -14,7 +14,7 @@
   <meta property="og:description" content="우주의 500여 현상과 탐사 함대 — 벤처 생태계의 은유.">
   <meta property="og:image" content="https://kvmi.co.kr/assets/og-image.png?v=f78536c6a534">
 
-  <link rel="stylesheet" href="/css/pretendard.css?v=ac5526c694c4">
+  <link rel="stylesheet" href="/css/pretendard.css?v=04f3fd6704ac">
   <link rel="preload" as="image" href="/assets/cosmos-mobile.webp?v=a1385e8cadad" type="image/webp" fetchpriority="high"
         media="(max-width: 768px) and (orientation: portrait) and (max-aspect-ratio: 3/5)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231F3864'/%3E%3Ctext x='30' y='46' font-size='34' font-weight='800' fill='%23C9A227' text-anchor='middle' font-family='sans-serif'%3EK%3C/text%3E%3Ctext x='70' y='46' font-size='34' font-weight='800' fill='%23C9A227' text-anchor='middle' font-family='sans-serif'%3EV%3C/text%3E%3Ctext x='30' y='88' font-size='34' font-weight='800' fill='%23C9A227' text-anchor='middle' font-family='sans-serif'%3EM%3C/text%3E%3Ctext x='70' y='88' font-size='34' font-weight='800' fill='%23C9A227' text-anchor='middle' font-family='sans-serif'%3EI%3C/text%3E%3C/svg%3E">
@@ -84,9 +84,17 @@
       .u-stat-sub{ display:none; }                                       /* 긴 괄호 주석은 모바일 생략 */
       .u-hint{ margin-top:14px; font-size:12px; color:#7A849E; }
     }
+  
+    /* Reading areas keep the art behind a calm, opaque surface. */
+    .u-hero { position:relative; isolation:isolate; padding-top:24px; }
+    .u-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(5,8,17,.98) 0%,rgba(5,8,17,.96) 84%,rgba(5,8,17,.82) 100%); border-top:1px solid rgba(201,215,232,.16); border-radius:0 22px 0 0; }
+    .u-foot { background:#050811; pointer-events:auto; }
+    .u-hero p,.u-stats div,.u-legend span { color:#bac5d9; }
+    @media(max-width:768px) { .u-hero::before { background:rgba(5,8,17,.97); border-radius:18px 18px 0 0; } }
   </style>
 <meta name="kvmi-author-review" content="pending">
-<link rel="stylesheet" href="/css/fix-20261015.css?v=ad18b96b7fb4"><link rel="stylesheet" href="/css/fix-20261031.css?v=fb181803c88c"></head>
+<link rel="stylesheet" href="/css/fix-20261015.css?v=ad18b96b7fb4"><link rel="stylesheet" href="/css/fix-20261031.css?v=fb181803c88c"><link rel="stylesheet" href="/css/audit-remediation.css?v=a6aeb750c706">
+</head>
 <body>
   <canvas id="universe" aria-hidden="true"></canvas>
   <div class="u-wrap">
@@ -111,7 +119,7 @@
       </div>
       <noscript><style>.u-hint,.u-stats > div:nth-child(2){display:none}</style><p class="u-nojs" style="margin-top:18px;font-size:12.5px;color:#aab6ca">JavaScript가 꺼져 있어 움직이는 효과와 조작 버튼 없이 정적 화면만 보여 줍니다.</p></noscript>
       <p class="u-hint"><span class="u-hint-mouse">마우스를 움직이면 시차(parallax)로 공간이 반응합니다 · 우측 상단 버튼으로 효과를 끌 수 있습니다.</span><span class="u-hint-touch">화면을 손끝으로 끌면 시차(parallax)로 공간이 움직입니다 · 우측 상단 ⏸ 버튼으로 움직임을 멈출 수 있습니다.</span></p>
-    </div><footer class="u-foot" style="position:relative;z-index:2;padding:0 30px 14px;font-size:12px;color:#aab6ca;text-align:left"><p class="review-status" style="margin:0 0 4px">게시 내용 검수 2026-09-23 · 대표 연구자 확인 진행 중</p><p style="margin:0">© 2026 벤처시장연구원 (Korea Venture Market Institute). All rights reserved.</p><p class="kv-asset-credit" style="padding:12px 24px;margin:0;font-size:13px"><a href="/credits.html" style="color:inherit;text-underline-offset:4px">이미지·서체 이용 안내</a></p></footer>
+    </div><footer class="u-foot" style="position:relative;z-index:2;padding:0 30px 14px;font-size:12px;color:#aab6ca;text-align:left"><p class="review-status" style="margin:0 0 4px">게시 내용 검수 2026-09-23</p><p style="margin:0">© 2026 벤처시장연구원 (Korea Venture Market Institute). All rights reserved.</p><p class="kv-asset-credit" style="padding:12px 24px;margin:0;font-size:13px"><a href="/credits.html" style="color:inherit;text-underline-offset:4px">이미지·서체 이용 안내</a></p></footer>
   </div>
 
   <script src="/js/universe-toggle.js?v=3d864954fef1"></script>

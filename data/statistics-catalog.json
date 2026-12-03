@@ -1,5 +1,5 @@
 {
-  "edition": "2026-10-01 수록판",
+  "edition": "2026-12-03 일부 자료 보완판(자료별 기준일 별도)",
   "datasets": [
     {
       "provider": "중소벤처기업부",
@@ -276,7 +276,7 @@
       "sourceIds": [
         "MSS-regions"
       ],
-      "note": "보도자료 표의 수치를 옮겨 새로 작성한 표. 원표·도표는 싣지 않는다. 보도자료 4쪽 표에서 5계열을 발췌했다. 시도별 전표는 원문 참조.",
+      "note": "보도자료 표의 수치를 옮겨 새로 작성한 표. 원표·도표는 싣지 않는다. 보도자료 4쪽 표에서 5계열을 발췌했다. 시도별 전표는 원문 참조. 공표 원문에서 수도권·비수도권·해외의 합은 2022년 41,532억원으로 공표 합계 41,529억원보다 3억원 크고, 2025년 27,954억원으로 공표 합계 27,955억원보다 1억원 작습니다. 대전은 비수도권에 포함되므로 합산에서 제외합니다. 공표값을 유지하며 차이의 원인은 확인되지 않았습니다.",
       "transformation": "보도자료 표의 수치를 옮겨 새로 작성한 표. 원표·도표는 싣지 않는다. 보도자료 4쪽 표에서 5계열을 발췌했다. 시도별 전표는 원문 참조.",
       "category": "업종·지역",
       "chartColumns": [
@@ -742,7 +742,7 @@
       "provider": "한국벤처투자",
       "population": "한국모태펀드 자조합",
       "unit": "억원",
-      "period": "2004–2024 연간",
+      "period": "2004–2025 연간 · 2025-12-31 기준판",
       "columns": [
         "년도",
         "3년이하(초기)",
@@ -806,57 +806,57 @@
         ],
         [
           2013,
-          3026,
+          3024,
           2246,
           5758
         ],
         [
           2014,
-          3989,
+          3987,
           3239,
           6069
         ],
         [
           2015,
-          5483,
-          4495,
+          5470,
+          4503,
           8066
         ],
         [
           2016,
-          6517,
-          4717,
+          6507,
+          4724,
           6200
         ],
         [
           2017,
-          6397,
-          4532,
-          7008
+          6516,
+          4542,
+          6873
         ],
         [
           2018,
-          7499,
-          8966,
-          7929
+          7460,
+          9008,
+          7923
         ],
         [
           2019,
-          10191,
-          11901,
-          8789
+          10192,
+          12100,
+          8584
         ],
         [
           2020,
           11418,
-          12097,
+          12067,
           8754
         ],
         [
           2021,
-          10232,
-          17534,
-          11897
+          10240,
+          17564,
+          11902
         ],
         [
           2022,
@@ -866,20 +866,26 @@
         ],
         [
           2023,
-          6890,
+          6889,
           9584,
-          8514
+          8460
         ],
         [
           2024,
           6488,
           9684,
-          12717
+          12732
+        ],
+        [
+          2025,
+          5481,
+          12012,
+          13502
         ]
       ],
       "sourceUrl": "https://www.data.go.kr/data/15090948/fileData.do",
       "rights": "이용허락범위 제한 없음",
-      "note": "전체 벤처시장과 별도 모집단. 원자료의 3-7년 구간 명칭을 보존했다. 열 간 합계는 반올림 차이가 있을 수 있으며 다른 자료와 강제로 맞추지 않는다.",
+      "note": "전체 벤처시장과 별도 모집단. 원자료의 3-7년 구간 명칭을 보존했다. 열 간 합계는 반올림 차이가 있을 수 있으며 다른 자료와 강제로 맞추지 않는다. 2026-12-03에 회수한 공식 2025-12-31 기준판 전체를 사용하며 이전 판본과 혼합하지 않았습니다. 이전 게시 가공판과 변경 이력은 출처 보존 기록에서 확인할 수 있습니다.",
       "columnUnits": [
         "년",
         "억원",
@@ -891,26 +897,34 @@
       ],
       "sourceTitle": "한국벤처투자_한국모태펀드 업력별 신규 투자 실적",
       "publicationDate": "2026-01-05",
-      "referenceDate": "2024-12-31",
+      "referenceDate": "2025-12-31",
       "licenseUrl": "https://www.data.go.kr/data/15090948/fileData.do",
-      "checked": "2026-09-22",
-      "transformation": "원자료의 행과 값을 바꾸지 않고 옮겨 실었다.",
+      "checked": "2026-12-03",
+      "transformation": "공식 2025-12-31 기준 CSV 전체 22행의 연도·3개 업력별 수치 전사. 숫자형 변환 외 계산·보간 없음.",
       "category": "모태펀드",
       "chartColumns": [
         1,
         2,
         3
       ],
-      "rightsChecked": "2026-10-01",
+      "rightsChecked": "2026-12-03",
       "allowedActions": [
         "display",
         "transform",
         "download"
       ],
       "downloadScope": "개인·업체 식별정보를 제외한 이 표의 수치와 메타데이터",
-      "sourceAccessed": "2026-10-01",
+      "sourceAccessed": "2026-12-03",
       "licenseEvidence": "공공데이터포털 해당 파일자료 상세의 이용허락범위",
-      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계"
+      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계",
+      "sourceUpdatedAt": "2026-09-30",
+      "sourceVersion": "한국벤처투자_한국모태펀드 업력별 신규 투자 실적_20251231",
+      "sourceSha256": "22647215b4eedca477a1a0db65131bf81cca30febdcbfc65f8b46da6685d24a3",
+      "retrievedAt": "2026-12-03T14:27:23.834716+00:00",
+      "provenanceUrl": "/data/sources/2026-12-03/provenance.json",
+      "previousVersionUrl": "/data/archive/statistics-five-before-20261203.json",
+      "archiveUrl": "/data/sources/2026-12-03/OD-15090948-original.csv",
+      "transformationVersion": "kvmi-source-transform-20261203-v1"
     },
     {
       "id": "OD-15123555",
@@ -1075,7 +1089,7 @@
       "provider": "한국벤처투자",
       "population": "모태출자 자조합 운용사정보 목록",
       "unit": "행",
-      "period": "파일 기준 2025-12-12",
+      "period": "파일 기준 2025-12-31",
       "columns": [
         "운용사 구분",
         "수록 행 수"
@@ -1083,19 +1097,19 @@
       "rows": [
         [
           "벤처투자회사",
-          941
+          963
         ],
         [
           "기타운용사",
-          175
+          179
         ],
         [
           "LLC",
-          166
+          169
         ],
         [
           "신기술사",
-          121
+          127
         ],
         [
           "기타법인",
@@ -1108,7 +1122,7 @@
       ],
       "sourceUrl": "https://www.data.go.kr/data/3060708/fileData.do",
       "rights": "이용허락범위 제한 없음",
-      "note": "같은 운용사가 여러 행에 등장한다. 운용사 개수로 해석하지 않는다. 원자료의 기업·연락 정보는 싣지 않는다.",
+      "note": "같은 운용사가 여러 행에 등장한다. 운용사 개수로 해석하지 않는다. 원자료의 기업·연락 정보는 싣지 않는다. 2026-12-03에 회수한 공식 2025-12-31 기준판 전체를 사용하며 이전 판본과 혼합하지 않았습니다. 이전 게시 가공판과 변경 이력은 출처 보존 기록에서 확인할 수 있습니다.",
       "columnUnits": [
         "분류/기간",
         "행"
@@ -1117,25 +1131,33 @@
         "OD-3060708"
       ],
       "sourceTitle": "한국벤처투자_모태펀드 자조합 운용사정보",
-      "publicationDate": "2025-12-13",
-      "referenceDate": "2025-12-12",
+      "publicationDate": "2026-09-17",
+      "referenceDate": "2025-12-31",
       "licenseUrl": "https://www.data.go.kr/data/3060708/fileData.do",
-      "checked": "2026-09-22",
-      "transformation": "목록 행을 운용사 구분별로 세었다.",
+      "checked": "2026-12-03",
+      "transformation": "공식 2025-12-31 기준 CSV 전체 1446행을 펀드운용사 구분별로 COUNT. 앞뒤 공백 제거 후 건수 내림차순·동률 분류명순. 식별정보는 보존·게시하지 않음.",
       "category": "정책자금",
       "chartColumns": [
         1
       ],
-      "rightsChecked": "2026-10-01",
+      "rightsChecked": "2026-12-03",
       "allowedActions": [
         "display",
         "transform",
         "download"
       ],
       "downloadScope": "개인·업체 식별정보를 제외한 이 표의 수치와 메타데이터",
-      "sourceAccessed": "2026-10-01",
+      "sourceAccessed": "2026-12-03",
       "licenseEvidence": "공공데이터포털 해당 파일자료 상세의 이용허락범위",
-      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계"
+      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계",
+      "sourceUpdatedAt": "2026-10-13",
+      "sourceVersion": "한국벤처투자_모태펀드 자조합 운용사정보_20251231",
+      "sourceSha256": "8d472a4169f53c711b5d774706323f9a13a427b9fbebeb28d581ba4e782bfea8",
+      "retrievedAt": "2026-12-03T14:27:24.492649+00:00",
+      "provenanceUrl": "/data/sources/2026-12-03/provenance.json",
+      "previousVersionUrl": "/data/archive/statistics-five-before-20261203.json",
+      "archiveUrl": "/data/sources/2026-12-03/OD-3060708-safe-projection.csv",
+      "transformationVersion": "kvmi-source-transform-20261203-v1"
     },
     {
       "id": "OD-3054567",
@@ -1315,7 +1337,7 @@
       "provider": "중소벤처기업진흥공단",
       "population": "중진공 해당 정책자금 사업",
       "unit": "백만원 / 건 / %",
-      "period": "파일 기준 2025-10-31",
+      "period": "파일 기준 2025-12-31",
       "columns": [
         "연번",
         "지원연도",
@@ -1348,14 +1370,14 @@
         [
           4,
           2025,
-          27794,
-          37,
-          82.74
+          39100,
+          65,
+          78.2
         ]
       ],
       "sourceUrl": "https://www.data.go.kr/data/15152849/fileData.do",
       "rights": "이용허락범위 제한 없음",
-      "note": "정책융자 통계. 지분투자 시장 규모에 합산하지 않는다. 비중 분모는 해당 원사업의 범위이며 전체 벤처시장이 아니다. 파일 기준은 2025-10-31이므로 2025년 연간 확정치로 해석하지 않는다.",
+      "note": "정책융자 통계. 지분투자 시장 규모에 합산하지 않는다. 비중 분모는 해당 원사업의 범위이며 전체 벤처시장이 아니다. 2026-12-03에 회수한 공식 2025-12-31 기준판 전체를 사용하며 이전 판본과 혼합하지 않았습니다. 이전 게시 가공판과 변경 이력은 출처 보존 기록에서 확인할 수 있습니다.",
       "columnUnits": [
         "일련번호",
         "년",
@@ -1367,23 +1389,31 @@
         "OD-15152849"
       ],
       "sourceTitle": "중소벤처기업진흥공단_성장공유형 대출 선행투자 현황",
-      "publicationDate": "2025-11-19",
-      "referenceDate": "2025-10-31",
+      "publicationDate": "2026-10-20",
+      "referenceDate": "2025-12-31",
       "licenseUrl": "https://www.data.go.kr/data/15152849/fileData.do",
-      "checked": "2026-09-22",
-      "transformation": "원자료의 행과 값을 바꾸지 않고 옮겨 실었다.",
+      "checked": "2026-12-03",
+      "transformation": "공식 2025-12-31 기준 CSV 전체 4행 전사. 금액비중의 % 기호를 제거해 숫자형으로 저장하며 단위는 %로 유지.",
       "category": "정책자금",
       "chartColumns": [],
-      "rightsChecked": "2026-10-01",
+      "rightsChecked": "2026-12-03",
       "allowedActions": [
         "display",
         "transform",
         "download"
       ],
       "downloadScope": "개인·업체 식별정보를 제외한 이 표의 수치와 메타데이터",
-      "sourceAccessed": "2026-10-01",
+      "sourceAccessed": "2026-12-03",
       "licenseEvidence": "공공데이터포털 해당 파일자료 상세의 이용허락범위",
-      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계"
+      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계",
+      "sourceUpdatedAt": "2026-10-20",
+      "sourceVersion": "중소벤처기업진흥공단_성장공유형 대출 선행투자 현황_20251231",
+      "sourceSha256": "0b9375b621e22d5a74056bfcc5d4e95327e5111b46a0fb40ed2a3b90e95d22b6",
+      "retrievedAt": "2026-12-03T14:27:25.200955+00:00",
+      "provenanceUrl": "/data/sources/2026-12-03/provenance.json",
+      "previousVersionUrl": "/data/archive/statistics-five-before-20261203.json",
+      "archiveUrl": "/data/sources/2026-12-03/OD-15152849-original.csv",
+      "transformationVersion": "kvmi-source-transform-20261203-v1"
     },
     {
       "id": "OD-15152862",
@@ -1391,7 +1421,7 @@
       "provider": "중소벤처기업진흥공단",
       "population": "중진공 해당 지원사업 공개 행",
       "unit": "행",
-      "period": "파일 기준 2025-10-31",
+      "period": "파일 기준 2025-12-31",
       "columns": [
         "지역",
         "수록 행 수"
@@ -1399,76 +1429,76 @@
       "rows": [
         [
           "서울",
-          45
+          46
         ],
         [
           "경기",
-          26
+          28
         ],
         [
-          "인천",
-          8
+          "대구",
+          6
         ],
         [
           "대전",
           6
         ],
         [
-          "대구",
+          "인천",
+          6
+        ],
+        [
+          "경남",
+          5
+        ],
+        [
+          "경북",
           5
         ],
         [
           "부산",
+          5
+        ],
+        [
+          "충남",
+          5
+        ],
+        [
+          "충북",
+          5
+        ],
+        [
+          "울산",
+          4
+        ],
+        [
+          "전북",
           4
         ],
         [
           "강원",
-          4
-        ],
-        [
-          "충북",
-          4
-        ],
-        [
-          "경남",
-          4
-        ],
-        [
-          "경북",
-          4
-        ],
-        [
-          "충남",
-          4
-        ],
-        [
-          "전남",
           3
-        ],
-        [
-          "울산",
-          3
-        ],
-        [
-          "세종",
-          3
-        ],
-        [
-          "전북",
-          2
         ],
         [
           "광주",
-          1
+          2
+        ],
+        [
+          "세종",
+          2
+        ],
+        [
+          "전남",
+          2
         ],
         [
           "제주",
-          1
+          2
         ]
       ],
       "sourceUrl": "https://www.data.go.kr/data/15152862/fileData.do",
       "rights": "이용허락범위 제한 없음",
-      "note": "개별 업체번호를 제외한 지역별 행 수 집계. 고유 기업수 또는 투자총액을 뜻하지 않는다. 파일 기준은 2025-10-31이므로 2025년 연간 확정치로 해석하지 않는다.",
+      "note": "개별 업체번호를 제외한 지역별 행 수 집계. 고유 기업수 또는 투자총액을 뜻하지 않는다. 2026-12-03에 회수한 공식 2025-12-31 기준판 전체를 사용하며 이전 판본과 혼합하지 않았습니다. 이전 게시 가공판과 변경 이력은 출처 보존 기록에서 확인할 수 있습니다.",
       "columnUnits": [
         "분류/기간",
         "행"
@@ -1477,25 +1507,33 @@
         "OD-15152862"
       ],
       "sourceTitle": "중소벤처기업진흥공단_투자조건부융자 지원업체 현황",
-      "publicationDate": "2025-11-19",
-      "referenceDate": "2025-10-31",
+      "publicationDate": "2026-10-20",
+      "referenceDate": "2025-12-31",
       "licenseUrl": "https://www.data.go.kr/data/15152862/fileData.do",
-      "checked": "2026-09-22",
-      "transformation": "지원업체 행을 지역별로 세었다. 개별 업체번호는 싣지 않았다.",
+      "checked": "2026-12-03",
+      "transformation": "공식 2025-12-31 기준 CSV 전체 136행을 지역별로 COUNT. 앞뒤 공백 제거 후 건수 내림차순·동률 분류명순. 식별정보는 보존·게시하지 않음.",
       "category": "정책자금",
       "chartColumns": [
         1
       ],
-      "rightsChecked": "2026-10-01",
+      "rightsChecked": "2026-12-03",
       "allowedActions": [
         "display",
         "transform",
         "download"
       ],
       "downloadScope": "개인·업체 식별정보를 제외한 이 표의 수치와 메타데이터",
-      "sourceAccessed": "2026-10-01",
+      "sourceAccessed": "2026-12-03",
       "licenseEvidence": "공공데이터포털 해당 파일자료 상세의 이용허락범위",
-      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계"
+      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계",
+      "sourceUpdatedAt": "2026-10-20",
+      "sourceVersion": "중소벤처기업진흥공단_투자조건부융자 지원업체 현황_20251231",
+      "sourceSha256": "ee9f91b719157d78ee309df3588ab5b579eca0a8861d3063b0ba3df13b8073ad",
+      "retrievedAt": "2026-12-03T14:27:25.807264+00:00",
+      "provenanceUrl": "/data/sources/2026-12-03/provenance.json",
+      "previousVersionUrl": "/data/archive/statistics-five-before-20261203.json",
+      "archiveUrl": "/data/sources/2026-12-03/OD-15152862-safe-projection.csv",
+      "transformationVersion": "kvmi-source-transform-20261203-v1"
     },
     {
       "id": "OD-15124771",
@@ -1503,76 +1541,84 @@
       "provider": "중소벤처기업진흥공단",
       "population": "중진공 해당 지원사업 공개 행",
       "unit": "행",
-      "period": "파일 기준 2024-12-31",
+      "period": "파일 기준 2025-12-31",
       "columns": [
         "지역",
         "수록 행 수"
       ],
       "rows": [
         [
-          "서울",
-          19
-        ],
-        [
           "경기",
-          17
+          40
         ],
         [
-          "대구",
-          9
+          "서울",
+          38
         ],
         [
           "대전",
-          8
-        ],
-        [
-          "충북",
-          6
-        ],
-        [
-          "제주",
-          5
-        ],
-        [
-          "강원",
-          5
-        ],
-        [
-          "울산",
-          5
+          16
         ],
         [
           "경북",
-          5
+          14
+        ],
+        [
+          "대구",
+          14
+        ],
+        [
+          "강원",
+          12
+        ],
+        [
+          "울산",
+          10
+        ],
+        [
+          "충북",
+          10
+        ],
+        [
+          "인천",
+          9
         ],
         [
           "경남",
-          5
-        ],
-        [
-          "부산",
-          4
+          8
         ],
         [
           "전북",
-          4
+          8
+        ],
+        [
+          "광주",
+          7
+        ],
+        [
+          "부산",
+          7
+        ],
+        [
+          "제주",
+          7
         ],
         [
           "충남",
           3
         ],
         [
-          "인천",
+          "전남",
           2
         ],
         [
-          "전남",
+          "세종",
           1
         ]
       ],
       "sourceUrl": "https://www.data.go.kr/data/15124771/fileData.do",
       "rights": "이용허락범위 제한 없음",
-      "note": "개별 업체번호를 제외한 지역별 행 수 집계. 고유 기업수 또는 투자총액을 뜻하지 않는다.",
+      "note": "개별 업체번호를 제외한 지역별 행 수 집계. 고유 기업수 또는 투자총액을 뜻하지 않는다. 2026-12-03에 회수한 공식 2025-12-31 기준판 전체를 사용하며 이전 판본과 혼합하지 않았습니다. 이전 게시 가공판과 변경 이력은 출처 보존 기록에서 확인할 수 있습니다.",
       "columnUnits": [
         "분류/기간",
         "행"
@@ -1581,25 +1627,33 @@
         "OD-15124771"
       ],
       "sourceTitle": "중소벤처기업진흥공단_성장공유형 대출 지원기업 연도별 후속투자금액",
-      "publicationDate": "2025-09-18",
-      "referenceDate": "2024-12-31",
+      "publicationDate": "2026-09-08",
+      "referenceDate": "2025-12-31",
       "licenseUrl": "https://www.data.go.kr/data/15124771/fileData.do",
-      "checked": "2026-09-22",
-      "transformation": "후속투자 행을 지역별로 세었다. 개별 업체번호는 싣지 않았다.",
+      "checked": "2026-12-03",
+      "transformation": "공식 2025-12-31 기준 CSV 전체 206행을 지역별로 COUNT. 앞뒤 공백 제거 후 건수 내림차순·동률 분류명순. 식별정보는 보존·게시하지 않음.",
       "category": "정책자금",
       "chartColumns": [
         1
       ],
-      "rightsChecked": "2026-10-01",
+      "rightsChecked": "2026-12-03",
       "allowedActions": [
         "display",
         "transform",
         "download"
       ],
       "downloadScope": "개인·업체 식별정보를 제외한 이 표의 수치와 메타데이터",
-      "sourceAccessed": "2026-10-01",
+      "sourceAccessed": "2026-12-03",
       "licenseEvidence": "공공데이터포털 해당 파일자료 상세의 이용허락범위",
-      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계"
+      "sourcePage": "파일자료 원행의 전사 또는 명시된 집계",
+      "sourceUpdatedAt": "2026-09-21",
+      "sourceVersion": "중소벤처기업진흥공단_성장공유형 대출 지원기업 연도별 후속투자금액_20251231",
+      "sourceSha256": "1b65be387c3f44b799b65229ac645d0137fb64677902a4873a82461a42362461",
+      "retrievedAt": "2026-12-03T14:27:26.499940+00:00",
+      "provenanceUrl": "/data/sources/2026-12-03/provenance.json",
+      "previousVersionUrl": "/data/archive/statistics-five-before-20261203.json",
+      "archiveUrl": "/data/sources/2026-12-03/OD-15124771-safe-projection.csv",
+      "transformationVersion": "kvmi-source-transform-20261203-v1"
     },
     {
       "id": "OD-15084581",
@@ -4649,5 +4703,21 @@
       "reason": "소수 개별 행의 재식별 가능성 검토"
     }
   ],
-  "scope": "자료별 공표기간을 따름. 홈페이지 확인일은 통계 기준일이 아님."
+  "scope": "자료별 공표기간을 따름. 홈페이지 확인일은 통계 기준일이 아님.",
+  "revision": {
+    "date": "2026-12-03",
+    "replacedDatasetIds": [
+      "OD-15090948",
+      "OD-15124771",
+      "OD-15152849",
+      "OD-15152862",
+      "OD-3060708"
+    ],
+    "annotationDatasetIds": [
+      "MSS-regions"
+    ],
+    "provenanceUrl": "/data/sources/2026-12-03/provenance.json",
+    "previousVersionUrl": "/data/archive/statistics-five-before-20261203.json",
+    "scope": "5개 자료 전체 계열을 같은 공식 2025-12-31 기준판으로 교체. 다른 15개 자료 수치와 보류 목록은 유지."
+  }
 }

@@ -2,5 +2,10 @@
   "status": "ok",
   "badge": "",
   "updated_at": "2026-10-18T06:30:01.581818",
-  "reasons": []
+  "reasons": [],
+  "observation_recorded_at": "2026-10-18T06:30:01.581818",
+  "date_semantics": "updated_at은 기존 상태 기록시점이며 현재 자동화 정상운영 확인이 아님",
+  "source_retrieved_at": null,
+  "no_change_verified_at": null,
+  "deployment_integrity_checked_at": null
 }

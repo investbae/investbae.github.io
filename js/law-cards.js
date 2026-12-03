@@ -14,6 +14,21 @@
  */
 import { loadDataset, safeUrl, formatDate8, formatKst, el } from '/js/data-loader.js';
 
+function snapshotAge(value) {
+  const date = String(value || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return '기준일 확인 필요';
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+  const days = Math.floor((Date.parse(today + 'T00:00:00Z') - Date.parse(date + 'T00:00:00Z')) / 86400000);
+  return days > 0 ? `${days}일 경과 · 현재 상태 재확인 필요` : '현재 상태는 공식 원문에서 확인';
+}
+
+function effectiveDisplay(record) {
+  if (Array.isArray(record.effective_schedule) && record.effective_schedule.length) {
+    return record.effective_schedule.map((stage) => `${stage.scope} ${formatDate8(stage.effective_date)}`).join(' · ');
+  }
+  return record.effective_display || formatDate8(record.effective_date);
+}
+
 function enrichLawCards(dataset) {
   const byId = new Map(dataset.records.map((r) => [String(r.law_id), r]));
   let matched = 0;
@@ -49,7 +64,7 @@ function enrichLawCards(dataset) {
       meta.append(badge);
     }
 
-    const checked = el('span', 'law-card__checked', `확인 ${formatKst(dataset.metadata.checked_at)}`);
+    const checked = el('span', 'law-card__checked', `고정판 · 원자료 점검기록 ${formatKst(dataset.metadata.checked_at)} · ${snapshotAge(dataset.metadata.checked_at)}`);
     meta.append(checked);
 
     const old = card.querySelector('.law-card__meta');
@@ -59,9 +74,8 @@ function enrichLawCards(dataset) {
     // ★ 카드 머리의 「🗓️ 시행 … · 법제처 원문 →」 줄을 자료로 갱신한다.
     //   정적 값을 그대로 두면 자료 갱신 시 **두 시행일이 동시에 보인다**(2026-08-23 실측).
     const link = card.querySelector('a[href*="lsInfoP"]');
-    // 각 법률 버전의 부칙 단계 시행 — 수집 자료가 갱신돼도 같은 버전(lsiSeq)의 예외를 유지한다.
-    const STAGED = { '281983': '2026.07.01(제14조제2항제4호의2·제27조제1항제2호의2·제39조제1항제2호의2·제52조제2항제4호의2는 2025.12.30)', '283193': '2026.02.03(공포일) · 제50조①단서 2026.08.04 · 제166조 2027.02.04' };
-    const eff = record.effective_display || STAGED[String(record.law_serial_number)] || formatDate8(record.effective_date);
+    // 부칙 단계 시행일을 JSON에서만 읽는다. 별도 화면 상수로 판본을 덮어쓰지 않는다.
+    const eff = effectiveDisplay(record);
     if (link && eff) {
       const href = safeUrl(record.official_detail_url);
       if (href) link.setAttribute('href', href);
@@ -130,7 +144,7 @@ function renderBills(dataset, mount) {
   const foot = el('p', 'bills__foot');
   foot.textContent =
     `${dataset.metadata.provider_name} · ${dataset.metadata.reference_period || ''}` +
-    ` · 확인 ${formatKst(dataset.metadata.checked_at)}` +
+    ` · 고정판 · 원자료 점검기록 ${formatKst(dataset.metadata.checked_at)} · ${snapshotAge(dataset.metadata.checked_at)}` +
     (((dataset.metadata.population || '').match(/총 (\d+)건/) || [])[1] ? ` · 키워드 해당 ${dataset.metadata.population.match(/총 (\d+)건/)[1]}건 중 최근 ${dataset.records.length}건 게시` : ` · 게시 ${dataset.records.length}건`) +
     ` · 기본 목록 ${initialCount}건` +
     (dataset.records.length > initialCount ? ` · 더 보기 ${dataset.records.length - initialCount}건` : '');
