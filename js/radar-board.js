@@ -38,8 +38,8 @@
       function gate(r){
         var src = r.dept ? esc(r.dept) : "법제처";
         var checked = r.collected_date || META_DATE;
-        var ef = daysUntil(r.ef_date)!==null ? "🗓️ 자료상 시행 "+esc(r.effective_display || fmtDate(r.ef_date)) : "🗓️ 시행일 미확인";
-        return '<div class="gate"><span>🏛️ <b>'+(r.dept?'소관':'출처')+'</b> '+src+'</span><span>고정 수집판 · 원문 확인 필요</span><span>🗓️ 수집일 '+esc(checked)+' · '+esc(ageLabel(checked))+'</span><span>'+ef+'</span></div>';
+        var ef = daysUntil(r.ef_date)!==null ? "<span class=\"kv-ui-icon kv-ui-icon--calendar\" aria-hidden=\"true\" focusable=\"false\"></span> 자료상 시행 "+esc(r.effective_display || fmtDate(r.ef_date)) : "<span class=\"kv-ui-icon kv-ui-icon--calendar\" aria-hidden=\"true\" focusable=\"false\"></span> 시행일 미확인";
+        return '<div class="gate"><span><span class="kv-ui-icon kv-ui-icon--institution" aria-hidden="true" focusable="false"></span> <b>'+(r.dept?'소관':'출처')+'</b> '+src+'</span><span>고정 수집판 · 원문 확인 필요</span><span><span class="kv-ui-icon kv-ui-icon--calendar" aria-hidden="true" focusable="false"></span> 수집일 '+esc(checked)+' · '+esc(ageLabel(checked))+'</span><span>'+ef+'</span></div>';
       }
       function card(r){
         var titleTxt = esc(r.title);
@@ -47,7 +47,7 @@
         var daysTxt = (days!==null && days>0) ? '<div class="days">자료상 시행예정일까지 '+days+'일</div>' : '';
         return '<div class="law-item" data-field="'+fieldOf(r.title)+'"><div><div class="t">'+titleTxt+'</div>'+gate(r)+daysTxt+
                '</div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">'+statusBadge(r)+
-               '<a class="src" href="'+esc(safeUrl(r.link))+'" target="_blank" rel="noopener">원문 →</a></div></div>';
+               '<a class="src" href="'+esc(safeUrl(r.link))+'" target="_blank" rel="noopener">원문 <span class="kv-ui-icon kv-ui-icon--arrow-right" aria-hidden="true" focusable="false"></span></a></div></div>';
       }
       var META_DATE = "";
       var BOARD = [];

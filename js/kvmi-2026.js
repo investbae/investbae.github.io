@@ -189,7 +189,12 @@
       button.className = "kx-filter-chip";
       button.setAttribute("data-condition", key);
       button.setAttribute("aria-label", label + " 조건 해제");
-      button.textContent = label + " ×";
+      button.textContent = label + " ";
+      var closeIcon = document.createElement("span");
+      closeIcon.className = "kv-ui-icon kv-ui-icon--close";
+      closeIcon.setAttribute("aria-hidden", "true");
+      closeIcon.setAttribute("focusable", "false");
+      button.appendChild(closeIcon);
       button.addEventListener("click", function () { remove(); apply(true); });
       activeFilters.appendChild(button);
     };

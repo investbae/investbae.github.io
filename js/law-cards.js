@@ -84,7 +84,7 @@ function enrichLawCards(dataset) {
       if (line) {
         for (const node of Array.from(line.childNodes)) {
           if (node.nodeType === 3 && node.nodeValue.indexOf('시행') > -1) {
-            node.nodeValue = `🗓️ 시행 ${eff} · `;
+            node.nodeValue = ` 시행 ${eff} · `;
           }
         }
       }
@@ -149,7 +149,11 @@ function renderBills(dataset, mount) {
     ` · 기본 목록 ${initialCount}건` +
     (dataset.records.length > initialCount ? ` · 더 보기 ${dataset.records.length - initialCount}건` : '');
   mount.append(foot);
-  const download = el('a', 'bills__source', '수집 의안 전체 자료(JSON) 보기 →');
+  const download = el('a', 'bills__source', '수집 의안 전체 자료(JSON) 보기 ');
+  const downloadIcon = el('span', 'kv-ui-icon kv-ui-icon--arrow-right');
+  downloadIcon.setAttribute('aria-hidden', 'true');
+  downloadIcon.setAttribute('focusable', 'false');
+  download.append(downloadIcon);
   download.href = '/data/bills.json';
   mount.append(download);
 }

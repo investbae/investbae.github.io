@@ -17,7 +17,12 @@
     var active = playing && !preference.matches;
     var label = "우주 효과 일시정지";
     var note = preference.matches ? "기기의 동작 줄이기 설정에 따라 움직임을 멈췄습니다" : "";
-    btn.textContent = active ? "⏸" : "▶";
+    btn.textContent = "";
+    var stateIcon = document.createElement("span");
+    stateIcon.className = "kv-ui-icon kv-ui-icon--" + (active ? "pause" : "play");
+    stateIcon.setAttribute("aria-hidden", "true");
+    stateIcon.setAttribute("focusable", "false");
+    btn.appendChild(stateIcon);
     btn.setAttribute("aria-pressed", String(!active));
     btn.setAttribute("aria-label", label);
     btn.title = active ? "우주 효과 멈추기" : "우주 효과 재생";
