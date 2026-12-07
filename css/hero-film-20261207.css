@@ -86,7 +86,7 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__caption {
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__shade {
     background:linear-gradient(180deg, rgba(var(--kf-shade),.05) 0%, rgba(var(--kf-shade),.28) 30%, rgba(var(--kf-shade),.88) 62%, var(--brand-navy) 100%);
   }
-  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .cf-hero-grid { padding-block:min(24svh, 200px) 20px; }
+  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .cf-hero-grid { padding-block:max(min(24svh, 200px), calc(40vw + 16px)) 20px; }
   body[data-kv-brand="true"].cf-home #main .kv-hero--film #kvHeroTitle { font-size:clamp(31px,8.6vw,40px); line-height:1.25; }
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead { font-size:16px; line-height:1.8; }
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__bar { top:12px; }
