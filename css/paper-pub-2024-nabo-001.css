@@ -15,5 +15,7 @@
   body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #findings + ul > li:not(:last-child)::after { content:""; position:absolute; left:33px; bottom:-16px; width:2px; height:16px; background:var(--pr-accent); }
   @media (max-width:599px) {
     body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #findings + ul > li:not(:last-child)::after { left:27px; }
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > h2 { padding:6px 0 6px 12px; border-left-width:5px; }
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > h2::before { margin-bottom:6px; }
   }
 }

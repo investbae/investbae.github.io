@@ -29,12 +29,19 @@
     }
   }
 
+  /* below 800px: a small portrait cover beside the original-access button, so the masthead keeps its height
+     (12/09 review 2: a cover under the masthead pushed the first section off the first phone screen) */
   @media (max-width:799px) {
-    body[data-kv-band] #main > .kv-pagehead > .kv-container::after {
-      content:""; display:block; width:84px; aspect-ratio:600 / 760; margin-top:18px;
+    body[data-kv-band] #main > .kv-pagehead .kv-original-access { position:relative; padding-right:78px; min-height:81px; }
+    body[data-kv-band] #main > .kv-pagehead .kv-original-access::after {
+      content:""; position:absolute; right:0; top:0; width:64px; aspect-ratio:600 / 760;
       background:var(--pr-cover) center / cover no-repeat; border-radius:3px;
-      box-shadow:0 10px 24px rgba(4,10,24,.36), 0 0 0 1px rgba(255,255,255,.14);
+      box-shadow:0 8px 20px rgba(4,10,24,.36), 0 0 0 1px rgba(255,255,255,.14);
     }
+  }
+  @media (max-width:374px) {
+    body[data-kv-band] #main > .kv-pagehead .kv-original-access { padding-right:58px; min-height:61px; }
+    body[data-kv-band] #main > .kv-pagehead .kv-original-access::after { width:46px; }
   }
 
   /* ---------- body: numbered sections ---------- */
