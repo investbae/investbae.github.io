@@ -1,10 +1,12 @@
 /* KVMI English home hero film (2026-12-07). Same film, poster and controls as the Korean home
    (css/hero-film-20261207.css) and the same proportions: copy on the film, caption on the film,
    "Selected research" as a light strip right under the film. Screen-only colours, so print falls back
-   to the site's own print styles. Load last on /en/ only. */
+   to the site's own print styles. Load last on /en/ only.
+   Colours: brand tokens and the hero tokens (--kf-base cobalt, --kf-teal glow, --kf-mint, --kf-btn-hover). */
 @media screen {
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film {
     --kf-shade:23,67,157; --kf-base:#17439d; --kf-text:#fff; --kf-text-2:rgba(255,255,255,.93); --kf-text-3:rgba(255,255,255,.86); --kf-rule:rgba(255,255,255,.24);
+    --kf-teal:0,150,140; --kf-mint:#c6eadc; --kf-btn-hover:#cfdffd;
     position:relative; padding:0 !important; border:0 !important; background:transparent !important;
   }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film::before,
@@ -24,7 +26,7 @@
     position:absolute; inset:0; pointer-events:none;
     background:
       
-      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(0,150,140,.34), rgba(0,150,140,0) 70%),linear-gradient(90deg, rgba(var(--kf-shade),.94) 0%, rgba(var(--kf-shade),.84) 34%, rgba(var(--kf-shade),.42) 62%, rgba(var(--kf-shade),.08) 100%),
+      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(var(--kf-teal),.34), rgba(var(--kf-teal),0) 70%),linear-gradient(90deg, rgba(var(--kf-shade),.94) 0%, rgba(var(--kf-shade),.84) 34%, rgba(var(--kf-shade),.42) 62%, rgba(var(--kf-shade),.08) 100%),
       linear-gradient(0deg, rgba(var(--kf-shade),.66) 0%, rgba(var(--kf-shade),0) 34%);
   }
 
@@ -36,15 +38,15 @@
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film #kvHeroTitle {
     color:var(--kf-text) !important; font-size:clamp(38px,3.8vw,56px); line-height:1.16; font-weight:640; letter-spacing:-.03em; text-shadow:none;
   }
-  body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film #kvHeroTitle em { color:var(--brand-mint) !important; font-style:normal; }
+  body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film #kvHeroTitle em { color:var(--kf-mint) !important; font-style:normal; }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-hero__lead { color:var(--kf-text-2) !important; font-size:17px; line-height:1.8; margin-top:24px; }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-small { color:var(--kf-text-3) !important; }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-hero__lead-by { border-color:var(--kf-rule) !important; }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-hero__lead-by p { color:var(--kf-text-3) !important; }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-hero__lead-by strong { color:var(--kf-text) !important; }
-  body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-hero__lead-by a { color:var(--brand-mint) !important; }
-  body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-btn--gold { background:#fff !important; border-color:#fff !important; color:#17439d !important; }
-  body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-btn--gold:hover { background:#e8f0ff !important; border-color:#e8f0ff !important; }
+  body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-hero__lead-by a { color:var(--kf-mint) !important; }
+  body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-btn--gold { background:#fff !important; border-color:#fff !important; color:var(--kf-base) !important; }
+  body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-btn--gold:hover { background:var(--kf-btn-hover) !important; border-color:var(--kf-btn-hover) !important; }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-btn--line { background:rgba(var(--kf-shade),.35) !important; border-color:rgba(255,255,255,.72) !important; color:#fff !important; }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage .kv-btn--line:hover { background:rgba(255,255,255,.14) !important; }
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-stage :focus-visible { outline:2px solid #fff !important; outline-offset:3px; }
@@ -95,7 +97,7 @@
 @media screen and (max-width:1080px) {
   body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-hero--film .kf-film__shade {
     background:
-      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(0,150,140,.34), rgba(0,150,140,0) 70%),
+      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(var(--kf-teal),.34), rgba(var(--kf-teal),0) 70%),
       linear-gradient(90deg, rgba(var(--kf-shade),.95) 0%, rgba(var(--kf-shade),.86) 46%, rgba(var(--kf-shade),.5) 78%, rgba(var(--kf-shade),.26) 100%),
       linear-gradient(0deg, rgba(var(--kf-shade),.66) 0%, rgba(var(--kf-shade),0) 34%);
   }

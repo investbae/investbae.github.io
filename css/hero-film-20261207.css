@@ -3,11 +3,13 @@
    visible pause control at the top right (PwC "Pause loop"; also Accenture, KPMG, EY, BCG),
    separate vertical mobile cut (PwC).
    Scope: every content rule is inside .kf-stage, so the explore band below keeps its own styles.
-   Colors: brand tokens only (--brand-navy, --brand-blue, --brand-blue-deep, --brand-amber, --brand-mint)
-   plus white at fixed opacity steps for text on the film. */
+   Colors: brand tokens (--brand-blue, --brand-blue-deep, --brand-amber, --brand-mint) and the hero tokens below
+   (--kf-base cobalt, --kf-teal glow, --kf-mint, --kf-btn-hover), plus white at fixed opacity steps for text on the film.
+   2026-12-08: cobalt stage, lighter mint and white primary button on screen; print keeps the earlier rules. */
 body[data-kv-brand="true"].cf-home #main .kv-hero--film {
   --kf-shade:23,67,157; --kf-base:#17439d;   /* deep brand cobalt (2026-12-08 brighter; was navy 22,40,63) */
   --kf-text:#fff; --kf-text-2:rgba(255,255,255,.93); --kf-text-3:rgba(255,255,255,.86); --kf-rule:rgba(255,255,255,.24);
+  --kf-teal:0,150,140; --kf-mint:var(--brand-mint); --kf-btn-hover:#cfdffd;
   position:relative; padding:0; border-bottom:0; background:transparent;
 }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage {
@@ -24,7 +26,7 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__shade {
   position:absolute; inset:0; pointer-events:none;
   background:
     
-      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(0,150,140,.34), rgba(0,150,140,0) 70%),linear-gradient(90deg, rgba(var(--kf-shade),.94) 0%, rgba(var(--kf-shade),.84) 34%, rgba(var(--kf-shade),.42) 62%, rgba(var(--kf-shade),.08) 100%),
+      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(var(--kf-teal),.34), rgba(var(--kf-teal),0) 70%),linear-gradient(90deg, rgba(var(--kf-shade),.94) 0%, rgba(var(--kf-shade),.84) 34%, rgba(var(--kf-shade),.42) 62%, rgba(var(--kf-shade),.08) 100%),
     linear-gradient(0deg, rgba(var(--kf-shade),.66) 0%, rgba(var(--kf-shade),0) 34%);
 }
 
@@ -37,19 +39,20 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film #kvHeroTitle {
   color:var(--kf-text); font-size:clamp(40px,4.4vw,62px); line-height:1.22; font-weight:640; letter-spacing:-.035em;
 }
 /* cobalt (#2456c7) is below 3:1 on navy, so the emphasis uses the brand mint on the film */
-body[data-kv-brand="true"].cf-home #main .kv-hero--film #kvHeroTitle em { color:var(--brand-mint); font-style:normal; }
+body[data-kv-brand="true"].cf-home #main .kv-hero--film #kvHeroTitle em { color:var(--kf-mint); font-style:normal; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead { color:var(--kf-text-2); font-size:17px; line-height:1.85; margin-top:24px; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .cf-service-note { color:var(--kf-text-3); }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead-by { border-color:var(--kf-rule); }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead-by p { color:var(--kf-text-3); }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead-by strong { color:var(--kf-text); }
-body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead-by a { color:var(--brand-mint); }
+body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead-by a { color:var(--kf-mint); }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold { background:var(--brand-blue); border-color:var(--brand-blue); color:#fff!important; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold:hover { background:var(--brand-blue-deep); border-color:var(--brand-blue-deep); }
 /* 2026-12-08: white primary on the brighter cobalt stage, screen only (print keeps the rule above) */
 @media screen {
-  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold { background:#fff; border-color:#fff; color:#17439d!important; }
-  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold:hover { background:#e8f0ff; border-color:#e8f0ff; }
+  body[data-kv-brand="true"].cf-home #main .kv-hero--film { --kf-mint:#c6eadc; }   /* one mint with the subpage bands (#c6eadc) */
+  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold { background:#fff; border-color:#fff; color:var(--kf-base)!important; }
+  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold:hover { background:var(--kf-btn-hover); border-color:var(--kf-btn-hover); }
 }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--line { background:rgba(var(--kf-shade),.35); border-color:rgba(255,255,255,.72); color:#fff!important; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--line:hover { background:rgba(255,255,255,.14); }
@@ -81,7 +84,7 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__caption {
 @media (max-width:1080px) {
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__shade {
     background:
-      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(0,150,140,.34), rgba(0,150,140,0) 70%),
+      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(var(--kf-teal),.34), rgba(var(--kf-teal),0) 70%),
       linear-gradient(90deg, rgba(var(--kf-shade),.95) 0%, rgba(var(--kf-shade),.86) 46%, rgba(var(--kf-shade),.50) 78%, rgba(var(--kf-shade),.26) 100%),
       linear-gradient(0deg, rgba(var(--kf-shade),.66) 0%, rgba(var(--kf-shade),0) 34%);
   }

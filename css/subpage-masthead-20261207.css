@@ -16,11 +16,11 @@
     --kvm-navy:#17439d; --kvm-shade:23,67,157;
     --kvm-t1:#fff; --kvm-t2:rgba(255,255,255,.93); --kvm-t3:rgba(255,255,255,.86); --kvm-rule:rgba(255,255,255,.22);
     /* mint one step lighter than --brand-mint: the brighter band images need it for 4.5:1 on small labels */
-    --kvm-mint:#c6eadc;
+    --kvm-mint:#c6eadc; --kvm-teal:0,150,140; --kvm-btn-hover:#cfdffd;
     --kvm-img:none;
     /* restrained teal light (brand teal), bottom-left on full-width bands, inside the column on centred bands */
-    --kvm-glow:radial-gradient(ellipse 55% 90% at 0% 100%, rgba(0,150,140,.34), rgba(0,150,140,0) 70%);
-    --kvm-glow-c:radial-gradient(ellipse 34% 120% at 30% 110%, rgba(0,150,140,.26), rgba(0,150,140,0) 70%);
+    --kvm-glow:radial-gradient(ellipse 55% 90% at 0% 100%, rgba(var(--kvm-teal),.34), rgba(var(--kvm-teal),0) 70%);
+    --kvm-glow-c:radial-gradient(ellipse 34% 120% at 30% 110%, rgba(var(--kvm-teal),.26), rgba(var(--kvm-teal),0) 70%);
     --kvm-bleed:linear-gradient(var(--kvm-navy),var(--kvm-navy)) 0 1 / 0 100vmax / 0 100vmax;
   }
   body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/band-a.webp?v=e639e037da07"); }
@@ -181,10 +181,10 @@
 
   /* buttons: primary white with cobalt text on the cobalt band (2026-12-08), secondary outline (same as the home hero) */
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero) :is(.ab-action:not(.ab-action--secondary),.re-inquiry,.kv-btn--gold,.kv-btn:not(.kv-btn--line),.btn--primary,.button:not(.secondary)) {
-    background:#fff !important; border:1px solid #fff !important; color:#17439d !important; text-decoration:none !important;
+    background:#fff !important; border:1px solid #fff !important; color:var(--kvm-navy) !important; text-decoration:none !important;
   }
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero) :is(.ab-action:not(.ab-action--secondary),.re-inquiry,.kv-btn--gold,.kv-btn:not(.kv-btn--line),.btn--primary,.button:not(.secondary)):hover {
-    background:#e8f0ff !important; border-color:#e8f0ff !important;
+    background:var(--kvm-btn-hover) !important; border-color:var(--kvm-btn-hover) !important;
   }
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero) :is(.ab-action--secondary,.kv-btn--line,.btn--secondary,.button.secondary,.btn--outline,.btn--ghost) {
     background:rgba(var(--kvm-shade),.35) !important; border:1px solid rgba(255,255,255,.72) !important; color:#fff !important; text-decoration:none !important;
@@ -219,8 +219,8 @@
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div > h1 { color:var(--kvm-t1) !important; }
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div > p:not(:first-child) { color:var(--kvm-t2) !important; }
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .kv-recovery-links a { color:var(--kvm-mint) !important; }
-  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .btn--primary { background:#fff !important; border-color:#fff !important; color:#17439d !important; }
-  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .btn--primary:hover { background:#e8f0ff !important; border-color:#e8f0ff !important; }
+  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .btn--primary { background:#fff !important; border-color:#fff !important; color:var(--kvm-navy) !important; }
+  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .btn--primary:hover { background:var(--kvm-btn-hover) !important; border-color:var(--kvm-btn-hover) !important; }
 }
 
 /* ---------- 4. mid widths: the picture moves under the copy, so the dark side is widened ---------- */

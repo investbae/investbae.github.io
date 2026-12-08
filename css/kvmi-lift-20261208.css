@@ -1,11 +1,12 @@
 /* KVMI lift (2026-12-08): «조금더 밝고 화려하게, 전문적이면서» + smaller lead-researcher portrait.
    Loaded last on the Korean/English home, about pages and the lead-researcher page. Screen only (print unchanged).
-   Colours: brand hues only (cobalt, teal, mint, amber) as very light tints; text colours are not changed.
+   Colours: very light brand tints (--kl-tint-*) and one brand-blue accent on the home area cards;
+   text colours are not changed.
    Portrait: the 440px photograph showed at 320-360px; it now shows at 200-260px on desktop and 150-180px on phones. */
 @media screen {
   body {
-    --kl-tint-blue:#eef4ff; --kl-tint-mint:#ecf7f3; --kl-line:#d6e2f5;
-    --kl-cobalt:#2456c7; --kl-teal:#006e68; --kl-amber:#ad8a50; --kl-mint:#2f9c86;
+    --kl-tint-blue:#eef4ff; --kl-tint-blue-2:#f6f9ff; --kl-tint-mint:#ecf7f3; --kl-tint-mint-line:#cfe6dd;
+    --kl-tint-cta-a:#f2f6ff; --kl-tint-cta-b:#effaf6; --kl-cobalt:var(--brand-blue,#2456c7);
   }
 
   /* ---------- 1. lead-researcher portrait ---------- */
@@ -22,20 +23,17 @@
 
   /* ---------- 2. brighter body sections (light brand tints in place of grey) ---------- */
   /* Korean home */
-  body.cf-home #main > .cf-areas { background:linear-gradient(180deg, var(--kl-tint-blue) 0%, #f6f9ff 100%) !important; }
-  body.cf-home #main > .cf-researcher { background:var(--kl-tint-mint) !important; border-top-color:#cfe6dd !important; }
-  body.cf-home #main > .cf-inquiry { background:linear-gradient(120deg, #f2f6ff 0%, #effaf6 100%) !important; }
-  /* area cards: one brand colour each as a top accent */
+  body.cf-home #main > .cf-areas { background:linear-gradient(180deg, var(--kl-tint-blue) 0%, var(--kl-tint-blue-2) 100%) !important; }
+  body.cf-home #main > .cf-researcher { background:var(--kl-tint-mint) !important; border-top-color:var(--kl-tint-mint-line) !important; }
+  body.cf-home #main > .cf-inquiry { background:linear-gradient(120deg, var(--kl-tint-cta-a) 0%, var(--kl-tint-cta-b) 100%) !important; }
+  /* area cards: one brand-blue top accent */
   body.cf-home #main > .cf-areas .kv-home-areas > * { box-shadow:inset 0 3px 0 var(--kl-cobalt); }
-  body.cf-home #main > .cf-areas .kv-home-areas > :nth-child(2) { box-shadow:inset 0 3px 0 var(--kl-teal); }
-  body.cf-home #main > .cf-areas .kv-home-areas > :nth-child(3) { box-shadow:inset 0 3px 0 var(--kl-mint); }
-  body.cf-home #main > .cf-areas .kv-home-areas > :nth-child(4) { box-shadow:inset 0 3px 0 var(--kl-amber); }
   /* English home and about pages */
   body[data-kv-page="home"]:not(.cf-home) #main > .kv-section--alt,
-  body #main > .ab-values { background:linear-gradient(180deg, var(--kl-tint-blue) 0%, #f6f9ff 100%) !important; }
+  body #main > .ab-values { background:linear-gradient(180deg, var(--kl-tint-blue) 0%, var(--kl-tint-blue-2) 100%) !important; }
   body #main > .ab-person { background:var(--kl-tint-mint) !important; }
   body[data-kv-page="home"]:not(.cf-home) #main > .kv-cta,
-  body #main > .kv-cta:last-child { background:linear-gradient(120deg, #f2f6ff 0%, #effaf6 100%) !important; }
+  body #main > .kv-cta:last-child { background:linear-gradient(120deg, var(--kl-tint-cta-a) 0%, var(--kl-tint-cta-b) 100%) !important; }
 }
 
 @media screen and (max-width:1023px) {
