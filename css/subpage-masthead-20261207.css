@@ -13,14 +13,19 @@
 
 @media screen {
   body[data-kv-band] {
-    --kvm-navy:#16283f; --kvm-shade:22,40,63;
-    --kvm-t1:#fff; --kvm-t2:rgba(255,255,255,.88); --kvm-t3:rgba(255,255,255,.76); --kvm-rule:rgba(255,255,255,.22);
+    --kvm-navy:#17439d; --kvm-shade:23,67,157;
+    --kvm-t1:#fff; --kvm-t2:rgba(255,255,255,.93); --kvm-t3:rgba(255,255,255,.86); --kvm-rule:rgba(255,255,255,.22);
+    /* mint one step lighter than --brand-mint: the brighter band images need it for 4.5:1 on small labels */
+    --kvm-mint:#c6eadc;
     --kvm-img:none;
+    /* restrained teal light (brand teal), bottom-left on full-width bands, inside the column on centred bands */
+    --kvm-glow:radial-gradient(ellipse 55% 90% at 0% 100%, rgba(0,150,140,.34), rgba(0,150,140,0) 70%);
+    --kvm-glow-c:radial-gradient(ellipse 34% 120% at 30% 110%, rgba(0,150,140,.26), rgba(0,150,140,0) 70%);
     --kvm-bleed:linear-gradient(var(--kvm-navy),var(--kvm-navy)) 0 1 / 0 100vmax / 0 100vmax;
   }
-  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/band-a.webp?v=729f25481263"); }
-  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/band-b.webp?v=e05f8b599119"); }
-  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/band-c.webp?v=4dc0e3ce6028"); }
+  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/band-a.webp?v=e639e037da07"); }
+  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/band-b.webp?v=9f123116513e"); }
+  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/band-c.webp?v=e8aadbf65e8e"); }
 
   /* ---------- 1. the band itself ---------- */
   /* full-width families */
@@ -30,9 +35,10 @@
     position:relative; isolation:isolate; border:0 !important; border-radius:0 !important; box-shadow:none !important;
     color:var(--kvm-t2) !important;
     background:
+      var(--kvm-glow),
       linear-gradient(90deg, rgb(var(--kvm-shade)) 0%, rgba(var(--kvm-shade),.96) 44%, rgba(var(--kvm-shade),.6) 64%, rgba(var(--kvm-shade),.06) 100%),
       var(--kvm-img) right center / cover no-repeat,
-      linear-gradient(180deg, #13243a 0%, var(--kvm-navy) 100%) !important;
+      linear-gradient(180deg, #143a8a 0%, var(--kvm-navy) 100%) !important;
   }
   /* constrained families: the element sits inside a centred column; the picture fades out at both ends */
   body[data-kv-band] :is(main,#kvm-id).wrap > .page-heading,
@@ -42,6 +48,7 @@
     border-image:var(--kvm-bleed) !important;
     color:var(--kvm-t2) !important;
     background:
+      var(--kvm-glow-c),
       linear-gradient(90deg, var(--kvm-navy) 0%, rgba(var(--kvm-shade),.95) 42%, rgba(var(--kvm-shade),.4) 68%, rgba(var(--kvm-shade),.14) 86%, var(--kvm-navy) 100%),
       var(--kvm-img) right center / cover no-repeat,
       var(--kvm-navy) !important;
@@ -60,6 +67,7 @@
   body[data-kv-band] #main > h1:first-child:has(+ p.scope, + p:not([class])) {
     background:
       linear-gradient(180deg, rgba(var(--kvm-shade),0) 40%, var(--kvm-navy) 100%),
+      var(--kvm-glow-c),
       linear-gradient(90deg, var(--kvm-navy) 0%, rgba(var(--kvm-shade),.95) 42%, rgba(var(--kvm-shade),.4) 68%, rgba(var(--kvm-shade),.14) 86%, var(--kvm-navy) 100%),
       var(--kvm-img) right center / cover no-repeat,
       var(--kvm-navy) !important;
@@ -126,7 +134,7 @@
   body[data-kv-band] #main > h1:first-child::before {
     content:""; display:block; width:28px; height:2px; margin-bottom:22px; background:var(--brand-amber,#ad8a50);
   }
-  body[data-kv-band] :is(#main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero), :is(main,#kvm-id).wrap > .page-heading, header:has(> h1)) h1 em { color:var(--brand-mint,#a9d1c3) !important; font-style:normal; }
+  body[data-kv-band] :is(#main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero), :is(main,#kvm-id).wrap > .page-heading, header:has(> h1)) h1 em { color:var(--kvm-mint) !important; font-style:normal; }
   body[data-kv-band] :is(#main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero), :is(main,#kvm-id).wrap > .page-heading, header:has(> h1)) h1 span { color:inherit !important; }
 
   /* body copy; leads kept to a reading measure so they stay on the dark side of the picture */
@@ -139,7 +147,7 @@
   /* band members only (adjacent-sibling chains): later paragraphs of the page body are never touched */
   body[data-kv-band] #main > h1:first-child + :is(p.scope, p:not([class])) { max-width:44em; }
   body[data-kv-band] #main > h1:first-child + p.scope { color:var(--kvm-t3) !important; font-size:14.5px; }
-  body[data-kv-band] #main > h1:first-child + p.scope + p.eyebrow { color:var(--brand-mint,#a9d1c3) !important; letter-spacing:.12em; }
+  body[data-kv-band] #main > h1:first-child + p.scope + p.eyebrow { color:var(--kvm-mint) !important; letter-spacing:.12em; }
   body[data-kv-band] #main > h1:first-child + p.scope + p.eyebrow + p.lead { color:var(--kvm-t1) !important; font-size:clamp(20px,1.9vw,26px) !important; line-height:1.5 !important; font-weight:560; max-width:30em; }
   body[data-kv-band] #main > .container:has(> #radarUpdateStatus) > #radarUpdateStatus {
     margin:0 !important; padding:0 !important; background:transparent !important; border:0 !important; color:var(--kvm-t3) !important; max-width:62em;
@@ -155,7 +163,7 @@
 
   /* eyebrow: mint in the sans of the home hero, amber rule kept where the family draws one */
   body[data-kv-band] :is(#main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero), :is(main,#kvm-id).wrap > .page-heading, header:has(> h1)) :is(.kv-eyebrow,.eyebrow,.re-eyebrow) {
-    color:var(--brand-mint,#a9d1c3) !important; font-family:var(--kv-sans, inherit) !important;
+    color:var(--kvm-mint) !important; font-family:var(--kv-sans, inherit) !important;
   }
   body[data-kv-band] :is(#main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero), :is(main,#kvm-id).wrap > .page-heading, header:has(> h1)) :is(.kv-eyebrow,.eyebrow,.re-eyebrow)::before { background:var(--brand-amber,#ad8a50) !important; }
 
@@ -171,12 +179,12 @@
   body[data-kv-band] :is(#main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero), :is(main,#kvm-id).wrap > .page-heading) :is(.pe-jump span, .pe-jump svg) { color:inherit !important; }
   body[data-kv-band] :is(#main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero), :is(main,#kvm-id).wrap > .page-heading, header:has(> h1)) a:hover { text-decoration-color:currentColor !important; }
 
-  /* buttons: primary cobalt, secondary outline (same as the home hero) */
+  /* buttons: primary white with cobalt text on the cobalt band (2026-12-08), secondary outline (same as the home hero) */
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero) :is(.ab-action:not(.ab-action--secondary),.re-inquiry,.kv-btn--gold,.kv-btn:not(.kv-btn--line),.btn--primary,.button:not(.secondary)) {
-    background:var(--brand-blue,#2456c7) !important; border:1px solid var(--brand-blue,#2456c7) !important; color:#fff !important; text-decoration:none !important;
+    background:#fff !important; border:1px solid #fff !important; color:#17439d !important; text-decoration:none !important;
   }
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero) :is(.ab-action:not(.ab-action--secondary),.re-inquiry,.kv-btn--gold,.kv-btn:not(.kv-btn--line),.btn--primary,.button:not(.secondary)):hover {
-    background:var(--brand-blue-deep,#1d46a5) !important; border-color:var(--brand-blue-deep,#1d46a5) !important;
+    background:#e8f0ff !important; border-color:#e8f0ff !important;
   }
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero) :is(.ab-action--secondary,.kv-btn--line,.btn--secondary,.button.secondary,.btn--outline,.btn--ghost) {
     background:rgba(var(--kvm-shade),.35) !important; border:1px solid rgba(255,255,255,.72) !important; color:#fff !important; text-decoration:none !important;
@@ -203,16 +211,16 @@
   /* publications masthead: the art card redrawn for a dark ground (outline, no white plate) */
   body[data-kv-band] #main > .pe-masthead .pe-title-rule { background:var(--brand-amber,#ad8a50) !important; }
   body[data-kv-band] #main > .pe-masthead .pe-masthead-art { background:rgba(255,255,255,.04) !important; border:1px solid var(--kvm-rule) !important; }
-  body[data-kv-band] #main > .pe-masthead .pe-masthead-art .pe-art-label { color:var(--brand-mint,#a9d1c3) !important; }
+  body[data-kv-band] #main > .pe-masthead .pe-masthead-art .pe-art-label { color:var(--kvm-mint) !important; }
   body[data-kv-band] #main > .pe-masthead .pe-masthead-art .pe-art-word { color:var(--kvm-t1) !important; }
   body[data-kv-band] #main > .pe-masthead .pe-masthead-art img { outline:1px solid var(--kvm-rule); object-position:100% 50%; }
-  /* 404 (quiet band): mint numeral, white title, mint recovery links, cobalt button */
-  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div > p:first-child { color:var(--brand-mint,#a9d1c3) !important; letter-spacing:-.02em; }
+  /* 404 (quiet band): mint numeral, white title, mint recovery links, white button */
+  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div > p:first-child { color:var(--kvm-mint) !important; letter-spacing:-.02em; }
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div > h1 { color:var(--kvm-t1) !important; }
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div > p:not(:first-child) { color:var(--kvm-t2) !important; }
-  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .kv-recovery-links a { color:var(--brand-mint,#a9d1c3) !important; }
-  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .btn--primary { background:var(--brand-blue,#2456c7) !important; border-color:var(--brand-blue,#2456c7) !important; color:#fff !important; }
-  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .btn--primary:hover { background:var(--brand-blue-deep,#1d46a5) !important; }
+  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .kv-recovery-links a { color:var(--kvm-mint) !important; }
+  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .btn--primary { background:#fff !important; border-color:#fff !important; color:#17439d !important; }
+  body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) > div .btn--primary:hover { background:#e8f0ff !important; border-color:#e8f0ff !important; }
 }
 
 /* ---------- 4. mid widths: the picture moves under the copy, so the dark side is widened ---------- */
@@ -221,6 +229,7 @@
   body[data-kv-band] > header:has(> h1),
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) {
     background:
+      var(--kvm-glow),
       linear-gradient(90deg, rgb(var(--kvm-shade)) 0%, rgba(var(--kvm-shade),.96) 52%, rgba(var(--kvm-shade),.74) 72%, rgba(var(--kvm-shade),.36) 100%),
       var(--kvm-img) right center / cover no-repeat,
       var(--kvm-navy) !important;
@@ -236,6 +245,7 @@
   body[data-kv-band] #main > h1:first-child,
   body[data-kv-band] :is(main,#kvm-id).privacy-history > :is(p:first-child, h1) {
     background:
+      var(--kvm-glow-c),
       linear-gradient(90deg, var(--kvm-navy) 0%, rgba(var(--kvm-shade),.95) 54%, rgba(var(--kvm-shade),.62) 78%, rgba(var(--kvm-shade),.5) 90%, var(--kvm-navy) 100%),
       var(--kvm-img) right center / cover no-repeat,
       var(--kvm-navy) !important;
@@ -243,6 +253,7 @@
   body[data-kv-band] #main > h1:first-child:has(+ p.scope, + p:not([class])) {
     background:
       linear-gradient(180deg, rgba(var(--kvm-shade),0) 40%, var(--kvm-navy) 100%),
+      var(--kvm-glow-c),
       linear-gradient(90deg, var(--kvm-navy) 0%, rgba(var(--kvm-shade),.95) 54%, rgba(var(--kvm-shade),.62) 78%, rgba(var(--kvm-shade),.5) 90%, var(--kvm-navy) 100%),
       var(--kvm-img) right center / cover no-repeat,
       var(--kvm-navy) !important;
@@ -254,20 +265,22 @@
 
 /* ---------- 5. small screens ---------- */
 @media screen and (max-width:799px) {
-  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/band-a-m.webp?v=5b42efa68b3f"); }
-  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/band-b-m.webp?v=cef1d1344a55"); }
-  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/band-c-m.webp?v=1f136a045735"); }
+  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/band-a-m.webp?v=2b6be6c74a54"); }
+  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/band-b-m.webp?v=c44d7ca78fc9"); }
+  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/band-c-m.webp?v=1688c4d23ddb"); }
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero),
   body[data-kv-band] > header:has(> h1),
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) {
     background:
-      linear-gradient(180deg, rgba(var(--kvm-shade),.94) 0%, rgba(var(--kvm-shade),.86) 55%, rgba(var(--kvm-shade),.62) 100%),
+      var(--kvm-glow),
+      linear-gradient(180deg, rgba(var(--kvm-shade),.94) 0%, rgba(var(--kvm-shade),.88) 55%, rgba(var(--kvm-shade),.78) 100%),
       var(--kvm-img) right bottom / cover no-repeat,
       var(--kvm-navy) !important;
   }
   body[data-kv-band] #main > .container:has(> #radarUpdateStatus) + .page-hero {
     background:
-      linear-gradient(180deg, rgba(var(--kvm-shade),.94) 0%, rgba(var(--kvm-shade),.86) 55%, rgba(var(--kvm-shade),.62) 100%),
+      var(--kvm-glow),
+      linear-gradient(180deg, rgba(var(--kvm-shade),.94) 0%, rgba(var(--kvm-shade),.88) 55%, rgba(var(--kvm-shade),.78) 100%),
       var(--kvm-img) right bottom / cover no-repeat,
       var(--kvm-navy) !important;
   }
@@ -275,7 +288,8 @@
   body[data-kv-band] #main > h1:first-child,
   body[data-kv-band] :is(main,#kvm-id).privacy-history > :is(p:first-child, h1) {
     background:
-      linear-gradient(180deg, rgba(var(--kvm-shade),.94) 0%, rgba(var(--kvm-shade),.80) 100%),
+      var(--kvm-glow-c),
+      linear-gradient(180deg, rgba(var(--kvm-shade),.94) 0%, rgba(var(--kvm-shade),.86) 100%),
       var(--kvm-img) right bottom / cover no-repeat,
       var(--kvm-navy) !important;
   }

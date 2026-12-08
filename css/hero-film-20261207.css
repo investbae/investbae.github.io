@@ -6,13 +6,13 @@
    Colors: brand tokens only (--brand-navy, --brand-blue, --brand-blue-deep, --brand-amber, --brand-mint)
    plus white at fixed opacity steps for text on the film. */
 body[data-kv-brand="true"].cf-home #main .kv-hero--film {
-  --kf-shade:22,40,63;               /* = --brand-navy #16283f */
-  --kf-text:#fff; --kf-text-2:rgba(255,255,255,.88); --kf-text-3:rgba(255,255,255,.76); --kf-rule:rgba(255,255,255,.24);
+  --kf-shade:23,67,157; --kf-base:#17439d;   /* deep brand cobalt (2026-12-08 brighter; was navy 22,40,63) */
+  --kf-text:#fff; --kf-text-2:rgba(255,255,255,.93); --kf-text-3:rgba(255,255,255,.86); --kf-rule:rgba(255,255,255,.24);
   position:relative; padding:0; border-bottom:0; background:transparent;
 }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage {
   position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; justify-content:center;
-  min-height:clamp(600px, calc(100svh - 84px), 800px); background:var(--brand-navy); color:var(--kf-text);
+  min-height:clamp(600px, calc(100svh - 84px), 800px); background:var(--kf-base); color:var(--kf-text);
 }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film { position:absolute; inset:0; z-index:-1; overflow:hidden; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film :is(.kf-film__poster,.kf-film__poster img,.kf-film__video) {
@@ -23,7 +23,8 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage.is-playing .kf
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__shade {
   position:absolute; inset:0; pointer-events:none;
   background:
-    linear-gradient(90deg, rgba(var(--kf-shade),.94) 0%, rgba(var(--kf-shade),.84) 34%, rgba(var(--kf-shade),.42) 62%, rgba(var(--kf-shade),.08) 100%),
+    
+      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(0,150,140,.34), rgba(0,150,140,0) 70%),linear-gradient(90deg, rgba(var(--kf-shade),.94) 0%, rgba(var(--kf-shade),.84) 34%, rgba(var(--kf-shade),.42) 62%, rgba(var(--kf-shade),.08) 100%),
     linear-gradient(0deg, rgba(var(--kf-shade),.66) 0%, rgba(var(--kf-shade),0) 34%);
 }
 
@@ -45,6 +46,11 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead-by a { color:var(--brand-mint); }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold { background:var(--brand-blue); border-color:var(--brand-blue); color:#fff!important; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold:hover { background:var(--brand-blue-deep); border-color:var(--brand-blue-deep); }
+/* 2026-12-08: white primary on the brighter cobalt stage, screen only (print keeps the rule above) */
+@media screen {
+  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold { background:#fff; border-color:#fff; color:#17439d!important; }
+  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--gold:hover { background:#e8f0ff; border-color:#e8f0ff; }
+}
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--line { background:rgba(var(--kf-shade),.35); border-color:rgba(255,255,255,.72); color:#fff!important; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-btn--line:hover { background:rgba(255,255,255,.14); }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage :focus-visible { outline:2px solid #fff; outline-offset:3px; }
@@ -75,6 +81,7 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__caption {
 @media (max-width:1080px) {
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__shade {
     background:
+      radial-gradient(ellipse 60% 75% at 0% 100%, rgba(0,150,140,.34), rgba(0,150,140,0) 70%),
       linear-gradient(90deg, rgba(var(--kf-shade),.95) 0%, rgba(var(--kf-shade),.86) 46%, rgba(var(--kf-shade),.50) 78%, rgba(var(--kf-shade),.26) 100%),
       linear-gradient(0deg, rgba(var(--kf-shade),.66) 0%, rgba(var(--kf-shade),0) 34%);
   }
@@ -84,7 +91,7 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__caption {
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film { bottom:auto; height:min(60svh, 500px); }
   body[data-kv-brand="true"].cf-home #main .kv-hero--film :is(.kf-film__poster,.kf-film__poster img,.kf-film__video) { object-position:50% 0%; }
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__shade {
-    background:linear-gradient(180deg, rgba(var(--kf-shade),.05) 0%, rgba(var(--kf-shade),.28) 30%, rgba(var(--kf-shade),.88) 62%, var(--brand-navy) 100%);
+    background:linear-gradient(180deg, rgba(var(--kf-shade),.05) 0%, rgba(var(--kf-shade),.30) 24%, rgba(var(--kf-shade),.90) 50%, var(--kf-base) 66%);
   }
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .cf-hero-grid { padding-block:max(min(24svh, 200px), calc(40vw + 16px)) 20px; }
   body[data-kv-brand="true"].cf-home #main .kv-hero--film #kvHeroTitle { font-size:clamp(31px,8.6vw,40px); line-height:1.25; }
