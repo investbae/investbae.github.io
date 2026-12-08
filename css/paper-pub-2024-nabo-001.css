@@ -1,0 +1,9 @@
+/* nabo-2024-fund-of-funds (pub-2024-nabo-001) - report tokens, area «venture-finance» (2026-12-08). Linked only on /publications/nabo-2024-fund-of-funds/.
+   Masthead colour = the paper's research area; cover = assets/paper-covers/pub-2024-nabo-001.svg. Screen only. */
+@media screen {
+  body[data-kv-band][data-kv-page="research-detail"] {
+    --kvm-navy:#0b4d49; --kvm-navy-deep:#083b38; --kvm-shade:11,77,73; --kvm-mint:#8fe3cf; --kvm-teal:64,200,170;
+    --kvm-img:none;
+    --pr-cover:url("/assets/paper-covers/pub-2024-nabo-001.svg?v=77edab9153a2"); --pr-accent:#006e68; --pr-tint:#e7f5f1; --pr-deep:#083b38;
+  }
+}

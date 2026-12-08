@@ -1,0 +1,106 @@
+/* KVMI paper pages as reports (2026-12-08 «각 논문마다 특징이 있는 보고서 디자인»).
+   Linked only on the three paper pages under /publications/<slug>/, after the masthead CSS and before the paper's own
+   token file (css/paper-<pub-id>.css). One series layout; each paper supplies its colour and cover through tokens:
+     --pr-cover   the paper's cover (assets/paper-covers/<pub-id>.svg, the same art as on the list)
+     --pr-accent  accent on white (>= 4.5:1)      --pr-tint  light tint of the paper colour
+     --pr-deep    the paper's deep colour (buttons, colophon rule)
+   Screen only: print keeps the site's own print styles. No text is added; section and finding numbers are CSS counters. */
+@media screen {
+  body[data-kv-band] {
+    --pr-cover:none; --pr-accent:var(--brand-blue,#2456c7); --pr-tint:#ebf2ff; --pr-deep:#17439d; --pr-line:#dce2e8;
+  }
+
+  /* ---------- masthead: report cover beside the title ---------- */
+  body[data-kv-band] #main > .kv-pagehead > .kv-container { position:relative; }
+  @media (min-width:1024px) {
+    body[data-kv-band] #main > .kv-pagehead > .kv-container { padding-right:300px; }
+    body[data-kv-band] #main > .kv-pagehead > .kv-container::after {
+      content:""; position:absolute; right:0; top:50%; transform:translateY(-50%);
+      width:228px; aspect-ratio:600 / 760; background:var(--pr-cover) center / cover no-repeat;
+      border-radius:3px; box-shadow:0 22px 48px rgba(4,10,24,.42), 0 0 0 1px rgba(255,255,255,.14);
+    }
+  }
+  @media (min-width:800px) and (max-width:1023px) {
+    body[data-kv-band] #main > .kv-pagehead > .kv-container { padding-right:200px; }
+    body[data-kv-band] #main > .kv-pagehead > .kv-container::after {
+      content:""; position:absolute; right:0; top:50%; transform:translateY(-50%);
+      width:160px; aspect-ratio:600 / 760; background:var(--pr-cover) center / cover no-repeat;
+      border-radius:3px; box-shadow:0 16px 36px rgba(4,10,24,.4), 0 0 0 1px rgba(255,255,255,.14);
+    }
+  }
+
+  @media (max-width:799px) {
+    body[data-kv-band] #main > .kv-pagehead > .kv-container::after {
+      content:""; display:block; width:100%; height:112px; margin-top:24px;
+      background:var(--pr-cover) center 46% / cover no-repeat; border-radius:4px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.14);
+    }
+  }
+
+  /* ---------- body: numbered sections ---------- */
+  body[data-kv-band] #main .kv-article__body { counter-reset:pr-sec; }
+  body[data-kv-band] #main .kv-article__body > h2 { counter-increment:pr-sec; }
+  body[data-kv-band] #main .kv-article__body > h2::before {
+    content:counter(pr-sec, decimal-leading-zero); display:block; margin:0 0 10px;
+    font-size:13px; font-weight:700; line-height:1; letter-spacing:.14em; color:var(--pr-accent);
+  }
+  /* background: lead paragraph */
+  body[data-kv-band] #main .kv-article__body > #background + p { font-size:18px; line-height:1.85; }
+  /* research question: pull quote */
+  body[data-kv-band] #main .kv-article__body > #question + p {
+    margin-top:14px; padding:18px 22px; border-left:4px solid var(--pr-accent); background:var(--pr-tint);
+    font-size:18px; line-height:1.8; border-radius:0 6px 6px 0;
+  }
+  /* method: specification list */
+  body[data-kv-band] #main .kv-article__body > :is(#method + ul, #method + p + ul) { list-style:none; padding:0; margin-top:14px; border-top:1px solid var(--pr-line); }
+  body[data-kv-band] #main .kv-article__body > :is(#method + ul, #method + p + ul) > li { position:relative; padding:12px 0 12px 22px; border-bottom:1px solid var(--pr-line); margin:0; }
+  body[data-kv-band] #main .kv-article__body > :is(#method + ul, #method + p + ul) > li::before {
+    content:""; position:absolute; left:2px; top:calc(12px + .62em); width:8px; height:8px; background:var(--pr-accent); border-radius:1px;
+  }
+  /* six or more short method items (e.g. comparison axes): two columns on wide screens */
+  @media (min-width:800px) {
+    body[data-kv-band] #main .kv-article__body > :is(#method + ul, #method + p + ul):has(> li:nth-child(6)) { display:grid; grid-template-columns:1fr 1fr; column-gap:32px; }
+  }
+  /* findings: numbered cards */
+  body[data-kv-band] #main .kv-article__body > #findings + ul { list-style:none; padding:0; margin-top:16px; display:grid; gap:12px; counter-reset:pr-find; }
+  body[data-kv-band] #main .kv-article__body > #findings + ul > li {
+    counter-increment:pr-find; position:relative; margin:0; padding:18px 22px 18px 64px;
+    background:#fff; border:1px solid var(--pr-line); border-top:3px solid var(--pr-accent); border-radius:6px;
+    box-shadow:0 6px 18px rgba(22,40,63,.06);
+  }
+  body[data-kv-band] #main .kv-article__body > #findings + ul > li::before {
+    content:counter(pr-find); position:absolute; left:20px; top:19px; width:28px; height:28px; border-radius:50%;
+    display:grid; place-items:center; background:var(--pr-deep); color:#fff; font-size:14px; font-weight:700; line-height:1;
+  }
+  /* implications: numbered recommendations */
+  body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) { list-style:none; padding:0; margin-top:16px; counter-reset:pr-imp; }
+  body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li {
+    counter-increment:pr-imp; position:relative; margin:0; padding:14px 0 14px 58px; border-top:1px solid var(--pr-line);
+  }
+  body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li:last-child { border-bottom:1px solid var(--pr-line); }
+  body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li::before {
+    content:counter(pr-imp, decimal-leading-zero); position:absolute; left:0; top:14px;
+    font-size:22px; font-weight:700; line-height:1.45; letter-spacing:.02em; color:var(--pr-accent);
+  }
+  /* findings or implications written as one paragraph (no list): the same card, without a number */
+  body[data-kv-band] #main .kv-article__body > :is(#findings + p:not(:has(+ ul)), #implications + p:not(:has(+ ul))) {
+    margin-top:16px; padding:20px 24px; background:#fff; border:1px solid var(--pr-line); border-top:3px solid var(--pr-accent);
+    border-radius:6px; box-shadow:0 6px 18px rgba(22,40,63,.06);
+  }
+  body[data-kv-band] #main .kv-article__body > #implications + p:not(:has(+ ul)) { border-top-color:var(--pr-deep); background:var(--pr-tint); box-shadow:none; }
+  /* context: note box */
+  body[data-kv-band] #main .kv-article__body > #context + p { margin-top:14px; padding:18px 22px; background:#f6f7f9; border-radius:6px; font-size:16px; }
+
+  /* ---------- bibliographic aside as a colophon ---------- */
+  body[data-kv-band] #main .kv-biblio { border-top:4px solid var(--pr-deep); background:#fff; box-shadow:0 10px 28px rgba(22,40,63,.07); }
+  body[data-kv-band] #main .kv-biblio .kv-btn--navy { background:var(--pr-deep); border-color:var(--pr-deep); color:#fff; }
+  body[data-kv-band] #main .kv-biblio .kv-btn--navy:hover { filter:brightness(1.12); }
+
+  @media (max-width:599px) {
+    body[data-kv-band] #main .kv-article__body > #findings + ul > li { padding:16px 16px 16px 54px; }
+    body[data-kv-band] #main .kv-article__body > #findings + ul > li::before { left:14px; top:17px; }
+    body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li { padding-left:46px; }
+    body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li::before { font-size:19px; }
+    body[data-kv-band] #main .kv-article__body > :is(#question, #context) + p { padding:16px 18px; }
+  }
+}

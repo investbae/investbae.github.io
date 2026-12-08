@@ -1,0 +1,8 @@
+/* securities-crowdfunding-2026 (pub-2026-kci-002) - report tokens, area «capital-markets-law» (2026-12-08). Linked only on /publications/securities-crowdfunding-2026/.
+   Masthead colour = the paper's research area; cover = assets/paper-covers/pub-2026-kci-002.svg. Screen only. */
+@media screen {
+  body[data-kv-band][data-kv-page="research-detail"] {
+    --kvm-img:none;
+    --pr-cover:url("/assets/paper-covers/pub-2026-kci-002.svg?v=be80fc009192"); --pr-accent:#2456c7; --pr-tint:#ebf2ff; --pr-deep:#17439d;
+  }
+}
