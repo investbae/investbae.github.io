@@ -22,5 +22,6 @@
   @media (min-width:1440px) {
     body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > h2 { position:relative; }
     body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > h2::before { position:absolute; left:-64px; top:.1em; margin:0; font-size:26px; font-weight:300; letter-spacing:.02em; }
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > h2:not(:first-child)::before { top:calc(28px + .1em); }
   }
 }
