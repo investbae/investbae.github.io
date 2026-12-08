@@ -1,8 +1,26 @@
-/* securities-crowdfunding-2026 (pub-2026-kci-002) - report tokens, area «capital-markets-law» (2026-12-08). Linked only on /publications/securities-crowdfunding-2026/.
+/* securities-crowdfunding-2026 (pub-2026-kci-002) - report tokens and layout, area «capital-markets-law» (2026-12-08). Linked only on /publications/securities-crowdfunding-2026/.
    Masthead colour = the paper's research area; cover = assets/paper-covers/pub-2026-kci-002.svg. Screen only. */
 @media screen {
   body[data-kv-band][data-kv-page="research-detail"] {
+    --kvm-navy:#5a1a35; --kvm-navy-deep:#43122a; --kvm-shade:90,26,53; --kvm-mint:#f4c9d6; --kvm-teal:214,96,140; --kvm-btn-hover:#f6dbe4;
     --kvm-img:none;
-    --pr-cover:url("/assets/paper-covers/pub-2026-kci-002.svg?v=be80fc009192"); --pr-accent:#2456c7; --pr-tint:#ebf2ff; --pr-deep:#17439d;
+    --pr-cover:url("/assets/paper-covers/pub-2026-kci-002.svg?v=b90c2a2c0559"); --pr-accent:#8c2348; --pr-tint:#fbeef2; --pr-deep:#43122a;
+  }
+
+  /* comparative law along seven axes: the axes as a chip grid */
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:10px; border-top:0; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li { margin:0; padding:12px 14px 12px 36px; background:#fff; border:1px solid var(--pr-line); border-radius:8px; line-height:1.5; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li::before { left:15px; top:calc(12px + .38em); }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li:last-child:nth-child(odd) { grid-column:auto; }
+  /* seven proposals as connected steps */
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li { padding:12px 0 20px 52px; border:0; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li:last-child { border:0; padding-bottom:6px; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li::before { top:10px; width:32px; height:32px; border:0; border-radius:50%; background:var(--pr-deep); color:#fff; font-size:14px; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li::after { content:""; position:absolute; left:15px; top:46px; bottom:-8px; width:2px; background:var(--pr-line); background:color-mix(in srgb, var(--pr-accent) 28%, #fff); }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li:last-child::after { content:none; }
+  @media (max-width:599px) {
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li { padding-left:46px; }
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li::before { width:30px; height:30px; }
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li::after { left:14px; top:44px; }
   }
 }

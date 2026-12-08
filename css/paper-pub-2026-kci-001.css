@@ -1,9 +1,22 @@
-/* digital-asset-market-surveillance-2026 (pub-2026-kci-001) - report tokens, area «digital-assets» (2026-12-08). Linked only on /publications/digital-asset-market-surveillance-2026/.
+/* digital-asset-market-surveillance-2026 (pub-2026-kci-001) - report tokens and layout, area «digital-assets» (2026-12-08). Linked only on /publications/digital-asset-market-surveillance-2026/.
    Masthead colour = the paper's research area; cover = assets/paper-covers/pub-2026-kci-001.svg. Screen only. */
 @media screen {
   body[data-kv-band][data-kv-page="research-detail"] {
-    --kvm-navy:#2e2a78; --kvm-navy-deep:#24215f; --kvm-shade:46,42,120; --kvm-mint:#c3c0ff; --kvm-teal:124,108,255;
+    --kvm-navy:#2e2a78; --kvm-navy-deep:#24215f; --kvm-shade:46,42,120; --kvm-mint:#c3c0ff; --kvm-teal:124,108,255; --kvm-btn-hover:#dcdafc;
     --kvm-img:none;
     --pr-cover:url("/assets/paper-covers/pub-2026-kci-001.svg?v=85fe6823fa4e"); --pr-accent:#4338ca; --pr-tint:#eeedfc; --pr-deep:#24215f;
+  }
+
+  /* comparative law, four regimes: a 2x2 comparison grid */
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul { display:grid; grid-template-columns:1fr; gap:12px; border-top:0; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li { padding:16px 18px; margin:0; background:#fff; border:1px solid var(--pr-line); border-top:3px solid var(--pr-accent); border-radius:6px; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li::before { content:none; }
+  @media (min-width:800px) {
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul { grid-template-columns:1fr 1fr; }
+  }
+  /* margin section numbers, as in a commentary, where the page has room */
+  @media (min-width:1280px) {
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > h2 { position:relative; }
+    body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > h2::before { position:absolute; left:-76px; top:.1em; margin:0; font-size:26px; font-weight:300; letter-spacing:.02em; }
   }
 }

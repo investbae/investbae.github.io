@@ -31,8 +31,8 @@
 
   @media (max-width:799px) {
     body[data-kv-band] #main > .kv-pagehead > .kv-container::after {
-      content:""; display:block; width:100%; height:112px; margin-top:24px;
-      background:var(--pr-cover) center 46% / cover no-repeat; border-radius:4px;
+      content:""; display:block; width:min(100%, 440px); aspect-ratio:600 / 240; margin-top:24px;
+      background:var(--pr-cover) center / 100% auto no-repeat; border-radius:4px;
       box-shadow:0 0 0 1px rgba(255,255,255,.14);
     }
   }
@@ -41,11 +41,11 @@
   body[data-kv-band] #main .kv-article__body { counter-reset:pr-sec; }
   body[data-kv-band] #main .kv-article__body > h2 { counter-increment:pr-sec; }
   body[data-kv-band] #main .kv-article__body > h2::before {
-    content:counter(pr-sec, decimal-leading-zero); display:block; margin:0 0 10px;
+    content:counter(pr-sec, decimal-leading-zero); content:counter(pr-sec, decimal-leading-zero) / ""; display:block; margin:0 0 10px;
     font-size:13px; font-weight:700; line-height:1; letter-spacing:.14em; color:var(--pr-accent);
   }
   /* background: lead paragraph */
-  body[data-kv-band] #main .kv-article__body > #background + p { font-size:18px; line-height:1.85; }
+  body[data-kv-band] #main .kv-article__body > #background + p { font-size:20px; line-height:1.75; font-weight:500; }
   /* research question: pull quote */
   body[data-kv-band] #main .kv-article__body > #question + p {
     margin-top:14px; padding:18px 22px; border-left:4px solid var(--pr-accent); background:var(--pr-tint);
@@ -60,6 +60,7 @@
   /* six or more short method items (e.g. comparison axes): two columns on wide screens */
   @media (min-width:800px) {
     body[data-kv-band] #main .kv-article__body > :is(#method + ul, #method + p + ul):has(> li:nth-child(6)) { display:grid; grid-template-columns:1fr 1fr; column-gap:32px; }
+    body[data-kv-band] #main .kv-article__body > :is(#method + ul, #method + p + ul):has(> li:nth-child(6)) > li:last-child:nth-child(odd) { grid-column:1 / -1; }
   }
   /* findings: numbered cards */
   body[data-kv-band] #main .kv-article__body > #findings + ul { list-style:none; padding:0; margin-top:16px; display:grid; gap:12px; counter-reset:pr-find; }
@@ -69,38 +70,43 @@
     box-shadow:0 6px 18px rgba(22,40,63,.06);
   }
   body[data-kv-band] #main .kv-article__body > #findings + ul > li::before {
-    content:counter(pr-find); position:absolute; left:20px; top:19px; width:28px; height:28px; border-radius:50%;
+    content:counter(pr-find); content:counter(pr-find) / ""; position:absolute; left:20px; top:19px; width:28px; height:28px; border-radius:50%;
     display:grid; place-items:center; background:var(--pr-deep); color:#fff; font-size:14px; font-weight:700; line-height:1;
   }
   /* implications: numbered recommendations */
   body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) { list-style:none; padding:0; margin-top:16px; counter-reset:pr-imp; }
   body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li {
-    counter-increment:pr-imp; position:relative; margin:0; padding:14px 0 14px 58px; border-top:1px solid var(--pr-line);
+    counter-increment:pr-imp; position:relative; margin:0; padding:14px 0 14px 50px; border-top:1px solid var(--pr-line);
   }
   body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li:last-child { border-bottom:1px solid var(--pr-line); }
   body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li::before {
-    content:counter(pr-imp, decimal-leading-zero); position:absolute; left:0; top:14px;
-    font-size:22px; font-weight:700; line-height:1.45; letter-spacing:.02em; color:var(--pr-accent);
+    content:counter(pr-imp); content:counter(pr-imp) / ""; position:absolute; left:0; top:15px;
+    width:30px; height:30px; box-sizing:border-box; display:grid; place-items:center;
+    border:1.5px solid var(--pr-accent); border-radius:4px; font-size:15px; font-weight:700; line-height:1; color:var(--pr-accent);
   }
   /* findings or implications written as one paragraph (no list): the same card, without a number */
-  body[data-kv-band] #main .kv-article__body > :is(#findings + p:not(:has(+ ul)), #implications + p:not(:has(+ ul))) {
-    margin-top:16px; padding:20px 24px; background:#fff; border:1px solid var(--pr-line); border-top:3px solid var(--pr-accent);
-    border-radius:6px; box-shadow:0 6px 18px rgba(22,40,63,.06);
+  body[data-kv-band] #main .kv-article__body > #findings + p:not(:has(+ ul)) {
+    margin-top:16px; padding:2px 0 2px 20px; border-left:2px solid var(--pr-accent); font-size:18px; line-height:1.8;
   }
-  body[data-kv-band] #main .kv-article__body > #implications + p:not(:has(+ ul)) { border-top-color:var(--pr-deep); background:var(--pr-tint); box-shadow:none; }
+  body[data-kv-band] #main .kv-article__body > #implications + p:not(:has(+ ul)) {
+    margin-top:16px; padding:20px 24px; background:var(--pr-tint); border-top:3px solid var(--pr-deep); border-radius:6px;
+  }
   /* context: note box */
   body[data-kv-band] #main .kv-article__body > #context + p { margin-top:14px; padding:18px 22px; background:#f6f7f9; border-radius:6px; font-size:16px; }
 
   /* ---------- bibliographic aside as a colophon ---------- */
-  body[data-kv-band] #main .kv-biblio { border-top:4px solid var(--pr-deep); background:#fff; box-shadow:0 10px 28px rgba(22,40,63,.07); }
-  body[data-kv-band] #main .kv-biblio .kv-btn--navy { background:var(--pr-deep); border-color:var(--pr-deep); color:#fff; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"]:not(.re-profile) #main .kv-biblio { border-top:4px solid var(--pr-deep); background:#fff; box-shadow:0 10px 28px rgba(22,40,63,.07); }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"]:not(.re-profile) #main .kv-biblio :is(dt, dd a) { color:var(--pr-accent); }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"]:not(.re-profile) #main .kv-biblio .kv-btn--navy { background:var(--pr-deep); border-color:var(--pr-deep); color:#fff; }
   body[data-kv-band] #main .kv-biblio .kv-btn--navy:hover { filter:brightness(1.12); }
 
   @media (max-width:599px) {
     body[data-kv-band] #main .kv-article__body > #findings + ul > li { padding:16px 16px 16px 54px; }
     body[data-kv-band] #main .kv-article__body > #findings + ul > li::before { left:14px; top:17px; }
-    body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li { padding-left:46px; }
-    body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li::before { font-size:19px; }
+    body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li { padding-left:44px; }
+    body[data-kv-band] #main .kv-article__body > :is(#implications + ul, #implications + p + ul) > li::before { width:28px; height:28px; font-size:14px; }
+    body[data-kv-band] #main .kv-article__body > #background + p { font-size:18px; }
+    body[data-kv-band] #main .kv-article__body > #findings + p:not(:has(+ ul)) { font-size:17px; padding-left:16px; }
     body[data-kv-band] #main .kv-article__body > :is(#question, #context) + p { padding:16px 18px; }
   }
 }
