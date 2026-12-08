@@ -1,6 +1,7 @@
 /* KVMI subpage mastheads (2026-12-07). Load last. Screen only: print falls back to the site's own print styles.
    One dark band per page, in the same language as the home hero film:
-   brand navy, white type at fixed opacity steps, mint eyebrow, amber rule, cobalt primary button,
+   brand cobalt (--kvm-navy, #17439d since 2026-12-08) with a teal glow, white type at fixed opacity steps,
+   light mint eyebrow (--kvm-mint), amber rule, white primary button with cobalt text,
    and a still of the same globe (no labels, no connection lines) on the right.
    Pages opt in with <body data-kv-band="a|b|c|quiet">:
      a = Korea close-up (data, statistics, radar, contact)   b = Asia-Pacific (research, publications, guides)
@@ -13,7 +14,7 @@
 
 @media screen {
   body[data-kv-band] {
-    --kvm-navy:#17439d; --kvm-shade:23,67,157;
+    --kvm-navy:#17439d; --kvm-navy-deep:#143a8a; --kvm-shade:23,67,157;
     --kvm-t1:#fff; --kvm-t2:rgba(255,255,255,.93); --kvm-t3:rgba(255,255,255,.86); --kvm-rule:rgba(255,255,255,.22);
     /* mint one step lighter than --brand-mint: the brighter band images need it for 4.5:1 on small labels */
     --kvm-mint:#c6eadc; --kvm-teal:0,150,140; --kvm-btn-hover:#cfdffd;
@@ -38,7 +39,7 @@
       var(--kvm-glow),
       linear-gradient(90deg, rgb(var(--kvm-shade)) 0%, rgba(var(--kvm-shade),.96) 44%, rgba(var(--kvm-shade),.6) 64%, rgba(var(--kvm-shade),.06) 100%),
       var(--kvm-img) right center / cover no-repeat,
-      linear-gradient(180deg, #143a8a 0%, var(--kvm-navy) 100%) !important;
+      linear-gradient(180deg, var(--kvm-navy-deep) 0%, var(--kvm-navy) 100%) !important;
   }
   /* constrained families: the element sits inside a centred column; the picture fades out at both ends */
   body[data-kv-band] :is(main,#kvm-id).wrap > .page-heading,

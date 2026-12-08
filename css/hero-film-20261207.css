@@ -38,7 +38,7 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .cf-hero-copy>
 body[data-kv-brand="true"].cf-home #main .kv-hero--film #kvHeroTitle {
   color:var(--kf-text); font-size:clamp(40px,4.4vw,62px); line-height:1.22; font-weight:640; letter-spacing:-.035em;
 }
-/* cobalt (#2456c7) is below 3:1 on navy, so the emphasis uses the brand mint on the film */
+/* brand blue (#2456c7) is below 3:1 on the cobalt stage, so the emphasis uses mint (--kf-mint) on the film */
 body[data-kv-brand="true"].cf-home #main .kv-hero--film #kvHeroTitle em { color:var(--kf-mint); font-style:normal; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .kv-hero__lead { color:var(--kf-text-2); font-size:17px; line-height:1.85; margin-top:24px; }
 body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-stage .cf-service-note { color:var(--kf-text-3); }

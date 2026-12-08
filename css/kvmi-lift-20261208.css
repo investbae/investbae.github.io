@@ -28,6 +28,8 @@
   body.cf-home #main > .cf-inquiry { background:linear-gradient(120deg, var(--kl-tint-cta-a) 0%, var(--kl-tint-cta-b) 100%) !important; }
   /* area cards: one brand-blue top accent */
   body.cf-home #main > .cf-areas .kv-home-areas > * { box-shadow:inset 0 3px 0 var(--kl-cobalt); }
+  /* card 4 kept an amber frame from the 12/06 colour-card design after cards 2-3 went back to the grey line; match it */
+  body.cf-home #main > .cf-areas .kv-home-areas > :nth-child(4) { border-color:var(--brand-line, #dce2e8) !important; }
   /* English home and about pages */
   body[data-kv-page="home"]:not(.cf-home) #main > .kv-section--alt,
   body #main > .ab-values { background:linear-gradient(180deg, var(--kl-tint-blue) 0%, var(--kl-tint-blue-2) 100%) !important; }
