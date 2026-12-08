@@ -31,9 +31,9 @@
 
   @media (max-width:799px) {
     body[data-kv-band] #main > .kv-pagehead > .kv-container::after {
-      content:""; display:block; width:min(100%, 440px); aspect-ratio:600 / 240; margin-top:24px;
-      background:var(--pr-cover) center / 100% auto no-repeat; border-radius:4px;
-      box-shadow:0 0 0 1px rgba(255,255,255,.14);
+      content:""; display:block; width:84px; aspect-ratio:600 / 760; margin-top:18px;
+      background:var(--pr-cover) center / cover no-repeat; border-radius:3px;
+      box-shadow:0 10px 24px rgba(4,10,24,.36), 0 0 0 1px rgba(255,255,255,.14);
     }
   }
 

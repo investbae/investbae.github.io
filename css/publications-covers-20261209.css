@@ -1,0 +1,12 @@
+/* /publications/ list: per-work portrait covers (assets/paper-covers/, 600x760, 2026-12-08/09).
+   The list rules were drawn for the old 1000x400 shared art (object-position 57%, 120px banner in card view).
+   Screen only; linked only on publications/index.html after publications-editorial-20261206.css. */
+@media screen {
+  body.pe-publications.cf-publications[data-kv-polish] .pe-cover img { object-position:center; }
+  @media (min-width:961px) and (max-width:1100px) {
+    body.pe-publications.cf-publications[data-kv-polish] .kv-work .pe-cover { height:auto; aspect-ratio:600 / 760; }
+  }
+  /* card view: a small portrait cover beside the year instead of a cropped banner */
+  body.pe-publications.cf-publications[data-kv-polish] .kx-works--cards .kv-work__year { align-items:flex-end; }
+  body.pe-publications.cf-publications[data-kv-polish] .kx-works--cards .pe-cover { flex:0 0 72px; width:72px; height:auto; aspect-ratio:600 / 760; margin:0 6px 0 0; border-radius:2px; }
+}

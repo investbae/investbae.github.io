@@ -8,10 +8,9 @@
   }
 
   /* comparative law along seven axes: the axes as a chip grid */
-  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:10px; border-top:0; }
-  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li { margin:0; padding:12px 14px 12px 36px; background:#fff; border:1px solid var(--pr-line); border-radius:8px; line-height:1.5; }
-  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li::before { left:15px; top:calc(12px + .38em); }
-  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li:last-child:nth-child(odd) { grid-column:auto; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul { display:flex; flex-wrap:wrap; gap:10px; border-top:0; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li { flex:0 1 auto; margin:0; padding:10px 14px 10px 34px; background:#fff; border:1px solid var(--pr-line); border-radius:8px; line-height:1.5; }
+  body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #method + p + ul > li::before { left:14px; top:calc(10px + .38em); }
   /* seven proposals as connected steps */
   body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li { padding:12px 0 20px 52px; border:0; }
   body[data-kv-band][data-kv-brand][data-kv-page="research-detail"] #main .kv-article__body > #implications + p + ul > li:last-child { border:0; padding-bottom:6px; }
