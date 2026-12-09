@@ -14,19 +14,26 @@
 
 @media screen {
   body[data-kv-band] {
-    --kvm-navy:#17439d; --kvm-navy-deep:#143a8a; --kvm-shade:23,67,157;
+    /* 2026-12-09 «벤처 전문가·신뢰감» round: the home's deep-space stage (was brand cobalt #17439d) */
+    --kvm-navy:#05070f; --kvm-navy-deep:#05070f; --kvm-shade:5,7,15;
     --kvm-t1:#fff; --kvm-t2:rgba(255,255,255,.93); --kvm-t3:rgba(255,255,255,.86); --kvm-rule:rgba(255,255,255,.22);
     /* mint one step lighter than --brand-mint: the brighter band images need it for 4.5:1 on small labels */
-    --kvm-mint:#c6eadc; --kvm-teal:0,150,140; --kvm-btn-hover:#cfdffd;
+    --kvm-mint:#c6eadc; --kvm-teal:40,110,140; --kvm-btn-hover:#e3f4ee;
     --kvm-img:none;
     /* restrained teal light (brand teal), bottom-left on full-width bands, inside the column on centred bands */
     --kvm-glow:radial-gradient(ellipse 55% 90% at 0% 100%, rgba(var(--kvm-teal),.34), rgba(var(--kvm-teal),0) 70%);
     --kvm-glow-c:radial-gradient(ellipse 34% 120% at 30% 110%, rgba(var(--kvm-teal),.26), rgba(var(--kvm-teal),0) 70%);
     --kvm-bleed:linear-gradient(var(--kvm-navy),var(--kvm-navy)) 0 1 / 0 100vmax / 0 100vmax;
   }
-  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/band-a.webp?v=e639e037da07"); }
-  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/band-b.webp?v=9f123116513e"); }
-  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/band-c.webp?v=e8aadbf65e8e"); }
+  /* still galaxy bands (the home galaxy at three poses; tools/make_galaxy_bands.py); the globe bands stay in assets for rollback */
+  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/galaxy-a.webp?v=40efeef10e71"); }
+  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/galaxy-b.webp?v=49ddd0db0d22"); }
+  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/galaxy-c.webp?v=822a1022954a"); }
+  /* footers on the same stage, with a hairline */
+  /* (0,3,2): above the vivid/brand footer rules, which set navy and a 4px stripe with !important at (0,3,1) */
+  html body[data-kv-band][data-kv-band] :is(.kv-footer, .site-footer, body > footer) {
+    background:#05070f !important; border-top:1px solid rgba(255,255,255,.12) !important;
+  }
 
   /* ---------- 1. the band itself ---------- */
   /* full-width families */
@@ -266,9 +273,8 @@
 
 /* ---------- 5. small screens ---------- */
 @media screen and (max-width:799px) {
-  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/band-a-m.webp?v=2b6be6c74a54"); }
-  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/band-b-m.webp?v=c44d7ca78fc9"); }
-  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/band-c-m.webp?v=1688c4d23ddb"); }
+  /* phones: the stage without the picture (the copy covers the band) */
+  body[data-kv-band] { --kvm-img:none; }
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero),
   body[data-kv-band] > header:has(> h1),
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) {

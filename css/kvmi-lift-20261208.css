@@ -5,8 +5,9 @@
    Portrait: the 440px photograph showed at 320-360px; it now shows at 200-260px on desktop and 150-180px on phones. */
 @media screen {
   body {
-    --kl-tint-blue:#eef4ff; --kl-tint-blue-2:#f6f9ff; --kl-tint-mint:#ecf7f3; --kl-tint-mint-line:#cfe6dd;
-    --kl-tint-cta-a:#f2f6ff; --kl-tint-cta-b:#effaf6; --kl-cobalt:var(--brand-blue,#2456c7);
+    /* 2026-12-09: neutral paper tints with the deep-space stage (were light blue and mint) */
+    --kl-tint-blue:#f5f7fa; --kl-tint-blue-2:#fbfcfd; --kl-tint-mint:#f4f6fa; --kl-tint-mint-line:#e3e7ee;
+    --kl-tint-cta-a:#f5f7fa; --kl-tint-cta-b:#f7f8fa; --kl-cobalt:var(--brand-blue,#2456c7);
   }
 
   /* ---------- 1. lead-researcher portrait ---------- */
