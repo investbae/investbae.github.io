@@ -26,9 +26,9 @@
     --kvm-bleed:linear-gradient(var(--kvm-navy),var(--kvm-navy)) 0 1 / 0 100vmax / 0 100vmax;
   }
   /* still galaxy bands (the home galaxy at three poses; tools/make_galaxy_bands.py); the globe bands stay in assets for rollback */
-  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/galaxy-a.webp?v=40efeef10e71"); }
-  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/galaxy-b.webp?v=49ddd0db0d22"); }
-  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/galaxy-c.webp?v=822a1022954a"); }
+  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/galaxy-a.webp?v=5a4a13228a65"); }
+  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/galaxy-b.webp?v=5936f4a4656f"); }
+  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/galaxy-c.webp?v=e667ba096e95"); }
   /* footers on the same stage, with a hairline */
   /* icon family v2: one stroke for every UI icon, also on generated pages (tools/apply_icons_v2.py) */
   svg.kv-ui-icon { stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
@@ -38,7 +38,7 @@
   /* B2: the lab's Venture Universe card on the same stage, with the still galaxy */
   html body[data-kv-band] #main a.link-card[href="/universe/"] {
     background:linear-gradient(90deg, rgba(5,7,15,.96) 0%, rgba(5,7,15,.86) 45%, rgba(5,7,15,.2) 100%),
-      url("/assets/subpage/galaxy-b.webp?v=49ddd0db0d22") right center / auto 100% no-repeat, #05070f !important;
+      url("/assets/subpage/galaxy-b.webp?v=5936f4a4656f") right center / auto 100% no-repeat, #05070f !important;
     border-top:1px solid rgba(255,255,255,.12) !important;
   }
   /* B3: one neutral note box on the light paper (were mint, light blue, lavender and violet) */
@@ -291,8 +291,8 @@
 
 /* ---------- 5. small screens ---------- */
 @media screen and (max-width:799px) {
-  /* phones: the stage without the picture (the copy covers the band) */
-  body[data-kv-band] { --kvm-img:none; }
+  /* phones: the nebula without the galaxy (the copy covers the band) */
+  body[data-kv-band] { --kvm-img:url("/assets/subpage/space-band.webp?v=f675cd37a1e5"); }
   body[data-kv-band] #main > :is(.kv-pagehead,.page-hero,.ab-hero,.re-hero),
   body[data-kv-band] > header:has(> h1),
   body[data-kv-band][data-kv-page="error"] :is(main,#kvm-id) {

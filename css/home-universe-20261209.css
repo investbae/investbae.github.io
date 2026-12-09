@@ -15,11 +15,14 @@
     --kf-shade:5,7,15; --kf-base:#05070f; --kf-teal:40,110,140; --kf-mint:#c6eadc; --kf-btn-hover:#e3f4ee; --kf-rule:rgba(255,255,255,.18);
     background:var(--u-ink);
   }
+  /* 2026-12-10 «우주가 아니라 검은색»: a nebula and star field behind the galaxy (tools/make_nebula.py) */
   body[data-kv-brand="true"][data-kv-page="home"] #main .kv-hero--film .kf-film {
-    background:
-      radial-gradient(ellipse 44% 60% at 71% 46%, rgba(26,44,110,.50) 0%, rgba(26,44,110,0) 70%),
-      radial-gradient(ellipse 32% 42% at 94% 90%, rgba(40,120,140,.14), rgba(40,120,140,0) 70%),
-      var(--u-ink);
+    background:url("/assets/home-universe/space-desktop.webp?v=91ba2ec202be") 70% 46% / cover no-repeat, var(--u-ink);
+  }
+  @media (max-width:799px) {
+    body[data-kv-brand="true"][data-kv-page="home"] #main .kv-hero--film .kf-film {
+      background:url("/assets/home-universe/space-mobile.webp?v=2c740773e4c9") 50% 0% / cover no-repeat, var(--u-ink);
+    }
   }
   body[data-kv-brand="true"][data-kv-page="home"] #main .kv-hero--film .kv-galaxy__canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
   body[data-kv-brand="true"][data-kv-page="home"] #main .kv-hero--film :is(.kf-film__poster, .kf-film__poster img) { object-position:78% 50%; }
@@ -124,7 +127,8 @@
 
   /* ---------- KO: inquiry band back on the stage ---------- */
   body[data-kv-brand="true"].cf-home #main > .cf-inquiry {
-    background:radial-gradient(ellipse 40% 70% at 88% 20%, rgba(26,44,110,.50), rgba(26,44,110,0) 70%), var(--u-ink) !important;
+    background:linear-gradient(90deg, rgba(5,7,15,.94) 0%, rgba(5,7,15,.80) 50%, rgba(5,7,15,.35) 100%),
+      url("/assets/subpage/space-band.webp?v=f675cd37a1e5") 70% 50% / cover no-repeat, var(--u-ink) !important;
     color:var(--u-text-2); border:0;
   }
   body[data-kv-brand="true"].cf-home #main .cf-inquiry :is(h2) { color:#fff; }
