@@ -22,10 +22,11 @@
 
   var small = Math.min(window.innerWidth, window.innerHeight) < 700;
   var DPR = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
-  var N = small ? 6500 : 16000;
+  var N = small ? 5200 : 10000;
 
   // ---------- palette: amber core -> pale blue -> cobalt -> violet rim; a few mint and rose star-forming knots ----------
-  var PAL = [[255, 214, 160], [255, 236, 210], [214, 226, 255], [150, 176, 255], [96, 128, 255], [128, 104, 255], [170, 120, 255], [120, 236, 205], [255, 150, 190]];
+  // stellar colours of the /universe/ page (STAR_SPECTRA) plus the brand mint for star-forming knots
+  var PAL = [[255, 214, 168], [255, 236, 214], [222, 232, 255], [184, 208, 255], [150, 185, 255], [118, 150, 238], [98, 126, 214], [198, 234, 220], [150, 222, 200]];
   function colFor(r, kind) {
     if (kind === 3) return R() < 0.5 ? 7 : 8;            // knots
     if (r < 0.10) return R() < 0.7 ? 0 : 1;
@@ -40,7 +41,7 @@
   var ARMS = 4, PITCH = 2.15, r0 = 0.06;
   for (var i = 0; i < N; i++) {
     var u = R(), x, y, z, r, kind;
-    if (u < 0.12) {                                          // bulge
+    if (u < 0.07) {                                          // bulge
       kind = 0; r = Math.abs(gauss()) * 0.085;
       var th = R() * TAU, ph = Math.acos(2 * R() - 1);
       x = r * Math.sin(ph) * Math.cos(th); y = r * Math.sin(ph) * Math.sin(th); z = r * Math.cos(ph) * 0.62;
@@ -56,7 +57,7 @@
       kind = 2; r = r0 + (-Math.log(1 - R() * 0.985)) * 0.32; if (r > 1.15) r = 1.15 * R();
       var a2 = R() * TAU; x = r * Math.cos(a2); y = r * Math.sin(a2); z = gauss() * 0.04;
     } else {                                                 // halo
-      kind = 4; r = 0.35 + R() * 1.0;
+      kind = 4; r = 0.30 + R() * 0.70;
       var t2 = R() * TAU, p2 = Math.acos(2 * R() - 1);
       x = r * Math.sin(p2) * Math.cos(t2); y = r * Math.sin(p2) * Math.sin(t2); z = r * Math.cos(p2) * 0.7;
     }
@@ -64,8 +65,12 @@
     var rad = Math.sqrt(x * x + y * y);
     C[i] = kind === 4 ? 2 : colFor(rad, kind);
     S[i] = kind === 3 ? 2.2 + R() * 1.4 : kind === 0 ? 0.7 + R() * 0.8 : kind === 4 ? 0.5 + R() * 0.5 : 0.45 + Math.pow(R(), 4) * 1.9;
-    B[i] = kind === 0 ? 0.55 + R() * 0.45 : kind === 2 ? 0.12 + R() * 0.2 : kind === 4 ? 0.08 + R() * 0.16 : kind === 3 ? 0.7 : 0.28 + R() * 0.6;
+    B[i] = kind === 0 ? 0.30 + R() * 0.30 : kind === 2 ? 0.12 + R() * 0.2 : kind === 4 ? 0.04 + R() * 0.08 : kind === 3 ? 0.7 : 0.28 + R() * 0.6;
   }
+
+  // ---------- far stars (static field, parallax with the tilt) ----------
+  var NF = small ? 120 : 260, FX = new Float32Array(NF), FY = new Float32Array(NF), FA = new Float32Array(NF), FC = new Uint8Array(NF);
+  for (var f0 = 0; f0 < NF; f0++) { FX[f0] = R(); FY[f0] = R(); FA[f0] = 0.10 + Math.pow(R(), 2) * 0.32; FC[f0] = R() < 0.6 ? 2 : R() < 0.5 ? 1 : 4; }
 
   // ---------- glow sprites ----------
   function sprite(size, stops) {
@@ -74,8 +79,8 @@
     for (var k = 0; k < stops.length; k++) gr.addColorStop(stops[k][0], stops[k][1]);
     g.fillStyle = gr; g.fillRect(0, 0, size, size); return c;
   }
-  var CORE = sprite(256, [[0, "rgba(255,226,180,0.95)"], [0.12, "rgba(255,206,150,0.55)"], [0.4, "rgba(170,140,255,0.16)"], [1, "rgba(80,90,255,0)"]]);
-  var HAZE = sprite(256, [[0, "rgba(110,120,255,0.20)"], [0.45, "rgba(70,90,230,0.08)"], [1, "rgba(40,60,200,0)"]]);
+  var CORE = sprite(256, [[0, "rgba(255,214,168,0.40)"], [0.12, "rgba(255,200,150,0.22)"], [0.4, "rgba(140,170,255,0.08)"], [1, "rgba(80,110,220,0)"]]);
+  var HAZE = sprite(256, [[0, "rgba(110,140,230,0.16)"], [0.45, "rgba(70,100,200,0.06)"], [1, "rgba(40,70,180,0)"]]);
 
   // ---------- layout ----------
   var W = 0, H = 0, cx = 0, cy = 0, scale = 0;
@@ -118,6 +123,13 @@
     var inc = INCL + tiltY, ci = Math.cos(inc), si = Math.sin(inc);
     var yaw = YAW + tiltX, cyw = Math.cos(yaw), syw = Math.sin(yaw);
     var D = 3.2;
+    // far stars: shift a little with the tilt, so the galaxy reads in front of them
+    var ox = -tiltX * 40, oy = -tiltY * 40;
+    for (var fi = 0; fi < NF; fi++) {
+      ctx.globalAlpha = FA[fi]; ctx.fillStyle = FILL[FC[fi]];
+      var fx = ((FX[fi] * W + ox) % W + W) % W, fy = ((FY[fi] * H + oy) % H + H) % H;
+      ctx.fillRect(fx, fy, 1, 1);
+    }
     // haze and core
     ctx.globalAlpha = 1;
     var hs = scale * 3.0; ctx.drawImage(HAZE, cx - hs / 2, cy - hs / 2 * 0.62, hs, hs * 0.62);
@@ -153,6 +165,7 @@
   function frame(now) {
     raf = 0;
     if (!running) return;
+    if (last && now - last < 32) { raf = requestAnimationFrame(frame); return; }   // ~30 fps: one turn in five minutes needs no more
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
     T += dt;
     tiltX += (aimX - tiltX) * Math.min(1, dt * 2.2); tiltY += (aimY - tiltY) * Math.min(1, dt * 2.2);
@@ -177,7 +190,11 @@
 
   layout(); draw();
   cv.setAttribute("data-ready", "1"); host.setAttribute("data-galaxy-ready", "1");
-  window.addEventListener("resize", function () { layout(); if (!running) draw(); });
+  window.addEventListener("resize", function () {
+    small = Math.min(window.innerWidth, window.innerHeight) < 700;
+    DPR = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+    layout(); if (!running) draw();
+  });
   document.addEventListener("visibilitychange", function () { visible = !document.hidden; sync(); });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }).observe(host);
   stage.addEventListener("pointermove", function (e) {
@@ -189,7 +206,7 @@
   stage.addEventListener("pointerleave", function () { aimX = 0; aimY = 0; });
   if (btn) btn.addEventListener("click", function () { paused = !paused; try { localStorage.setItem("kvGalaxy", paused ? "off" : "on"); } catch (e) {} sync(); });
   // test hook: render a given spin time (seconds) for screenshots
-  window.kvGalaxyAt = function (t, tx, ty) {        // test hook: freeze at spin time t (s) and tilt (rad); stops the loop
+  if (/[?&]kvtest\b/.test(location.search)) window.kvGalaxyAt = function (t, tx, ty) {   // test hook (only with ?kvtest): freeze at spin time t (s) and tilt (rad)
     paused = true; sync(); T = t; tiltX = aimX = tx || 0; tiltY = aimY = ty || 0; draw(); return T;
   };
   sync();
