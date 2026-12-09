@@ -195,5 +195,7 @@
     }
   }
   /* footer on the stage, with a hairline (the band pages get the same rule from subpage-masthead) */
+  /* icon family v2: one stroke for every UI icon, also on generated pages (tools/apply_icons_v2.py) */
+  svg.kv-ui-icon { stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
   html body[data-kv-brand="true"][data-kv-page="home"] :is(.kv-footer, .site-footer, body > footer) { background:#05070f !important; border-top:1px solid rgba(255,255,255,.12) !important; }
 }
