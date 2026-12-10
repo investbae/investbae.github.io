@@ -2,8 +2,8 @@
    Masthead colour = the paper's research area; cover = assets/paper-covers/pub-2024-nabo-001.svg. Screen only. */
 @media screen {
   body[data-kv-band][data-kv-page="research-detail"] {
-    --kvm-navy:#0b4d49; --kvm-navy-deep:#083b38; --kvm-shade:11,77,73; --kvm-mint:#8fe3cf; --kvm-teal:64,200,170; --kvm-btn-hover:#d3f1e9;
-    --kvm-img:none;
+    --kvm-navy:#05070f; --kvm-navy-deep:#05070f; --kvm-shade:5,7,15; --kvm-mint:#8fe3cf; --kvm-teal:40,110,140; --kvm-btn-hover:#e3f4ee;
+    --kvm-img:url("/assets/subpage/space-band.webp?v=f675cd37a1e5");
     --pr-cover:url("/assets/paper-covers/pub-2024-nabo-001.svg?v=77edab9153a2"); --pr-accent:#006e68; --pr-tint:#e7f5f1; --pr-deep:#083b38;
   }
 

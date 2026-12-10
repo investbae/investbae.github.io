@@ -91,9 +91,10 @@
     cv.style.width = W + "px"; cv.style.height = H + "px";
     var wide = W >= 900;
     var mid = wide && W < 1280;                      // 900-1279: the copy column takes more of the width
-    cx = mid ? W * 0.80 : wide ? W * 0.715 : W * 0.55;
-    cy = wide ? H * 0.46 : H * 0.20;
-    scale = mid ? Math.min(W * 0.21, H * 0.52) : wide ? Math.min(W * 0.27, H * 0.62) : Math.min(W * 0.56, H * 0.24);
+    // 2026-12-10 «은하를 더 크게»: about a third larger than 12/09
+    cx = mid ? W * 0.80 : wide ? W * 0.74 : W * 0.55;
+    cy = wide ? H * 0.47 : H * 0.21;
+    scale = mid ? Math.min(W * 0.27, H * 0.66) : wide ? Math.min(W * 0.36, H * 0.84) : Math.min(W * 0.74, H * 0.31);
   }
 
   // ---------- state ----------

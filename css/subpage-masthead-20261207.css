@@ -26,9 +26,9 @@
     --kvm-bleed:linear-gradient(var(--kvm-navy),var(--kvm-navy)) 0 1 / 0 100vmax / 0 100vmax;
   }
   /* still galaxy bands (the home galaxy at three poses; tools/make_galaxy_bands.py); the globe bands stay in assets for rollback */
-  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/galaxy-a.webp?v=5a4a13228a65"); }
-  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/galaxy-b.webp?v=5936f4a4656f"); }
-  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/galaxy-c.webp?v=e667ba096e95"); }
+  body[data-kv-band="a"] { --kvm-img:url("/assets/subpage/galaxy-a.webp?v=2a218706c0a1"); }
+  body[data-kv-band="b"] { --kvm-img:url("/assets/subpage/galaxy-b.webp?v=33cda534a120"); }
+  body[data-kv-band="c"] { --kvm-img:url("/assets/subpage/galaxy-c.webp?v=ac2641dbf9a1"); }
   /* footers on the same stage, with a hairline */
   /* icon family v2: one stroke for every UI icon, also on generated pages (tools/apply_icons_v2.py) */
   svg.kv-ui-icon { stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
@@ -38,7 +38,7 @@
   /* B2: the lab's Venture Universe card on the same stage, with the still galaxy */
   html body[data-kv-band] #main a.link-card[href="/universe/"] {
     background:linear-gradient(90deg, rgba(5,7,15,.96) 0%, rgba(5,7,15,.86) 45%, rgba(5,7,15,.2) 100%),
-      url("/assets/subpage/galaxy-b.webp?v=5936f4a4656f") right center / auto 100% no-repeat, #05070f !important;
+      url("/assets/subpage/galaxy-b.webp?v=33cda534a120") right center / auto 100% no-repeat, #05070f !important;
     border-top:1px solid rgba(255,255,255,.12) !important;
   }
   /* B3: one neutral note box on the light paper (were mint, light blue, lavender and violet) */
@@ -50,8 +50,16 @@
   html body[data-kv-band]:has(.tag) div.notice a, html body[data-kv-band] .tag { color:var(--brand-blue, #2456c7) !important; }   /* statistics-policy only (its violet palette) */
   /* (0,3,2): above the vivid/brand footer rules, which set navy and a 4px stripe with !important at (0,3,1) */
   html body[data-kv-band][data-kv-band] :is(.kv-footer, .site-footer, body > footer) {
-    background:#05070f !important; border-top:1px solid rgba(255,255,255,.12) !important;
+    background:linear-gradient(rgba(5,7,15,.80), rgba(5,7,15,.80)), url("/assets/subpage/space-band.webp?v=f675cd37a1e5") 70% 40% / cover no-repeat, #05070f !important;
+    border-top:1px solid rgba(255,255,255,.12) !important;
   }
+  /* 2026-12-10 «전체 페이지도 동일한 분위기와 이미지로»: the band picture is the space on every page
+     (the about photo and the publications art card gave a different image; print keeps them) */
+  /* the quiet pages (about, publications, researcher, legal, 404) get the same space; the researcher's portrait gets the nebula only */
+  body[data-kv-band="quiet"] { --kvm-img:url("/assets/subpage/galaxy-a.webp?v=2a218706c0a1"); }
+  body[data-kv-band="quiet"]:has(#main > .re-hero) { --kvm-img:url("/assets/subpage/space-band.webp?v=f675cd37a1e5"); }
+  body[data-kv-band] #main > .ab-hero .ab-hero-visual,
+  body[data-kv-band] #main .pe-masthead .pe-masthead-art { display:none !important; }
 
   /* ---------- 1. the band itself ---------- */
   /* full-width families */

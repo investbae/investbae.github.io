@@ -55,7 +55,11 @@
   body[data-kv-brand="true"].cf-home #main #selected .cf-explore :focus-visible { outline:2px solid #fff; outline-offset:-2px; }
 
   /* ---------- KO: selected research as report tiles ---------- */
-  body[data-kv-brand="true"].cf-home #main #selected { background:var(--u-ink); color:var(--u-text-2); border:0; padding-block:24px 96px; }
+  body[data-kv-brand="true"].cf-home #main #selected {
+    background:linear-gradient(180deg, rgba(5,7,15,.96) 0%, rgba(5,7,15,.80) 22%, rgba(5,7,15,.80) 100%),
+      url("/assets/home-universe/space-desktop.webp?v=91ba2ec202be") 50% 20% / cover no-repeat, var(--u-ink);
+    color:var(--u-text-2); border:0; padding-block:24px 96px;
+  }
   body[data-kv-brand="true"].cf-home #main #selected .kx-section-label { color:var(--u-accent); }
   body[data-kv-brand="true"].cf-home #main #selected .kv-h2 { color:#fff; }
   body[data-kv-brand="true"].cf-home #main #selected .cf-feature {
@@ -203,5 +207,8 @@
   html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main .kv-area { background-color:#f4f5f7 !important; border-left-color:#c9ced6 !important; }
   /* icon family v2: one stroke for every UI icon, also on generated pages (tools/apply_icons_v2.py) */
   svg.kv-ui-icon { stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
-  html body[data-kv-brand="true"][data-kv-page="home"] :is(.kv-footer, .site-footer, body > footer) { background:#05070f !important; border-top:1px solid rgba(255,255,255,.12) !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"] :is(.kv-footer, .site-footer, body > footer) {
+    background:linear-gradient(rgba(5,7,15,.80), rgba(5,7,15,.80)), url("/assets/subpage/space-band.webp?v=f675cd37a1e5") 70% 40% / cover no-repeat, #05070f !important;
+    border-top:1px solid rgba(255,255,255,.12) !important;
+  }
 }
