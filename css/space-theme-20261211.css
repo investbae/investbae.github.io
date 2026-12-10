@@ -1,0 +1,176 @@
+/* KVMI space theme (2026-12-11 «모든 페이지의 모든 부분을 우주 느낌이 나도록», «페이지들 디자인을 더 고도화»).
+   Loaded last on every page with a masthead band and on the two home pages. Screen only: print keeps the site's own styles.
+   Everything sits in the cascade layer «kv-space» with !important: a layered !important beats every unlayered rule of the
+   older stylesheets, whatever their specificity. Inside the layer the blanket rules use :where() (weak), so the surface,
+   button and accent rules below them win.
+   Tokens: --sp-glass/2 (surfaces), --sp-line/2 (hairlines), --sp-t1/2/3 (text), --sp-accent (mint), --sp-amber. */
+@layer kv-space {
+@media screen {
+  html:has(body:is([data-kv-band], [data-kv-page="home"])) { background:#05070f !important; color-scheme:dark; }
+  html body:is([data-kv-band], [data-kv-page="home"]) {
+    --sp-glass:rgba(255,255,255,.045); --sp-glass-2:rgba(255,255,255,.08); --sp-line:rgba(255,255,255,.13); --sp-line-2:rgba(255,255,255,.24);
+    --sp-t1:#ffffff; --sp-t2:rgba(255,255,255,.88); --sp-t3:rgba(255,255,255,.74); --sp-accent:#c6eadc; --sp-amber:#d9b779;
+    /* paper and brand tokens that colour text or small marks: light on the dark page */
+    --pr-accent:#c6eadc !important; --pr-tint:rgba(255,255,255,.06) !important; --pr-line:rgba(255,255,255,.14) !important;
+    --brand-green:#c6eadc !important; --brand-muted:rgba(255,255,255,.74) !important; --brand-ink:#ffffff !important; --brand-line:rgba(255,255,255,.14) !important;
+    background:transparent !important; color:var(--sp-t2) !important;
+  }
+  /* the space behind everything */
+  html body:is([data-kv-band], [data-kv-page="home"])::before {
+    content:"" !important; position:fixed !important; inset:0 !important; z-index:-1 !important; pointer-events:none !important; display:block !important;
+    background:linear-gradient(180deg, rgba(5,7,15,.62) 0%, rgba(5,7,15,.72) 100%),
+      url("/assets/home-universe/space-desktop.webp?v=91ba2ec202be") 62% 40% / cover no-repeat, #05070f !important;
+  }
+  @media (max-width:799px) {
+    html body:is([data-kv-band], [data-kv-page="home"])::before {
+      background:linear-gradient(180deg, rgba(5,7,15,.62) 0%, rgba(5,7,15,.74) 100%),
+        url("/assets/home-universe/space-mobile.webp?v=2c740773e4c9") 50% 30% / cover no-repeat, #05070f !important;
+    }
+  }
+
+  /* ---------- 1. blankets (weak): no light paint; text from the page ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) :where(#main, main, .kv-header, footer) :where(*:not(.kv-ui-icon, svg, svg *, img, canvas, video, picture, source, .kf-film, .kf-film *)) {
+    background-color:transparent !important; box-shadow:none !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :where(#main, main, .kv-header) :where(*:not(svg, svg *, img, canvas)) {
+    color:inherit !important; border-color:var(--sp-line) !important; text-shadow:none !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) { color:var(--sp-t2) !important; background-color:transparent !important; }
+
+  /* ---------- 2. type ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(h1, h2, h3, h4, h5, h6, strong, b, dt, th, summary, legend, caption) { color:var(--sp-t1) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(small, figcaption, .kv-small, .kv-note, .note, .muted, time, .kv-work__meta, .meta, .source, .mx-source, .kf-film__caption) { color:var(--sp-t3) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.kv-eyebrow, .kx-eyebrow, .kx-section-label, .eyebrow, .kv-shead__no, .kv-num, .ab-kicker, .kv-feature__year, .kv-work__year, .label, .kicker, .kv-hero h1 em, h1 em, .kv-crumb [aria-current]) { color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(h2, h3, h4)::before { color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) a:not([class*="btn"], .button, .link-card, .kv-universe-feature__card, .kv-work a, h1 a, h2 a, h3 a, h4 a) {
+    color:var(--sp-accent) !important; text-decoration-color:rgba(198,234,220,.45) !important; border-color:rgba(198,234,220,.45) !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(h1, h2, h3, h4) a { color:var(--sp-t1) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) a:not([class*="btn"], .button):hover { color:#ffffff !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(code, kbd, pre, mark) { background-color:rgba(255,255,255,.08) !important; color:var(--sp-t1) !important; }
+
+  /* ---------- 3. surfaces: dark glass ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(
+      article, .card, .kv-card, .issue, .rights-card, .link-card, .kv-service, .kv-area, .kv-home-areas > div, .kv-feature > article,
+      .kv-work, .kv-notice, .notice, .legal-note, .scope, .source, .mx-source, .ledger-disclaimer, .radar-meta, details, .market-panel, .kv-filters,
+      .panel, .box, .callout, .kv-callout, .stat, .kv-stat, .kpi, .kx-research-topics a, .kv-person, blockquote, .kv-home-notice, .chip, .kv-chip,
+      .kv-biblio, .kv-article__next, .kv-cv > div, .toc, .kv-toc, .kv-org-info > *, .kx-explore, .ab-index) {
+    background-color:var(--sp-glass) !important; border-color:var(--sp-line) !important; color:var(--sp-t2) !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .kv-article__body > :where(#question + p, #findings + p, #implications + p, #context + p, #findings + ul > li) {
+    background-color:var(--sp-glass) !important; border-color:var(--sp-line) !important; color:var(--sp-t2) !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(article, .card, .kv-card, .issue, .rights-card, .link-card, .kv-service, .kv-home-areas > div, .kv-work, .kv-person, .kv-biblio) {
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border-radius:6px; transition:border-color .25s ease, background-color .25s ease;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(article, .card, .kv-card, .issue, .rights-card, .link-card, .kv-service, .kv-home-areas > div, .kv-work):hover {
+    background-color:var(--sp-glass-2) !important; border-color:rgba(198,234,220,.34) !important;
+  }
+  /* the home research tiles and the covers keep their own pictures */
+  html body:is([data-kv-band], [data-kv-page="home"]) #main #selected .cf-feature > article { background-color:transparent !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main #areas .kv-home-areas > div::after { background-color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main :is(.kv-home-areas > div, .kv-article__body > #findings + ul > li)::before { color:var(--sp-accent) !important; }
+
+  /* ---------- 4. tables ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) table { background-color:var(--sp-glass) !important; border-color:var(--sp-line) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(thead tr, thead th, th) { background-color:rgba(255,255,255,.08) !important; color:var(--sp-t1) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) tbody tr:nth-child(even) { background-color:rgba(255,255,255,.03) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) tbody tr:hover { background-color:rgba(198,234,220,.07) !important; }
+
+  /* ---------- 5. forms ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    background-color:rgba(5,7,15,.6) !important; color:var(--sp-t1) !important; border:1px solid var(--sp-line-2) !important; border-radius:4px !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(input, textarea)::placeholder { color:rgba(255,255,255,.6) !important; opacity:1 !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) select option { background-color:#0b1124 !important; color:#ffffff !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(input, select, textarea):focus { border-color:var(--sp-accent) !important; outline:2px solid rgba(198,234,220,.6) !important; outline-offset:1px !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(input[type="checkbox"], input[type="radio"]) { accent-color:#c6eadc; }
+
+  /* ---------- 6. buttons, tags ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.kv-btn--navy, .kv-btn--gold, .kv-btn--primary, .btn--primary, .button.primary, a.button:not(.secondary), button[type="submit"], .ab-action--primary) {
+    background-color:#ffffff !important; border-color:#ffffff !important; color:#05070f !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.kv-btn--navy, .kv-btn--gold, .kv-btn--primary, .btn--primary, .button.primary, a.button:not(.secondary), button[type="submit"], .ab-action--primary) :where(*) { color:#05070f !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.kv-btn--line, .kv-btn--outline, .btn--secondary, .btn--outline, .btn--ghost, .button.secondary, .ab-action--secondary, button:not([type="submit"], .kf-film__toggle)) {
+    background-color:rgba(255,255,255,.05) !important; border:1px solid var(--sp-line-2) !important; color:var(--sp-t1) !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(button, .kv-btn, .btn, .button):hover { border-color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(button[aria-pressed="true"], button[aria-selected="true"], [role="tab"][aria-selected="true"], .is-active, .active) {
+    background-color:rgba(198,234,220,.16) !important; border-color:var(--sp-accent) !important; color:var(--sp-t1) !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.kv-tag, .tag, .badge, .pill, .chip, .link-card__tag, [class*="tag--"]) {
+    background-color:rgba(255,255,255,.06) !important; border:1px solid var(--sp-line-2) !important; color:var(--sp-t2) !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main, .kv-header, footer) :focus-visible { outline:2px solid #ffffff !important; outline-offset:3px !important; }
+
+  /* ---------- 7. charts keep a light plate (their colours are drawn for paper) ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.chart, .kv-chart, .mx-chart, [class*="chart-wrap"], figure:has(> svg:not(.kv-ui-icon)), div:has(> svg[role="img"])) {
+    background-color:#f4f6fa !important; border-radius:6px !important; color:#16283f !important;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.chart, .kv-chart, .mx-chart, [class*="chart-wrap"], figure:has(> svg:not(.kv-ui-icon)), div:has(> svg[role="img"])) :where(*:not(svg, svg *)) { color:#16283f !important; }
+
+  /* ---------- 8. header: dark glass ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header {
+    background-color:rgba(5,7,15,.80) !important; border-bottom:1px solid var(--sp-line) !important; color:#ffffff !important;
+    -webkit-backdrop-filter:blur(12px) saturate(140%); backdrop-filter:blur(12px) saturate(140%);
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header :is(nav a, .kv-nav a):hover { color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header :is([aria-current="page"], .is-current) { color:var(--sp-accent) !important; border-color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header :is(.kv-header__cta, a.kv-btn, .kv-nav__cta) { background-color:#ffffff !important; color:#05070f !important; border-color:#ffffff !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header :is(.kv-header__cta, a.kv-btn, .kv-nav__cta) :where(*) { color:#05070f !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header :is(ul, div, nav):is([class*="sub"], [class*="drop"], [class*="menu"], [class*="panel"]) { background-color:rgba(8,11,24,.97) !important; border-color:var(--sp-line) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header img { box-shadow:0 0 0 1px rgba(255,255,255,.24) !important; border-radius:2px !important; }
+  @media (max-width:1080px) {
+    html body:is([data-kv-band], [data-kv-page="home"]) .kv-header :is(nav, .kv-nav, [class*="drawer"]) { background-color:rgba(5,7,15,.97) !important; }
+  }
+
+  /* ---------- 10. «언론 속 벤처시장연구원» (press page and home teaser) ---------- */
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-list { list-style:none !important; margin:28px 0 0 !important; padding:0 !important; display:grid !important; grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:16px !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-list--teaser { grid-template-columns:repeat(3, minmax(0,1fr)) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card {
+    position:relative !important; display:flex !important; flex-direction:column !important; gap:12px !important; margin:0 !important; padding:22px 24px 22px !important;
+    background-color:var(--sp-glass) !important; border:1px solid var(--sp-line) !important; border-radius:8px !important; overflow:hidden !important;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:border-color .25s ease, background-color .25s ease, transform .25s ease;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card::before {
+    content:"" !important; position:absolute !important; inset:0 0 auto 0 !important; height:2px !important;
+    background:url("/assets/subpage/space-band.webp?v=f675cd37a1e5") center / cover no-repeat !important; opacity:.9;
+  }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card:hover { background-color:var(--sp-glass-2) !important; border-color:rgba(198,234,220,.38) !important; transform:translateY(-2px); }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card--author { border-left:3px solid var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__meta { display:flex !important; flex-wrap:wrap !important; align-items:center !important; gap:8px 12px !important; font-size:13px !important; color:var(--sp-t3) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__outlet { color:var(--sp-t1) !important; font-weight:700 !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__role { padding:2px 10px !important; border:1px solid rgba(198,234,220,.45) !important; border-radius:999px !important; color:var(--sp-accent) !important; font-size:12px !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__title { margin:0 !important; font-size:clamp(17px,1.4vw,19px) !important; line-height:1.55 !important; font-weight:700 !important; letter-spacing:-.01em; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__title a { color:var(--sp-t1) !important; text-decoration:none !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__title a::after { content:"" !important; position:absolute !important; inset:0 !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__title svg { width:16px !important; height:16px !important; vertical-align:-2px; color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__note { position:relative !important; z-index:1 !important; margin:0 !important; font-size:13px !important; color:var(--sp-t3) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__by { display:flex !important; align-items:center !important; gap:10px !important; margin-top:auto !important; font-size:13px !important; color:var(--sp-t2) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card__avatar { width:44px !important; height:44px !important; border-radius:50% !important; object-fit:cover !important; box-shadow:0 0 0 1px rgba(255,255,255,.3) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main :is(.kv-press__scope, .kv-press__rights) { font-size:13px !important; line-height:1.8 !important; color:var(--sp-t3) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press__rights { margin-top:28px !important; padding-top:16px !important; border-top:1px solid var(--sp-line) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main > .kv-press-teaser { padding-block:88px !important; }
+  @media (max-width:899px) {
+    html body:is([data-kv-band], [data-kv-page="home"]) #main :is(.kv-press-list, .kv-press-list--teaser) { grid-template-columns:minmax(0,1fr) !important; }
+  }
+  /* calmer page space behind long reading on subpages */
+  html body[data-kv-band]:not([data-kv-page="home"])::before {
+    background:linear-gradient(180deg, rgba(5,7,15,.72) 0%, rgba(5,7,15,.80) 100%),
+      url("/assets/home-universe/space-desktop.webp?v=91ba2ec202be") 62% 40% / cover no-repeat, #05070f !important;
+  }
+
+  /* ---------- 11. paper pages: the report accents back on the dark page (mint = --pr-accent here) ---------- */
+  html body[data-kv-page="research-detail"][data-kv-band] #main .kv-article__body > h2 { border-left-color:var(--pr-accent) !important; }
+  html body[data-kv-page="research-detail"][data-kv-band] #main .kv-article__body > #question + p { background-color:var(--pr-tint) !important; border-left-color:var(--pr-accent) !important; }
+  html body[data-kv-page="research-detail"][data-kv-band] #main .kv-article__body > #findings + ul > li { border-top-color:var(--pr-accent) !important; }
+  html body[data-kv-page="research-detail"][data-kv-band] #main .kv-article__body > #findings + p:not(:has(+ ul)) { border-left-color:var(--pr-accent) !important; background-color:transparent !important; }
+  html body[data-kv-page="research-detail"][data-kv-band] #main .kv-article__body > #implications + p:not(:has(+ ul)) { border-top-color:var(--pr-accent) !important; background-color:var(--pr-tint) !important; }
+  html body[data-kv-page="research-detail"][data-kv-band] #main .kv-article__body > #method + p + ul { border-top-color:var(--pr-accent) !important; }
+  html body[data-kv-page="research-detail"][data-kv-band] #main .kv-biblio { border-top:4px solid var(--pr-accent) !important; }
+  html body[data-kv-page="research-detail"][data-kv-band] #main .kv-biblio :is(dt, dd a) { color:var(--pr-accent) !important; }
+
+  /* ---------- 9. the last round's light-section ribbons become hairlines ---------- */
+  html body[data-kv-band] #main > :is(.kv-section--alt, .section--alt, .kv-section--white) { background-size:100% 1px !important; }
+}
+}
