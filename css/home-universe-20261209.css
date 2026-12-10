@@ -211,4 +211,40 @@
     background:linear-gradient(rgba(5,7,15,.80), rgba(5,7,15,.80)), url("/assets/subpage/space-band.webp?v=f675cd37a1e5") 70% 40% / cover no-repeat, #05070f !important;
     border-top:1px solid rgba(255,255,255,.12) !important;
   }
+
+  /* ---------- KO: Venture Universe feature (the existing /universe/ art; 2026-12-10) ---------- */
+  body[data-kv-brand="true"].cf-home #main > .kv-universe-feature { background:var(--u-ink); padding-block:88px; border:0; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card {
+    position:relative; display:flex; align-items:flex-end; min-height:440px; padding:48px; overflow:hidden; text-decoration:none; color:#fff;
+    background:linear-gradient(90deg, rgba(5,7,15,.92) 0%, rgba(5,7,15,.70) 42%, rgba(5,7,15,.12) 100%),
+      url("/assets/home-universe/universe-wide.webp?v=a025a206f589") 60% 50% / cover no-repeat, var(--u-ink);
+    border:1px solid var(--u-line); border-radius:4px; transition:border-color .3s ease;
+  }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card:hover { border-color:rgba(198,234,220,.55); }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__body { display:flex; flex-direction:column; gap:12px; max-width:560px; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature .kx-section-label { color:var(--u-accent); margin:0; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__title { color:#fff; font-size:clamp(30px,3vw,42px); font-weight:740; letter-spacing:-.03em; line-height:1.2; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__sub { color:#fff; font-size:18px; font-weight:600; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__text { color:var(--u-text-2); font-size:15px; line-height:1.8; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__go { display:inline-flex; align-items:center; gap:8px; margin-top:8px; color:var(--u-accent); font-weight:700; font-size:15px; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__go svg { width:18px; height:18px; }
+  /* ---------- EN home: research strip and call to action on the nebula (2026-12-10) ---------- */
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) {
+    background:linear-gradient(rgba(5,7,15,.80), rgba(5,7,15,.80)), url("/assets/subpage/space-band.webp?v=f675cd37a1e5") 70% 50% / cover no-repeat, #05070f !important;
+    border-color:rgba(255,255,255,.12) !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) :is(h1, h2, h3, h4, strong, b) { color:#fff !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) :is(p, li, dd, small, figcaption, span, div):not([class*="btn"]):not([class*="btn"] *):not(a *) { color:rgba(255,255,255,.86) !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) :is(.kv-eyebrow, .kx-section-label, .eyebrow) { color:#c6eadc !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) a:not([class*="btn"]) { color:#c6eadc !important; border-color:rgba(198,234,220,.5) !important; text-decoration-color:rgba(198,234,220,.5) !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) :is(.kv-btn--navy, .kv-btn--gold) { background:#fff !important; border-color:#fff !important; color:#05070f !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) :is(.kv-btn--line, .kv-btn--outline) { background:transparent !important; border-color:rgba(255,255,255,.6) !important; color:#fff !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) :is(li, article, .kv-area, .kv-card) { background-color:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.14) !important; box-shadow:none !important; }
+  html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) :focus-visible { outline:2px solid #fff !important; outline-offset:3px; }
+  @media (max-width:799px) {
+    body[data-kv-brand="true"].cf-home #main > .kv-universe-feature { padding-block:56px; }
+    body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card { min-height:0; padding:220px 22px 26px;
+      background:linear-gradient(180deg, rgba(5,7,15,.10) 0%, rgba(5,7,15,.55) 34%, rgba(5,7,15,.94) 58%),
+        url("/assets/home-universe/universe-card.webp?v=0f8bef712752") 50% 0% / 180% auto no-repeat, var(--u-ink); }
+  }
 }
