@@ -170,6 +170,44 @@
   html body[data-kv-page="research-detail"][data-kv-band] #main .kv-biblio { border-top:4px solid var(--pr-accent) !important; }
   html body[data-kv-page="research-detail"][data-kv-band] #main .kv-biblio :is(dt, dd a) { color:var(--pr-accent) !important; }
 
+  /* ---------- 12. design review 2026-12-11 ---------- */
+  /* A: marks that carry meaning keep their paint (the blanket reset cleared them; tools/bg_loss.py) */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .mx-track { background-color:#edf2ef !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .mx-fill { background-color:#006e68 !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .mx-series-2 .mx-fill { background-color:#49678b !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .bar-track { background-color:rgba(255,255,255,.12) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .bar-fill { background-color:#3fb8a6 !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .pe-title-rule { background-color:var(--sp-amber) !important; }
+  /* B2: the sticky shell around the header on the feed and data pages */
+  html body[data-kv-band] .kx-shell-header { background-color:rgba(5,7,15,.80) !important; -webkit-backdrop-filter:blur(12px) saturate(140%); backdrop-filter:blur(12px) saturate(140%); border-bottom:1px solid var(--sp-line) !important; }
+  html body[data-kv-band] .kx-shell-header .kv-header { background-color:transparent !important; border-bottom:0 !important; }
+  /* B3: field and secondary-button outlines at 3:1 or more */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { border-color:rgba(255,255,255,.45) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.kv-btn--line, .kv-btn--outline, .btn--secondary, .btn--outline, .btn--ghost, .button.secondary, .ab-action--secondary, button:not([type="submit"], .kf-film__toggle)) { border-color:rgba(255,255,255,.45) !important; }
+  /* B4: states */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .flag { background-color:rgba(217,183,121,.16) !important; color:var(--sp-amber) !important; padding:1px 6px !important; border-radius:3px !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(button:disabled, [aria-disabled="true"]) { opacity:.45 !important; cursor:not-allowed !important; border-color:var(--sp-line) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header :is(.kv-nav > a, nav a)[aria-current="page"] { box-shadow:inset 0 -2px 0 var(--sp-accent) !important; }
+  /* B5: one brand type in every header */
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header :is(.kv-brand__mark, .kv-brand__en, .kv-nav__lang) { font-family:"Pretendard Variable", Pretendard, system-ui, sans-serif !important; }
+  /* C10: the KVMI tile */
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header .kv-brand__mark { background-color:rgba(255,255,255,.06) !important; box-shadow:inset 0 0 0 1px var(--sp-line-2), inset 0 -3px 0 var(--sp-amber) !important; }
+  /* B6: the white-backed portrait framed for the dark page */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) img[src*="bae-profile-2026"]:not(.kv-press-card__avatar) {
+    border-radius:10px !important; filter:brightness(.94); box-shadow:0 0 0 1px rgba(255,255,255,.22), 0 0 0 8px rgba(255,255,255,.04), 0 28px 70px -24px rgba(110,140,255,.45) !important; }
+  /* B7: three tiers of surface; notices step back */
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.kv-feature > article, .kv-person, .kv-biblio, .kv-press-card--author, .kv-service) { background-color:rgba(255,255,255,.07) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(.kv-notice, .notice, .legal-note, .scope, .source, .mx-source, .ledger-disclaimer, .radar-meta, .kv-home-notice) {
+    background-color:transparent !important; border:0 !important; border-left:2px solid var(--sp-line-2) !important; border-radius:0 !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .kv-service { border-radius:0 !important; }
+  /* C8: press cards: focus on the card; year headings */
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card:has(a:focus-visible) { border-color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card a:focus-visible { outline:none !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-year { margin:44px 0 0 !important; font:700 13px/1 "Pretendard Variable", Pretendard, sans-serif !important; letter-spacing:.14em !important; color:var(--sp-accent) !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-year + .kv-press-list { margin-top:14px !important; }
+  /* C9: mastheads melt into the page space */
+  html body[data-kv-band] #main > :is(.kv-pagehead, .page-hero, .ab-hero, .re-hero) { box-shadow:inset 0 -90px 70px -50px rgba(5,7,15,.85) !important; }
+
   /* ---------- 9. the last round's light-section ribbons become hairlines ---------- */
   html body[data-kv-band] #main > :is(.kv-section--alt, .section--alt, .kv-section--white) { background-size:100% 1px !important; }
 }
