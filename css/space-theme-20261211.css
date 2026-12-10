@@ -53,7 +53,7 @@
   html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) :is(
       article, .card, .kv-card, .issue, .rights-card, .link-card, .kv-area, .kv-home-areas > div, .kv-feature > article,
       .kv-work, details, .market-panel, .kv-filters,
-      .panel, .box, .callout, .kv-callout, .stat, .kv-stat, .kpi, .kx-research-topics a, .kv-person, blockquote, .kv-home-notice, .chip, .kv-chip,
+      .panel, .box, .callout, .kv-callout, .stat, .kv-stat, .kpi, .kx-research-topics a, .kv-person, blockquote, .chip, .kv-chip,
       .kv-biblio, .kv-article__next, .kv-cv > div, .toc, .kv-toc, .kv-org-info > *, .kx-explore, .ab-index) {
     background-color:var(--sp-glass) !important; border-color:var(--sp-line) !important; color:var(--sp-t2) !important;
   }
