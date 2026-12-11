@@ -155,10 +155,17 @@
   @media (max-width:899px) {
     html body:is([data-kv-band], [data-kv-page="home"]) #main :is(.kv-press-list, .kv-press-list--teaser) { grid-template-columns:minmax(0,1fr) !important; }
   }
-  /* calmer page space behind long reading on subpages */
+  /* calmer page space behind long reading on subpages; phones get the phone picture (review v12 T-B6: this rule had no
+     width condition and outranked the 799px one above, so every subpage fetched the desktop picture on a phone) */
   html body[data-kv-band]:not([data-kv-page="home"])::before {
     background:linear-gradient(180deg, rgba(5,7,15,.72) 0%, rgba(5,7,15,.80) 100%),
       url("/assets/home-universe/space-desktop.webp?v=91ba2ec202be") 62% 40% / cover no-repeat, #05070f !important;
+  }
+  @media (max-width:799px) {
+    html body[data-kv-band]:not([data-kv-page="home"])::before {
+      background:linear-gradient(180deg, rgba(5,7,15,.72) 0%, rgba(5,7,15,.80) 100%),
+        url("/assets/home-universe/space-mobile.webp?v=2c740773e4c9") 50% 30% / cover no-repeat, #05070f !important;
+    }
   }
 
   /* ---------- 11. paper pages: the report accents back on the dark page (mint = --pr-accent here) ---------- */
