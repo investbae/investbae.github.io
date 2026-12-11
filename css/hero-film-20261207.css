@@ -104,8 +104,9 @@ body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__caption {
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__notewrap { position:static; display:block; padding-bottom:28px; }
   body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__caption { padding:0; background:none; font-size:12px; color:var(--kf-text-3); }
 }
+/* 2026-12-11: the galaxy pause/motion button stays under reduced motion (it is how motion is turned on there) */
 @media (prefers-reduced-motion:reduce) {
-  body[data-kv-brand="true"].cf-home #main .kv-hero--film :is(.kf-film__video,.kf-film__toggle) { display:none; }
+  body[data-kv-brand="true"].cf-home #main .kv-hero--film .kf-film__video { display:none; }
 }
 @media print {
   body[data-kv-brand="true"].cf-home #main .kv-hero--film :is(.kf-film,.kf-film__bar) { display:none!important; }

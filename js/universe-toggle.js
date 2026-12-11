@@ -1,11 +1,15 @@
 (function () {
   "use strict";
+  // Motion choice "vmiMotion" (2026-12-11, the rule of js/kv-galaxy-20261209.js; js/universe.js reads it the same way):
+  // "off" = paused by the visitor; "on" = motion asked for on a device that prefers reduced motion (written only by a
+  // press made there); absent = follow the device. Under reduced motion the art stays still until the button is pressed.
   var key = "vmiMotion", btn = document.getElementById("uToggle");
   if (!btn) return;
   btn.hidden = false;                                  // HTML은 스크립트 없이 숨긴 상태로 둔다(P2-E1-F01).
   var preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var playing = true, unavailable = false;
-  try { playing = localStorage.getItem(key) !== "off"; } catch (e) {}
+  var choice = null, unavailable = false;
+  try { var saved = localStorage.getItem(key); if (saved === "on" || saved === "off") choice = saved; } catch (e) {}
+  function playing() { return choice === "on" || (choice === null && !preference.matches); }
   var status = document.createElement("span");
   status.id = "uMotionStatus";
   status.setAttribute("role", "status");
@@ -14,19 +18,24 @@
   if (hint) { hint.appendChild(status); btn.setAttribute("aria-describedby", status.id); }
   function refresh() {
     if (unavailable) return;
-    var active = playing && !preference.matches;
-    var label = "우주 효과 일시정지";
-    var note = preference.matches ? "기기의 동작 줄이기 설정에 따라 움직임을 멈췄습니다" : "";
+    var active = playing();
+    // the button says what a press does; its name holds the same words (WCAG 2.5.3), so no aria-pressed on top
+    var text = active ? "일시정지" : "움직임 켜기", label = "우주 효과 " + text;
+    var note = !preference.matches ? "" : active
+      ? "기기에 동작 줄이기가 설정되어 있지만, 선택에 따라 움직임을 켰습니다."
+      : "기기의 동작 줄이기 설정에 따라 멈춰 두었습니다. «움직임 켜기» 단추를 누르면 움직입니다.";
     btn.textContent = "";
     var stateIcon = document.createElement("span");
     stateIcon.className = "kv-ui-icon kv-ui-icon--" + (active ? "pause" : "play");
     stateIcon.setAttribute("aria-hidden", "true");
     stateIcon.setAttribute("focusable", "false");
     btn.appendChild(stateIcon);
-    btn.setAttribute("aria-pressed", String(!active));
+    btn.appendChild(document.createTextNode(text));   // a text node, not a new element
+    btn.setAttribute("data-state", active ? "playing" : "paused");
+    btn.removeAttribute("aria-pressed");
     btn.setAttribute("aria-label", label);
-    btn.title = active ? "우주 효과 멈추기" : "우주 효과 재생";
-    btn.setAttribute("aria-disabled", String(preference.matches));
+    btn.title = label;
+    btn.removeAttribute("aria-disabled");
     status.textContent = note;
   }
   refresh();
@@ -42,11 +51,12 @@
   if (document.documentElement.getAttribute("data-universe-canvas") === "off") disable();
   window.addEventListener("vmi-canvas-unavailable", disable);
   btn.addEventListener("click", function () {
-    if (preference.matches || unavailable) return;
-    playing = !playing;
-    try { localStorage.setItem(key, playing ? "on" : "off"); } catch (e) {}
+    if (unavailable) return;
+    if (playing()) choice = "off";
+    else choice = preference.matches ? "on" : null;   // under no-preference a resume returns to the device default
+    try { if (choice) localStorage.setItem(key, choice); else localStorage.removeItem(key); } catch (e) {}
     refresh();
-    window.dispatchEvent(new CustomEvent("vmi-motion-change", { detail: { playing: playing } }));
+    window.dispatchEvent(new CustomEvent("vmi-motion-change", { detail: { playing: playing(), choice: choice } }));
   });
   if (preference.addEventListener) preference.addEventListener("change", refresh);
   else preference.addListener(refresh);

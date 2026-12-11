@@ -4,7 +4,7 @@
    - 오프스크린 스프라이트 캐시: 우주선 극사실화 + 현상 그라디언트 병목 제거
    - 매우 느리고 고요한 모션(px/초·dt 기반) · 워프 240초당 1회 · 별똥별 희귀
    - 별 심도 3레이어 정적 캐시 + 7% 라이브 반짝임(장주기·저진폭)
-   - 성능 자동 감축 사다리 내장 · prefers-reduced-motion 존중
+   - 성능 자동 감축 사다리 내장 · prefers-reduced-motion 존중(기본 정지 · «움직임 켜기»를 누르면 움직임 · 2026-12-11)
    ========================================================================= */
 (function () {
   "use strict";
@@ -33,9 +33,12 @@
   var motionPreference = null;
   try { motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)"); reduceMotion = motionPreference.matches; } catch (e) {}
 
-  // Pausing and the OS reduced-motion preference both stop the frame loop.
-  var full = (function () { try { return localStorage.getItem("vmiMotion") !== "off"; } catch (e) { return true; } })();
-  var animate = full && !reduceMotion;
+  // Motion choice "vmiMotion" (2026-12-11; read the same way in universe-toggle.js): "off" = paused, "on" = motion asked
+  // for under reduced motion, absent = follow the device. The frame loop runs only while motion is on.
+  var motionChoice = (function () { try { var v = localStorage.getItem("vmiMotion"); return v === "on" || v === "off" ? v : null; } catch (e) { return null; } })();
+  function motionOn() { return motionChoice === "on" || (motionChoice === null && !reduceMotion); }
+  var full = motionOn();
+  var animate = full;
 
   var CAP = isMobile
     ? { ships: 480, phen: 420, starDiv: 55, starMax: 32000, lodGlyph: 0.06, lodSprite: 0.008 }
@@ -878,8 +881,8 @@
 
     drawBgNebula();
 
-    // 별 시차 드리프트 전진(reduced-motion이면 정지·WCAG)
-    if (!reduceMotion) drT += dt;
+    // 별 시차 드리프트 전진(움직임이 꺼져 있으면 dt=0 이라 정지 · 동작 줄이기 기기는 «움직임 켜기»를 누른 뒤에만)
+    drT += dt;
     // 별 정적 레이어 — 심도별 wrap 드리프트(2×2 타일) + parallax. "모든 별 천천히 과학적 이동"
     // 타일 스텝은 실제 레이어 캔버스 치수 기준(iOS 주소창 신축 resizeLight 시 seam 방지·정상 시 W+pad와 동일)
     var pad = stars.pad;
@@ -1057,7 +1060,7 @@
   }, { passive: true });
   function syncMotion() {
     if (raf) { cancelAnimationFrame(raf); raf = null; }
-    animate = full && !reduceMotion;
+    full = motionOn(); animate = full;
     last = performance.now();
     if (document.hidden) return;
     if (animate) raf = requestAnimationFrame(frame);
@@ -1065,7 +1068,8 @@
   }
   window.addEventListener("vmi-motion-change", function (event) {
     if (!event.detail || typeof event.detail.playing !== "boolean") return;
-    full = event.detail.playing;
+    var c = event.detail.choice;
+    motionChoice = c === "on" || c === "off" || c === null ? c : (event.detail.playing ? "on" : "off");
     syncMotion();
   });
   if (motionPreference) {
@@ -1076,7 +1080,7 @@
   document.addEventListener("visibilitychange", syncMotion);
 
   resize();
-  if (!animate) { frame(performance.now()); }     // reduced-motion: 완전 정지 1프레임
+  if (!animate) { frame(performance.now()); }     // 움직임 꺼짐(일시정지·동작 줄이기 기기의 기본값): 정지 1프레임
   else { last = performance.now(); raf = requestAnimationFrame(frame); }  // ambient(또는 full) 루프
 
   var cntEl = document.getElementById("phenCount");

@@ -39,6 +39,18 @@
   body[data-kv-brand="true"][data-kv-page="home"] #main .kv-hero--film .kf-stage .kv-btn--line { background:transparent; border-color:rgba(255,255,255,.6); }
   body[data-kv-brand="true"][data-kv-page="home"] #main .kv-hero--film .kf-film__caption { background:rgba(5,7,15,.55); }
 
+  /* 2026-12-11: the motion button keeps a dark fill over the moving galaxy (12px text over bright stars measured 4.2 at
+     320 px); the space theme clears background colours, so the fill is an image; a mint wash marks the paused state.
+     .kf-film__bar raises the weight above hero-film-en's :not(.cf-home) rule (this file loads after it). */
+  body[data-kv-brand="true"][data-kv-page="home"] #main .kv-hero--film .kf-film__bar .kf-film__toggle,
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature .kv-universe-feature__toggle {
+    background-image:linear-gradient(rgba(5,7,15,.74), rgba(5,7,15,.74));
+  }
+  body[data-kv-brand="true"][data-kv-page="home"] #main .kv-hero--film .kf-film__bar .kf-film__toggle[data-state="paused"],
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature .kv-universe-feature__toggle[data-state="paused"] {
+    background-image:linear-gradient(rgba(198,234,220,.16), rgba(198,234,220,.16)), linear-gradient(rgba(5,7,15,.74), rgba(5,7,15,.74));
+  }
+
   /* ---------- KO: explore strip on the stage ---------- */
   body[data-kv-brand="true"].cf-home #main #selected .cf-explore-wrap { background:transparent; border-top:0; padding-top:64px; padding-bottom:0; }
   body[data-kv-brand="true"].cf-home #main #selected .cf-explore { border-top:1px solid var(--u-line); }
@@ -214,15 +226,40 @@
 
   /* ---------- KO: Venture Universe feature (the existing /universe/ art; 2026-12-10) ---------- */
   body[data-kv-brand="true"].cf-home #main > .kv-universe-feature { background:var(--u-ink); padding-block:88px; border:0; }
+  /* 2026-12-11 «움직이지 않는다»: the still drifts slowly and a few stars twinkle (js/kv-galaxy-20261209.js, same motion
+     choice as the hero); layers: picture (drifts) > star canvas > fixed shading > copy. The pause button is a sibling
+     of the link (no button inside a link), laid on the card's top right corner by a one-cell grid. */
+  body[data-kv-brand="true"].cf-home #main > .kv-universe-feature > .kv-container { display:grid; }
+  body[data-kv-brand="true"].cf-home #main > .kv-universe-feature > .kv-container > * { grid-area:1 / 1; min-width:0; }
   body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card {
-    position:relative; display:flex; align-items:flex-end; min-height:440px; padding:48px; overflow:hidden; text-decoration:none; color:#fff;
-    background:linear-gradient(90deg, rgba(5,7,15,.92) 0%, rgba(5,7,15,.70) 42%, rgba(5,7,15,.12) 100%),
-      url("/assets/home-universe/universe-wide.webp?v=a025a206f589") 60% 50% / cover no-repeat, var(--u-ink);
+    position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:440px; padding:48px; overflow:hidden; text-decoration:none; color:#fff;
+    background:var(--u-ink);
     border:1px solid var(--u-line); border-radius:4px; transition:border-color .3s ease;
   }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__art { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__pic {
+    position:absolute; inset:-7% -6%; display:block; will-change:transform;
+    background:url("/assets/home-universe/universe-wide.webp?v=a025a206f589") 60% 50% / cover no-repeat;
+  }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__sky { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__art::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(5,7,15,.92) 0%, rgba(5,7,15,.70) 42%, rgba(5,7,15,.12) 100%);
+  }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__toggle {
+    position:relative; z-index:2; justify-self:end; align-self:start; margin:16px 16px 0 0;
+    display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px 0 11px; cursor:pointer;
+    font:inherit; font-size:13px; font-weight:600; color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:999px;
+    background-image:linear-gradient(rgba(5,7,15,.74), rgba(5,7,15,.74));   /* an image: the space theme clears background colours */
+  }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__toggle[hidden] { display:none; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__toggle svg { width:16px; height:16px; flex:none; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__toggle[data-state="playing"] .kf-i-play,
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__toggle[data-state="paused"] .kf-i-pause { display:none; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__toggle:focus-visible { outline:2px solid #fff; outline-offset:3px; }
   body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card:hover { border-color:rgba(198,234,220,.55); }
   body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card:focus-visible { outline:2px solid #fff; outline-offset:4px; }
-  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__body { display:flex; flex-direction:column; gap:12px; max-width:560px; }
+  body[data-kv-brand="true"].cf-home #main .kv-universe-feature__body { position:relative; z-index:1; display:flex; flex-direction:column; gap:12px; max-width:560px; }
   body[data-kv-brand="true"].cf-home #main .kv-universe-feature .kx-section-label { color:var(--u-accent); margin:0; }
   body[data-kv-brand="true"].cf-home #main .kv-universe-feature__title { color:#fff; font-size:clamp(30px,3vw,42px); font-weight:740; letter-spacing:-.03em; line-height:1.2; }
   body[data-kv-brand="true"].cf-home #main .kv-universe-feature__sub { color:#fff; font-size:18px; font-weight:600; }
@@ -243,8 +280,14 @@
   html body[data-kv-brand="true"][data-kv-page="home"]:not(.cf-home) #main > :is(.kv-section--alt, .kv-cta) :focus-visible { outline:2px solid #fff !important; outline-offset:3px; }
   @media (max-width:799px) {
     body[data-kv-brand="true"].cf-home #main > .kv-universe-feature { padding-block:56px; }
-    body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card { min-height:0; padding:220px 22px 26px;
-      background:linear-gradient(180deg, rgba(5,7,15,.10) 0%, rgba(5,7,15,.55) 34%, rgba(5,7,15,.94) 58%),
-        url("/assets/home-universe/universe-card.webp?v=0f8bef712752") 50% 0% / 180% auto no-repeat, var(--u-ink); }
+    body[data-kv-brand="true"].cf-home #main .kv-universe-feature__card { min-height:0; padding:220px 22px 26px; background:var(--u-ink); }
+    body[data-kv-brand="true"].cf-home #main .kv-universe-feature__pic { inset:-4% -6%;
+      background:url("/assets/home-universe/universe-card.webp?v=0f8bef712752") 50% 0% / 161% auto no-repeat; }
+    body[data-kv-brand="true"].cf-home #main .kv-universe-feature__art::after {
+      background:linear-gradient(180deg, rgba(5,7,15,.10) 0%, rgba(5,7,15,.55) 34%, rgba(5,7,15,.94) 58%); }
+    body[data-kv-brand="true"].cf-home #main .kv-universe-feature__toggle { margin:12px 12px 0 0; min-height:34px; padding:0 12px 0 10px; font-size:12px; }
   }
+}
+@media print {
+  body[data-kv-brand="true"].cf-home #main :is(.kv-universe-feature__art, .kv-universe-feature__toggle) { display:none !important; }
 }
