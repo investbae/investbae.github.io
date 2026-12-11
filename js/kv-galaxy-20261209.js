@@ -37,7 +37,7 @@
       var btn = btns[i];
       btn.hidden = false;
       btn.setAttribute("data-state", paused ? "paused" : "playing");
-      btn.setAttribute("aria-pressed", paused ? "true" : "false");
+      btn.removeAttribute("aria-pressed");   // the name says what a press does and changes with the state: no aria-pressed on top
       var lbl = paused ? btn.getAttribute("data-play") : btn.getAttribute("data-pause");
       if (lbl) btn.setAttribute("aria-label", lbl);
       var tx = btn.querySelector("[data-kv-galaxy-text]");
