@@ -61,3 +61,18 @@
   if (preference.addEventListener) preference.addEventListener("change", refresh);
   else preference.addListener(refresh);
 })();
+/* review v12 D-C5: small screens fold the description to two lines (CSS at 480px and below); the button unfolds it.
+   Without this script the description stays whole and the button stays hidden. */
+(function () {
+  "use strict";
+  var more = document.getElementById("uMore"), hero = document.querySelector(".u-hero");
+  if (!more || !hero) return;
+  more.hidden = false;
+  hero.classList.add("is-folded");
+  more.addEventListener("click", function () {
+    var folded = hero.classList.toggle("is-folded");
+    more.setAttribute("aria-expanded", folded ? "false" : "true");
+    more.textContent = folded ? "설명 보기" : "설명 접기";
+    window.dispatchEvent(new Event("resize"));      // js/universe.js re-reads the panel's box (label-free zone)
+  });
+})();

@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://kvmi.co.kr/universe/">
   <meta property="og:title" content="벤처 유니버스 | Venture Universe — 벤처시장연구원">
   <meta property="og:description" content="우주 현상을 빌려 벤처 생태계의 순환을 은유한 벤처시장연구원의 인터랙티브 아트.">
-  <meta property="og:image" content="https://kvmi.co.kr/assets/og-image.png?v=f78536c6a534">
+  <meta property="og:image" content="https://kvmi.co.kr/assets/og-image.png?v=f78536c6a534"><meta property="og:image:alt" content="KVMI 벤처시장연구원(Korea Venture Market Institute) 워드마크와 «벤처투자·자본시장·디지털금융» 문구">
 
   <link rel="stylesheet" href="/css/pretendard.css?v=04f3fd6704ac">
   <link rel="preload" as="image" href="/assets/cosmos-mobile.webp?v=a1385e8cadad" type="image/webp" fetchpriority="high"
@@ -22,6 +22,15 @@
     :root { --gold:#C9A227; --gold-soft:#D8B94E; --ice:#C9D7E8; }
     * { margin:0; padding:0; box-sizing:border-box; }
     body { word-break:keep-all; overflow-wrap:anywhere; }   /* review v12 D-B1: Korean lines break between words */
+    /* review v12 D-C5: on a small screen the description folds to two lines (button «설명 보기») so the art shows; space above the footer */
+    .u-more { display:none; }
+    @media (max-width:480px) {
+      .u-hero.is-folded #uDesc { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; }
+      .u-hero.is-folded .u-hint { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }   /* folded out of sight, still read: its status line is a live region */
+      .u-more:not([hidden]) { pointer-events:auto; display:inline-flex; align-items:center; margin-top:10px; padding:8px 14px; min-height:40px; font:600 14px/1.2 "Pretendard Variable", Pretendard, system-ui, sans-serif; color:#e2e8f4; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.45); border-radius:6px; cursor:pointer; }
+      .u-more:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+    }
+    .u-foot { margin-top:16px; }
     html,body { height:100%; overflow:hidden; }
     @media (max-height:640px) {                       /* 낮은 화면(가로 휴대폰 등): 안내·바닥글까지 스크롤로 닿게 한다. */
       html { height:auto; overflow-x:hidden; overflow-y:auto; }
@@ -112,7 +121,7 @@
 
 <meta name="twitter:description" content="우주 현상을 빌려 벤처 생태계의 순환을 은유한 벤처시장연구원의 인터랙티브 아트.">
 
-<meta name="twitter:image" content="https://kvmi.co.kr/assets/og-image.png?v=f78536c6a534">
+<meta name="twitter:image" content="https://kvmi.co.kr/assets/og-image.png?v=f78536c6a534"><meta name="twitter:image:alt" content="KVMI 벤처시장연구원(Korea Venture Market Institute) 워드마크와 «벤처투자·자본시장·디지털금융» 문구">
 <link rel="stylesheet" href="/css/consulting-system-20261206.css?v=ed71fed1b6d2">
 <link rel="stylesheet" href="/css/brand-system-20261206.css?v=d23573fd56aa">
 <link rel="stylesheet" href="/css/brand-editorial-20261206.css?v=0026bc37df58">
@@ -128,10 +137,11 @@
       </a>
       <button class="u-toggle" id="uToggle" type="button" title="우주 효과 멈추기" aria-label="우주 효과 일시정지" hidden><svg xmlns="http://www.w3.org/2000/svg" class="kv-ui-icon kv-ui-icon--pause" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg></button>
     </div>
-    <div class="u-hero">
+    <main class="u-hero" id="main">
       <span class="u-eyebrow">Venture Universe · Data Art</span>
       <h1>우주의 500여 현상,<br><span class="g">벤처 생태계의 은유</span></h1>
-      <p>항성의 탄생과 소멸, 중력과 시공간, 은하의 거대구조, 워프·순간이동 탐사 함대까지. 실재 천체(메시에·NGC·명명 항성)와 벤처투자 생태계의 순환—탄생·성장·변동·수렴—을 우주의 언어로 빗대어 표현한 인터랙티브 아트입니다. 실제 통계·자본흐름 데이터를 쓰지 않습니다.</p>
+      <p id="uDesc">항성의 탄생과 소멸, 중력과 시공간, 은하의 거대구조, 워프·순간이동 탐사 함대까지. 실재 천체(메시에·NGC·명명 항성)와 벤처투자 생태계의 순환—탄생·성장·변동·수렴—을 우주의 언어로 빗대어 표현한 인터랙티브 아트입니다. 실제 통계·자본흐름 데이터를 쓰지 않습니다.</p>
+      <button type="button" class="u-more" id="uMore" aria-controls="uDesc" aria-expanded="false" hidden>설명 보기</button>
       <div class="u-stats">
         <div><b id="phenCount">500+</b>현상 카탈로그</div>
         <div><b id="fleetCount">—</b>탐사 함대<span class="u-stat-sub"> (척 · 성능 따라 자동 조정)</span></div>
@@ -142,10 +152,10 @@
       </div>
       <noscript><style>.u-hint,.u-stats > div:nth-child(2){display:none}</style><p class="u-nojs" style="margin-top:18px;font-size:12.5px;color:#aab6ca">JavaScript가 꺼져 있어 움직이는 효과와 조작 버튼 없이 정적 화면만 보여 줍니다.</p></noscript>
       <p class="u-hint"><span class="u-hint-mouse">마우스를 움직이면 시차(parallax)로 공간이 반응합니다 · 우측 상단 버튼으로 효과를 끌 수 있습니다.</span><span class="u-hint-touch">화면을 손끝으로 끌면 시차(parallax)로 공간이 움직입니다 · 우측 상단 ⏸ 버튼으로 움직임을 멈출 수 있습니다.</span></p>
-    </div><footer class="u-foot" style="position:relative;z-index:2;padding:0 30px 14px;font-size:12px;color:#aab6ca;text-align:left"><p class="review-status" style="margin:0 0 4px">게시 내용 검수 2026-09-23</p><p style="margin:0">© 2026 벤처시장연구원 (Korea Venture Market Institute). All rights reserved.</p><p class="kv-asset-credit" style="padding:12px 24px;margin:0;font-size:13px"><a href="/credits.html" style="color:inherit;text-underline-offset:4px">이미지·서체 이용 안내</a></p></footer>
+    </main><footer class="u-foot" style="position:relative;z-index:2;padding:0 30px 14px;font-size:12px;color:#aab6ca;text-align:left"><p class="review-status" style="margin:0 0 4px">게시 내용 검수 2026-09-23</p><p style="margin:0">© 2026 벤처시장연구원 (Korea Venture Market Institute). All rights reserved.</p><p class="kv-asset-credit" style="padding:12px 24px;margin:0;font-size:13px"><a href="/credits.html" style="color:inherit;text-underline-offset:4px">이미지·서체 이용 안내</a></p></footer>
   </div>
 
-  <script src="/js/universe-toggle.js?v=ac7993626110"></script>
+  <script src="/js/universe-toggle.js?v=a5b7162bbf07"></script>
   <script src="/js/universe.js?v=a3585fe7c490"></script>
 </body>
 </html>
