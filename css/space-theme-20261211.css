@@ -208,12 +208,32 @@
   html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card a:focus-visible { outline:none !important; }
   html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-year { margin:44px 0 0 !important; font:700 13px/1 "Pretendard Variable", Pretendard, sans-serif !important; letter-spacing:.14em !important; color:var(--sp-accent) !important; }
   html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-year + .kv-press-list { margin-top:14px !important; }
-  /* C9: mastheads melt into the page space */
-  html body[data-kv-band] #main > :is(.kv-pagehead, .page-hero, .ab-hero, .re-hero),
-  html body[data-kv-band] :is(main, #kvm-id).wrap > .page-heading,
-  html body[data-kv-band] #main > h1:first-child { box-shadow:inset 0 -90px 70px -50px rgba(5,7,15,.85) !important; }
+  /* C9: full-width mastheads melt into the page space (the column mastheads have no plate: §13 D-A1) */
+  html body[data-kv-band] #main > :is(.kv-pagehead, .page-hero, .ab-hero, .re-hero) { box-shadow:inset 0 -90px 70px -50px rgba(5,7,15,.85) !important; }
 
   /* ---------- 9. the last round's light-section ribbons become hairlines ---------- */
   html body[data-kv-band] #main > :is(.kv-section--alt, .section--alt, .kv-section--white) { background-size:100% 1px !important; }
+
+  /* ---------- 13. review v12 (2026-12-11) ---------- */
+  /* D-A1: mastheads inside a centred column (feeds and briefs, the data pages, the privacy archive) lose their plate and
+     their sideways bleed (§1 keeps border-image:none: a navy bleed is a black step on the nebula, and the plates ended in
+     lines at the column edge and under the title). One soft picture sits beside the title, inside the title box, with its
+     fade baked into the alpha channel on all four sides (tools/make_soft_bands.py), sized to fit the box whole (contain; at the top
+     of the box when the box is narrow: beside the amber rule, not behind a two-line title), so nothing ends in a line and no intro line runs over it (region_contrast: a column-wide picture put the privacy
+     archive's intro at 3.8 and the feed scope line at 3.3 at 768). */
+  html body[data-kv-band] { --sp-band:url("/assets/subpage/galaxy-a-soft.webp?v=b1147e8df270"); }
+  html body[data-kv-band="b"] { --sp-band:url("/assets/subpage/galaxy-b-soft.webp?v=37a1e402e5a1"); }
+  html body[data-kv-band="c"] { --sp-band:url("/assets/subpage/galaxy-c-soft.webp?v=efdb8d611104"); }
+  html body[data-kv-band] #main > h1:first-child + p.scope,
+  html body[data-kv-band] #main > h1:first-child + p.scope + p.eyebrow,
+  html body[data-kv-band] #main > h1:first-child + p.scope + p.eyebrow + p.lead,
+  html body[data-kv-band] #main > h1:first-child + p:not([class]),
+  html body[data-kv-band] :is(main, #kvm-id).privacy-history > p:first-child { background-image:none !important; box-shadow:none !important; }
+  html body[data-kv-band] #main > h1:first-child,
+  html body[data-kv-band] :is(main, #kvm-id).wrap > .page-heading,
+  html body[data-kv-band] :is(main, #kvm-id).privacy-history > h1 {
+    background-image:var(--sp-band) !important; background-repeat:no-repeat !important; background-position:right top !important;
+    background-size:contain !important; box-shadow:none !important;
+  }
 }
 }
