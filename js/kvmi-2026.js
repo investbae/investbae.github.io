@@ -20,6 +20,8 @@
     header.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? toggle.getAttribute("data-close") : toggle.getAttribute("data-open"));
+    var icon = toggle.querySelector("svg path");                 /* 열린 동안 ✕ 모양(검수 v12 D-C4) */
+    if (icon) icon.setAttribute("d", open ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16");
   };
   var closeGroups = function (except) {
     groups.forEach(function (g) { if (g !== except && g.open) g.open = false; });

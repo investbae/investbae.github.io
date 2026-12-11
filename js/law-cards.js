@@ -126,6 +126,7 @@ function renderBills(dataset, mount) {
       title.href = href;
       title.target = '_blank';
       title.rel = 'noopener';
+      title.append(el('span', 'kv-vh', ' (새 창)'));   // 새 창 안내(검수 v12 T-C6)
     }
 
     const meta = el('span', 'bills__meta');

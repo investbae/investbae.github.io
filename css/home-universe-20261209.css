@@ -72,9 +72,9 @@
       url("/assets/home-universe/space-desktop.webp?v=91ba2ec202be") 50% 20% / cover no-repeat, var(--u-ink);
     color:var(--u-text-2); border:0; padding-block:24px 96px;
   }
-  @media (max-width:799px) {   /* review v12 T-B6: phones fetch the phone picture only */
+  @media (max-width:799px) {   /* review v12 T-B6: phones fetch the phone picture only; D-C1: starts from the hero's solid foot */
     body[data-kv-brand="true"].cf-home #main #selected {
-      background:linear-gradient(180deg, rgba(5,7,15,.96) 0%, rgba(5,7,15,.80) 22%, rgba(5,7,15,.80) 100%),
+      background:linear-gradient(180deg, rgba(5,7,15,1) 0%, rgba(5,7,15,.80) 22%, rgba(5,7,15,.80) 100%),
         url("/assets/home-universe/space-mobile.webp?v=2c740773e4c9") 50% 20% / cover no-repeat, var(--u-ink);
     }
   }

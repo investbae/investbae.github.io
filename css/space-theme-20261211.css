@@ -322,9 +322,26 @@
     display:flex !important; align-items:center !important; gap:9px !important; margin:0 0 12px !important;
     font-size:16px !important; line-height:1.3 !important; letter-spacing:-.045em !important; font-weight:700 !important; }
   html body[data-kv-band] #main .notice > h2.kv-notice-title svg { width:19px !important; height:19px !important; color:rgb(36, 86, 199) !important; }
+  /* D-C4: submenu descriptions sit on their own line under the title; the «·» that joined them would start that line */
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-header .kv-nav__panel small .kv-nav__sep {
+    position:absolute !important; width:1px !important; height:1px !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; }
+  /* D-C6: /publications/: no amber line trailing the title (no other masthead has one; the eyebrow carries the amber rule) */
+  html body[data-kv-band] #main .pe-masthead .pe-title-rule { display:none !important; }
+  /* D-C1: the KO home's first screen ends without a step. Wide: the film's foot shade runs to .96 (was .8), the darkness the
+     next section starts at. Phone: the hero below the 500px film is the film's foot colour, not the brighter page space
+     that showed between the disclaimer lines. */
+  @media (min-width:800px) {
+    html body.cf-home[data-kv-page="home"] #main .kv-hero--film .kf-film__shade {
+      background-image:linear-gradient(90deg, rgba(5,7,15,.9) 0%, rgba(5,7,15,.74) 30%, rgba(5,7,15,0) 55%), linear-gradient(0deg, rgba(5,7,15,.96) 0%, rgba(5,7,15,0) 28%) !important; }
+  }
+  @media (max-width:799px) {
+    html body.cf-home[data-kv-page="home"] #main .kv-hero--film { background-color:#05070f !important; }
+  }
   /* T-B3: the statistics explorer's dataset buttons sit in a scrolling list that clipped the ring drawn outside them */
   html body[data-kv-band] :is(#main, main) .dataset-list .dataset-button:focus-visible { outline-offset:-3px !important; }
 }
+/* T-C6 (review v12): the visually hidden text class of kvmi-2026.css, for the pages that do not load it (statistics-policy) */
+html body .kv-vh { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; border:0 !important; }
 /* D-B6 (review v12): print. Everything above is screen only; these few rules fix what the print view lost. */
 @media print {
   /* /data/: the bars are backgrounds, which browsers drop on paper unless told; a period's bars stay on one page */

@@ -47,7 +47,7 @@
         var daysTxt = (days!==null && days>0) ? '<div class="days">자료상 시행예정일까지 '+days+'일</div>' : '';
         return '<div class="law-item" data-field="'+fieldOf(r.title)+'"><div><div class="t">'+titleTxt+'</div>'+gate(r)+daysTxt+
                '</div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">'+statusBadge(r)+
-               '<a class="src" href="'+esc(safeUrl(r.link))+'" target="_blank" rel="noopener">원문 <span class="kv-ui-icon kv-ui-icon--arrow-right" aria-hidden="true" focusable="false"></span></a></div></div>';
+               '<a class="src" href="'+esc(safeUrl(r.link))+'" target="_blank" rel="noopener">원문<span class="kv-vh"> (새 창)</span> <span class="kv-ui-icon kv-ui-icon--arrow-right" aria-hidden="true" focusable="false"></span></a></div></div>';
       }
       var META_DATE = "";
       var BOARD = [];
@@ -105,7 +105,7 @@
         document.getElementById("cal-c").textContent = cal.length+"건";
       }).catch(function(){
         boardState = "error";
-        document.getElementById("meta").innerHTML='<span>데이터를 불러오지 못했습니다. 원문은 <a href="https://www.law.go.kr" target="_blank" rel="noopener" style="color:var(--gold-soft)">국가법령정보센터</a>에서 확인하세요.</span>';
+        document.getElementById("meta").innerHTML='<span>데이터를 불러오지 못했습니다. 원문은 <a href="https://www.law.go.kr" target="_blank" rel="noopener" style="color:var(--gold-soft)">국가법령정보센터<span class="kv-vh"> (새 창)</span></a>에서 확인하세요.</span>';
         document.getElementById("board-c").textContent="확인 불가";
         document.getElementById("cal-c").textContent="확인 불가";
         document.getElementById("board").innerHTML='<div class="empty" role="status">관측 자료를 불러오지 못했습니다. 페이지를 새로 고침하여 다시 시도해 주세요.</div>';
