@@ -230,9 +230,9 @@
      fade baked into the alpha channel on all four sides (tools/make_soft_bands.py), sized to fit the box whole (contain; at the top
      of the box when the box is narrow: beside the amber rule, not behind a two-line title), so nothing ends in a line and no intro line runs over it (region_contrast: a column-wide picture put the privacy
      archive's intro at 3.8 and the feed scope line at 3.3 at 768). */
-  html body[data-kv-band] { --sp-band:url("/assets/subpage/galaxy-a-soft.webp?v=b1147e8df270"); }
-  html body[data-kv-band="b"] { --sp-band:url("/assets/subpage/galaxy-b-soft.webp?v=37a1e402e5a1"); }
-  html body[data-kv-band="c"] { --sp-band:url("/assets/subpage/galaxy-c-soft.webp?v=efdb8d611104"); }
+  html body[data-kv-band] { --sp-band:url("/assets/subpage/galaxy-a-soft.webp?v=889e92ab7d9c"); }
+  html body[data-kv-band="b"] { --sp-band:url("/assets/subpage/galaxy-b-soft.webp?v=cabc7f535d61"); }
+  html body[data-kv-band="c"] { --sp-band:url("/assets/subpage/galaxy-c-soft.webp?v=b59ad434ff53"); }
   html body[data-kv-band] #main > h1:first-child + p.scope,
   html body[data-kv-band] #main > h1:first-child + p.scope + p.eyebrow,
   html body[data-kv-band] #main > h1:first-child + p.scope + p.eyebrow + p.lead,
@@ -270,7 +270,7 @@
   /* D-B1: Korean lines break between words, never inside one (contact, insights, the feeds and briefs, projects, the legal
      pages, signup, the privacy archive, 404 had word-break:normal); a word longer than the line may still break. Elements
      with their own word-break (DOI, code) keep it. Dates in a range stay whole (.kv-nowrap; the break falls after «~»). */
-  html body:is([data-kv-band], [data-kv-page="home"]) { word-break:keep-all !important; overflow-wrap:anywhere !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) { word-break:keep-all !important; overflow-wrap:break-word !important; }
   html body:is([data-kv-band], [data-kv-page="home"]) .kv-nowrap { white-space:nowrap !important; }
   /* T-B1: Shift+Tab and in-page links stop below the sticky header (85px tall at 1440, 73px below 1080) */
   html:has(body:is([data-kv-band], [data-kv-page="home"])) { scroll-padding-top:96px !important; }
@@ -297,6 +297,8 @@
      sat on five different left edges: 308 cards, 390 form, 260 institute box ...); the three cards run in three columns,
      one column below 900px. Scoped to the page that has .contact-grid (signup also uses .contact-form). */
   html body[data-kv-band] #main:has(.contact-grid) .contact-grid { width:100% !important; margin-inline:0 !important; grid-template-columns:repeat(3, minmax(0, 1fr)) !important; gap:20px !important; }
+  html body[data-kv-band] #main:has(.contact-grid) .contact-grid { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+  html body[data-kv-band] #main:has(.contact-grid) .contact-grid > .contact-item:nth-child(3) { grid-column:1 / -1 !important; }
   html body[data-kv-band] #main:has(.contact-grid) .contact-form { max-width:none !important; width:auto !important; margin-inline:0 !important; }
   html body[data-kv-band] #main:has(.contact-grid) .kv-org-info > .container { background-color:transparent !important; border-color:transparent !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
   html body[data-kv-band] #main:has(.contact-grid) .kv-org-info > .container > div {
@@ -340,6 +342,15 @@
   }
   /* T-B3: the statistics explorer's dataset buttons sit in a scrolling list that clipped the ring drawn outside them */
   html body[data-kv-band] :is(#main, main) .dataset-list .dataset-button:focus-visible { outline-offset:-3px !important; }
+  /* ---------- 14. second review of v13 (2026-12-11) ---------- */
+  /* N4: the career, board and talks rows share one date column on wide screens */
+  @media (min-width:1024px) {
+    html body[data-kv-band] #main .re-content :is(#career, #board, #activities) .kv-cv > div { grid-template-columns:168px minmax(0, 1fr) !important; }
+  }
+  /* N5: on a phone the privacy-history title box is short; the picture stays a small corner mark instead of filling the box */
+  @media (max-width:480px) {
+    html body[data-kv-band] :is(main, #kvm-id).privacy-history > h1 { background-size:auto 56px !important; }
+  }
 }
 /* T-C8 (review v12): /signup.html: the notice heading is an h2 now (it was an h3 right under the h1); it keeps the h3's look,
    on screen and in print (print_check_v13: as a screen-only rule the print view showed it at the h2's 24px) */
@@ -361,5 +372,9 @@ html body .kv-vh { position:absolute !important; width:1px !important; height:1p
   /* /about.html: the hero picture and the in-page index are screen aids */
   html body.cf-about :is(.ab-hero-visual, #main .ab-index) { display:none !important; }
   html body h2 { break-after:avoid !important; }
+  /* N7: a section label and its heading stay with what follows; a press card is not split across pages */
+  html body .kv-shead { break-inside:avoid !important; break-after:avoid !important; }
+  html body .kv-shead + * { break-before:avoid !important; }
+  html body .kv-press-list > li { break-inside:avoid !important; }
 }
 }
