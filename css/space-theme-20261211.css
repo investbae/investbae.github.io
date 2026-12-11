@@ -1,5 +1,6 @@
 /* KVMI space theme (2026-12-11 «모든 페이지의 모든 부분을 우주 느낌이 나도록», «페이지들 디자인을 더 고도화»).
-   Loaded last on every page with a masthead band and on the two home pages. Screen only: print keeps the site's own styles.
+   Loaded last on every page with a masthead band and on the two home pages. Screen only: print keeps the site's own styles
+   (except the short print block at the end, review v12 D-B6).
    Everything sits in the cascade layer «kv-space» with !important: a layered !important beats every unlayered rule of the
    older stylesheets, whatever their specificity. Inside the layer the blanket rules use :where() (weak), so the surface,
    button and accent rules below them win.
@@ -266,7 +267,48 @@
   html body:is([data-kv-band], [data-kv-page="home"]) .kv-nowrap { white-space:nowrap !important; }
   /* T-B1: Shift+Tab and in-page links stop below the sticky header (85px tall at 1440, 73px below 1080) */
   html:has(body:is([data-kv-band], [data-kv-page="home"])) { scroll-padding-top:96px !important; }
+  /* D-B2: the /data/ chart sits on the dark page like the statistics explorer's bars (it was the only large white plate,
+     with no inner space): glass panel with 20/24px inside, white type, a light track and two light bars; bar/track and
+     track/page contrast measured (tools: checks/v13 db2). The legend swatches follow the bars. */
+  html body[data-kv-band] #main #mx-chart { background-color:var(--sp-glass) !important; border:1px solid var(--sp-line) !important; border-radius:6px !important; padding:20px 24px 6px !important; }
+  html body[data-kv-band] #main #mx-chart :where(*) { color:var(--sp-t2) !important; }
+  html body[data-kv-band] #main #mx-chart :is(.mx-year-label, .mx-bar-value) { color:var(--sp-t1) !important; }
+  html body[data-kv-band] #main #mx-chart .mx-bar-name { color:var(--sp-t3) !important; }
+  html body[data-kv-band] #main #mx-chart .mx-track { background-color:rgba(255,255,255,.16) !important; }
+  html body[data-kv-band] #main #mx-chart .mx-fill { background-color:#3fb8a6 !important; }
+  html body[data-kv-band] #main #mx-chart .mx-series-2 .mx-fill { background-color:#93aee3 !important; }
+  html body[data-kv-band] #main #market-explorer .mx-legend .mx-legend-invest::before { background:#3fb8a6 !important; }
+  html body[data-kv-band] #main #market-explorer .mx-legend .mx-legend-fund::before { background:#93aee3 !important; }
+  /* D-B3: researcher timeline: the glass rows had no side space and three widths (the light design's boxed areas, career
+     and board, kept their 40px side padding on the dark page). Every section now shares the column edges, rows keep 20px
+     inside, and the press-list link stands 24px clear of the last row. */
+  html body[data-kv-band] #main .re-content :is(.re-credentials, #board) { padding-inline:0 !important; }
+  html body[data-kv-band] #main .re-content .kv-cv > div { padding-inline:20px !important; }
+  html body[data-kv-band] #main .re-content .kv-more { margin-top:24px !important; }
+  /* D-B4: /contact.html (and /en/contact.html): cards, notes, the form and the institute box share one centred column (they
+     sat on five different left edges: 308 cards, 390 form, 260 institute box ...); the three cards run in three columns,
+     one column below 900px. Scoped to the page that has .contact-grid (signup also uses .contact-form). */
+  html body[data-kv-band] #main:has(.contact-grid) .contact-grid { width:100% !important; margin-inline:0 !important; grid-template-columns:repeat(3, minmax(0, 1fr)) !important; gap:20px !important; }
+  html body[data-kv-band] #main:has(.contact-grid) .contact-form { max-width:none !important; width:auto !important; margin-inline:0 !important; }
+  html body[data-kv-band] #main:has(.contact-grid) .kv-org-info > .container { background-color:transparent !important; border-color:transparent !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  html body[data-kv-band] #main:has(.contact-grid) .kv-org-info > .container > div {
+    max-width:none !important; margin-inline:0 !important; padding:24px 32px !important; background-color:var(--sp-glass) !important; border:1px solid var(--sp-line) !important; border-radius:6px !important; }
+  @media (max-width:899px) {
+    html body[data-kv-band] #main:has(.contact-grid) .contact-grid { grid-template-columns:minmax(0, 1fr) !important; }
+  }
   /* T-B3: the statistics explorer's dataset buttons sit in a scrolling list that clipped the ring drawn outside them */
   html body[data-kv-band] :is(#main, main) .dataset-list .dataset-button:focus-visible { outline-offset:-3px !important; }
+}
+/* D-B6 (review v12): print. Everything above is screen only; these few rules fix what the print view lost. */
+@media print {
+  /* /data/: the bars are backgrounds, which browsers drop on paper unless told; a period's bars stay on one page */
+  html body #mx-chart :is(.mx-fill, .mx-track), html body #market-explorer .mx-legend span::before { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  html body :is(#mx-chart, #mx-chart .mx-year) { break-inside:avoid !important; }   /* pagination as before (the explorer already avoided breaks) */
+  html body #market-explorer .mx-legend { break-after:avoid !important; }
+  /* /press/: the card styles are screen only, so date, outlet and role ran together («2026.07.02서울경제발언 인용») */
+  html body .kv-press-card__meta > * + *::before { content:" · "; }
+  /* /about.html: the hero picture and the in-page index are screen aids */
+  html body.cf-about :is(.ab-hero-visual, #main .ab-index) { display:none !important; }
+  html body h2 { break-after:avoid !important; }
 }
 }
