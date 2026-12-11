@@ -54,11 +54,19 @@ function enrichLawCards(dataset) {
     });
 
     if (Array.isArray(record.pending_amendments) && record.pending_amendments.length) {
-      const first = record.pending_amendments[0];
+      // 검수 v12 F-B6: 수집 당시 «시행예정»이던 날짜 가운데 오늘(브라우저 시각, 한국 날짜)이 지난 것은 «시행(날짜)»로 적는다.
+      const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()).replace(/-/g, '');
+      const ymd = (a) => String(a.effective_date || '').replace(/[-.]/g, '');
+      const done = record.pending_amendments.filter((a) => /^\d{8}$/.test(ymd(a)) && ymd(a) <= today);
+      const ahead = record.pending_amendments.filter((a) => done.indexOf(a) < 0);
+      const parts = [];
+      if (done.length) parts.push(`시행(${done.map((a) => formatDate8(a.effective_date)).join(' · ')})`);
+      if (ahead.length === 1) parts.push(`시행예정(${formatDate8(ahead[0].effective_date)})`);
+      else if (ahead.length) parts.push(`시행예정 ${ahead.length}건 · 최초 ${formatDate8(ahead[0].effective_date)}`);
       const badge = el(
         'span',
         'law-card__pending',
-        `수집 당시 시행예정 ${record.pending_amendments.length}건 · 최초 ${formatDate8(first.effective_date)}`,
+        `수집 당시 예정 개정: ${parts.join(' · ')}`,
       );
       badge.title = '자료 확인 당시의 예정 개정 목록입니다. 날짜가 지난 뒤의 시행 여부와 현행 조문은 법제처 원문에서 다시 확인하세요.';
       meta.append(badge);
