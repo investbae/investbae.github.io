@@ -312,16 +312,16 @@
   html body:is([data-kv-band], [data-kv-page="home"]) :is(.kv-eyebrow, .kx-eyebrow, .kx-section-label, .eyebrow, .ab-kicker, .kicker) {
     font-family:"Pretendard Variable", Pretendard, system-ui, sans-serif !important; font-weight:700 !important; text-transform:uppercase !important; }
   html body:is([data-kv-band], [data-kv-page="home"]) :is(.kv-eyebrow, .kx-eyebrow, .kx-section-label, .eyebrow, .ab-kicker, .kicker)[lang="ko"] { letter-spacing:0 !important; }
+  /* on a phone the bold capitals run half the tracking, so the long paper eyebrows keep their line count (masthead_height:
+     «COMMISSIONED POLICY RESEARCH · NABO» took a second line at 390 in bold, +20px) */
+  @media (max-width:480px) {
+    html body:is([data-kv-band], [data-kv-page="home"]) :is(.kv-eyebrow, .kx-eyebrow, .kx-section-label, .eyebrow, .ab-kicker, .kicker):not([lang="ko"]) { letter-spacing:.06em !important; }
+  }
   /* T-C9: on a landscape phone (500px tall or less) the header scrolls away instead of holding a fifth of the screen */
   @media (max-height:500px) {
     html body:is([data-kv-band], [data-kv-page="home"]) :is(.kv-header, .kx-shell-header) { position:relative !important; top:auto !important; }
     html:has(body:is([data-kv-band], [data-kv-page="home"])) { scroll-padding-top:12px !important; }
   }
-  /* T-C8: /signup.html: the notice heading is an h2 now (it was an h3 right under the h1); it keeps the h3's look */
-  html body[data-kv-band] #main .notice > h2.kv-notice-title {
-    display:flex !important; align-items:center !important; gap:9px !important; margin:0 0 12px !important;
-    font-size:16px !important; line-height:1.3 !important; letter-spacing:-.045em !important; font-weight:700 !important; }
-  html body[data-kv-band] #main .notice > h2.kv-notice-title svg { width:19px !important; height:19px !important; color:rgb(36, 86, 199) !important; }
   /* D-C4: submenu descriptions sit on their own line under the title; the «·» that joined them would start that line */
   html body:is([data-kv-band], [data-kv-page="home"]) .kv-header .kv-nav__panel small .kv-nav__sep {
     position:absolute !important; width:1px !important; height:1px !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; }
@@ -340,6 +340,13 @@
   /* T-B3: the statistics explorer's dataset buttons sit in a scrolling list that clipped the ring drawn outside them */
   html body[data-kv-band] :is(#main, main) .dataset-list .dataset-button:focus-visible { outline-offset:-3px !important; }
 }
+/* T-C8 (review v12): /signup.html: the notice heading is an h2 now (it was an h3 right under the h1); it keeps the h3's look,
+   on screen and in print (print_check_v13: as a screen-only rule the print view showed it at the h2's 24px) */
+html body[data-kv-band] #main .notice > h2.kv-notice-title {
+  display:flex !important; align-items:center !important; gap:9px !important; margin:0 0 12px !important;
+  font-size:16px !important; line-height:1.3 !important; letter-spacing:-.045em !important; font-weight:700 !important; }
+html body[data-kv-band] #main .notice > h2.kv-notice-title svg { width:19px !important; height:19px !important; flex:0 1 auto; }
+@media screen { html body[data-kv-band] #main .notice > h2.kv-notice-title svg { color:rgb(36, 86, 199) !important; } }
 /* T-C6 (review v12): the visually hidden text class of kvmi-2026.css, for the pages that do not load it (statistics-policy) */
 html body .kv-vh { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; border:0 !important; }
 /* D-B6 (review v12): print. Everything above is screen only; these few rules fix what the print view lost. */
