@@ -21,6 +21,7 @@
   <style>
     :root { --gold:#C9A227; --gold-soft:#D8B94E; --ice:#C9D7E8; }
     * { margin:0; padding:0; box-sizing:border-box; }
+    body { word-break:keep-all; overflow-wrap:anywhere; }   /* review v12 D-B1: Korean lines break between words */
     html,body { height:100%; overflow:hidden; }
     @media (max-height:640px) {                       /* 낮은 화면(가로 휴대폰 등): 안내·바닥글까지 스크롤로 닿게 한다. */
       html { height:auto; overflow-x:hidden; overflow-y:auto; }

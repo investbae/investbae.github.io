@@ -56,6 +56,8 @@
   }
   groups.forEach(function (g) {
     g.addEventListener("toggle", function () { if (g.open) closeGroups(g); });
+    /* 포커스가 하위 메뉴 밖으로 나가면 닫는다(Tab·Shift+Tab, 검수 v12 T-B2). 옮겨 간 곳이 없으면(창 전환 등) 그대로 둔다 */
+    g.addEventListener("focusout", function (e) { if (g.open && e.relatedTarget && !g.contains(e.relatedTarget)) g.open = false; });
   });
   document.addEventListener("click", function (e) {
     groups.forEach(function (g) { if (g.open && !g.contains(e.target)) g.open = false; });
@@ -64,9 +66,10 @@
     if (e.key !== "Escape") return;
     var openGroup = groups.filter(function (g) { return g.open; })[0];
     if (openGroup) {                                          /* 하위 메뉴가 열려 있으면 그것만 닫는다 */
+      var within = openGroup.contains(document.activeElement); /* 포커스가 메뉴 안에 있었을 때만 제목으로 돌린다(T-B2: 밖에서 누른 Escape가 포커스를 끌어오지 않게) */
       openGroup.open = false;
       var s = openGroup.querySelector("summary");
-      if (s) s.focus();
+      if (s && within) s.focus();
       return;
     }
     if (isOpen()) { setOpen(false); if (toggle) toggle.focus(); }

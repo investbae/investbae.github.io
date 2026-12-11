@@ -205,7 +205,8 @@
   html body:is([data-kv-band], [data-kv-page="home"]) :is(#main, main) .kv-service { border-radius:0 !important; }
   /* C8: press cards: focus on the card; year headings */
   html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card:has(a:focus-visible) { border-color:var(--sp-accent) !important; }
-  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card a:focus-visible { outline:none !important; }
+  /* T-B4 (review v12): the focused link itself carries the ring (it was outline:none, only the card border lit up) */
+  html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-card a:focus-visible { outline:2px solid #c6eadc !important; outline-offset:3px !important; border-radius:2px; }
   html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-year { margin:44px 0 0 !important; font:700 13px/1 "Pretendard Variable", Pretendard, sans-serif !important; letter-spacing:.14em !important; color:var(--sp-accent) !important; }
   html body:is([data-kv-band], [data-kv-page="home"]) #main .kv-press-year + .kv-press-list { margin-top:14px !important; }
   /* C9: full-width mastheads melt into the page space (the column mastheads have no plate: §13 D-A1) */
@@ -258,5 +259,14 @@
       mask-image:linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent) !important; }
     html body[data-kv-band] :is(#main, main) .table-scroll.kv-scrollable:focus-visible { -webkit-mask-image:none !important; mask-image:none !important; }
   }
+  /* D-B1: Korean lines break between words, never inside one (contact, insights, the feeds and briefs, projects, the legal
+     pages, signup, the privacy archive, 404 had word-break:normal); a word longer than the line may still break. Elements
+     with their own word-break (DOI, code) keep it. Dates in a range stay whole (.kv-nowrap; the break falls after «~»). */
+  html body:is([data-kv-band], [data-kv-page="home"]) { word-break:keep-all !important; overflow-wrap:anywhere !important; }
+  html body:is([data-kv-band], [data-kv-page="home"]) .kv-nowrap { white-space:nowrap !important; }
+  /* T-B1: Shift+Tab and in-page links stop below the sticky header (85px tall at 1440, 73px below 1080) */
+  html:has(body:is([data-kv-band], [data-kv-page="home"])) { scroll-padding-top:96px !important; }
+  /* T-B3: the statistics explorer's dataset buttons sit in a scrolling list that clipped the ring drawn outside them */
+  html body[data-kv-band] :is(#main, main) .dataset-list .dataset-button:focus-visible { outline-offset:-3px !important; }
 }
 }

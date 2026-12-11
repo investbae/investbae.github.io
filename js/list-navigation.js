@@ -12,11 +12,13 @@
       bars.forEach(function (bar) {
         bar.previous.disabled = page === 1;
         bar.next.disabled = page === pages || !matches.length;
-        bar.select.textContent = '';
-        for (var i = 1; i <= pages; i++) {
-          var option = document.createElement('option');
-          option.value = i; option.textContent = i + ' / ' + pages + ' 페이지';
-          bar.select.appendChild(option);
+        if (bar.pages !== pages) {   /* rebuild the options only when the page count changes (not under a focused box) */
+          bar.select.textContent = ''; bar.pages = pages;
+          for (var i = 1; i <= pages; i++) {
+            var option = document.createElement('option');
+            option.value = i; option.textContent = i + ' / ' + pages + ' 페이지';
+            bar.select.appendChild(option);
+          }
         }
         bar.select.value = page; bar.select.disabled = pages === 1;
       });
@@ -32,7 +34,7 @@
       }
       var previous = button('이전', -1), select = document.createElement('select');
       select.setAttribute('aria-label', options.label + ' ' + suffix + ' 페이지 선택');
-      select.addEventListener('change', function () { page = Number(select.value); render(true); });
+      select.addEventListener('change', function () { page = Number(select.value); render(false); });   /* T-B5 (review v12): the box keeps focus, so ↓ steps one page at a time; the status line announces */
       nav.appendChild(select);
       var next = button('다음', 1), back = document.createElement('a');
       back.href = '#' + options.query.id; back.textContent = '검색으로 돌아가기';
